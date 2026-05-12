@@ -1,0 +1,11 @@
+hs6,hs_label,naics6,weight
+870321,"Passenger vehicles, spark-ignition <=1500cc",336110,1
+870322,"Passenger vehicles, spark-ignition 1500-3000cc",336110,1
+870323,"Passenger vehicles, spark-ignition >3000cc",336110,1
+870324,"Passenger vehicles, compression-ignition",336110,1
+870829,Vehicle body parts and accessories,336390,1
+870839,Vehicle brake parts,336340,1
+300490,"Medicaments, packaged for retail sale",325412,1
+300210,Antisera and other blood fractions,325414,1
+270900,"Petroleum oils, crude",211120,1
+271019,"Petroleum oils, refined (other)",324110,1

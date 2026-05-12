@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Country Trade Sector Intelligence
 
-## Getting Started
+An internal Moore Global tool that translates publicly available trade data from the Observatory of Economic Complexity (OEC) into Moore Global sector language for leadership use.
 
-First, run the development server:
+> **Phase 2 (this release): live 2024 OEC totals for any country, with sample sector breakdowns for three demo countries.** The full HS → NAICS6 → Moore Global sector pipeline arrives in Phase 3.
+
+## What it does
+
+A leadership user picks any country and immediately sees the **top five sectors** of that country's 2024 export economy expressed in Moore Global business language (Automotive, Industrials, Technology, etc.) rather than HS product codes.
+
+Each result includes:
+
+- Total exports for 2024
+- Top five Moore Global sectors ranked by export value
+- Subsector drilldown for each top sector
+- A short executive narrative
+- A methodology drawer showing source, year, mapping path, and coverage
+- An optional advanced details view exposing underlying NAICS / HS attributions
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install --legacy-peer-deps    # see Dependencies note below
+npm run dev                       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The default view is Germany. Pick any country from the dropdown / map / search and the page fetches its 2024 export total live from OEC. **Germany / Brazil / Vietnam** additionally render an illustrative sector breakdown from Phase 1 fixtures (clearly labelled "sample sectors") — for every other country the sector breakdown panel says "Sectors pending — Phase 3 will derive these from the live HS6 data".
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Next.js dev server (Turbopack).
+- `npm run build` / `npm start` — production build and serve.
+- `npm run lint` — ESLint.
+- `npm run build:taxonomy <path-to-xlsx>` — regenerate `data/mgnl-sector-taxonomy.json` from the canonical Moore Global NAICS mapping spreadsheet (requires `xlsx` package; see script).
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+The data flow has four explicit layers, each owning a single responsibility. The intent is that any one of them can be replaced or extended without touching the others — for example, swapping OEC for OECD or OEC Pro is a matter of providing another `TradeDataSource` implementation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+                          ┌────────────────────────┐
+   country selection ───► │      app/page.tsx      │ ◄── methodology drawer
+                          └─────────┬──────────────┘
+                                    │
+                                    ▼
+                          ┌────────────────────────┐
+                          │    Trade data source   │   lib/oec/
+                          │ (OEC API / fixtures)   │
+                          └─────────┬──────────────┘
+                                    │  HS6 trade records
+                                    ▼
+                          ┌────────────────────────┐
+                          │    Mapping engine      │   lib/mapping/
+                          │   HS6 → NAICS6 → MGNL  │
+                          └─────────┬──────────────┘
+                                    │  mapped records
+                                    ▼
+                          ┌────────────────────────┐
+                          │   Aggregation + rank   │   lib/aggregation/
+                          │  sector / subsector    │
+                          └─────────┬──────────────┘
+                                    │  CountryTradeResult
+                                    ▼
+                          ┌────────────────────────┐
+                          │   Narrative generator  │   lib/narrative/
+                          │  (deterministic, MVP)  │
+                          └────────────────────────┘
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Folder layout
 
-## Deploy on Vercel
+```
+app/                    Next.js App Router pages
+components/             UI components (CountrySelector, WorldMap, etc.)
+components/ui/          Lightweight primitives (Card, Button, Sheet)
+lib/oec/                OEC API client, query builder, response types, cache
+lib/mapping/            HS→NAICS concordance + NAICS→Moore Global lookup + pipeline
+lib/aggregation/        Roll-up to sector/subsector and top-N ranking
+lib/narrative/          Template-based executive summary
+lib/utils/              Shared helpers (cn, currency formatting)
+types/                  Domain types — `CountryTradeResult`, `MappingCoverage`, etc.
+data/                   Sample taxonomy JSON, country list, placeholder concordance, fixtures
+scripts/                Build scripts (taxonomy regeneration)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Data and mapping
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Mapping path
+
+```
+HS6 product code ─► NAICS 6-digit ─► Moore Global subsector ─► Moore Global sector
+```
+
+### Sources
+
+- **HS6 → NAICS6**: shipped as a tiny illustrative placeholder in `lib/mapping/hsToNaics.ts` plus a placeholder CSV at `data/hs-naics-concordance.csv`. The full real concordance (US Census / USITC) needs to be plugged in for Phase 3.
+- **NAICS6 → Moore Global subsector / sector**: `data/mgnl-sector-taxonomy.json`, generated from the canonical `MGNL Sectors - NAICS and NACE Code Mapping.xlsx` (1,012 NAICS6 rows across 17 sectors and 111 subsectors).
+
+### Coverage handling
+
+The mapping engine tracks every dollar through the pipeline. Trade value can land in one of three buckets:
+
+- **mappedUsd** — full HS6 → NAICS6 → sector path succeeded.
+- **unmappedHsUsd** — no HS6 → NAICS6 link was available.
+- **unmappedNaicsUsd** — linked to a NAICS6 not present in the Moore Global taxonomy.
+
+No value is silently discarded. The methodology drawer displays the breakdown.
+
+### Many-to-many handling
+
+When an HS6 maps to multiple NAICS6 rows, trade value is split by the supplied `weight`; if no weight is provided, an equal split is applied. The policy is surfaced in the methodology drawer.
+
+## Example OEC query (verified)
+
+The OEC v2 tesseract endpoint is the data source. The query that produced the Germany 2024 result currently visible in the app:
+
+```
+GET https://api-v2.oec.world/tesseract/data.jsonrecords
+    ?cube=trade_i_baci_a_22
+    &drilldowns=Year,HS6 Official,Exporter Country Official
+    &measures=Trade Value
+    &Year=2024
+    &Exporter Country Official=deu
+    &parents=false
+```
+
+Returns 5,576 HS6 rows totalling $1,553,266,741,115. The "Official" suffix on `HS6 Official` and `Exporter Country Official` is required — the unsuffixed forms return zero rows. See `lib/oec/queries.ts`.
+
+### Disk cache
+
+OEC responses are cached to `.cache/oec/<iso3>_2024_exports_HS6.json` (gitignored, ~750 KB per major exporter). Cache hits return in ~50 ms; fresh OEC fetches take ~1–2 s. To force a refresh, delete the relevant file.
+
+## Dependencies note
+
+`react-simple-maps@3` declares peer support for React 16/17/18 only. The package works at runtime against React 19 — the install requires `--legacy-peer-deps` to get past the peer check. The `package.json` `overrides` field forces `d3-color@^3.1.0` to clear the high-severity advisory in the older transitive d3 chain.
+
+The two remaining moderate `npm audit` warnings concern `postcss` nested under Next.js's dev dependencies and do not affect production output.
+
+## Roadmap
+
+| Phase | Scope |
+|-------|-------|
+| 1 (done) | Scaffold, types, modular library skeleton, mock fixtures, full UI flow, methodology drawer, deterministic narrative. |
+| 2 (done) | OEC client + disk cache; live 2024 BACI exports for any country via `/api/country/[iso3]`; advanced details show real top HS6 codes. |
+| 3 | Plug in real HS6→NAICS6 concordance; sector breakdowns derived from the live HS data; mapping coverage reporting; advanced details show NAICS6 attributions. |
+| 4 | Loading/empty/error state polish, narrative refinement, Lighthouse + accessibility pass, internal demo prep. |
+
+## Internal references
+
+- Requirements doc: `Market Sector Insights/_resources/country_trade_sector_tool_requirements.docx`
+- Source taxonomy: `Market Sector Insights/_resources/MGNL Sectors - NAICS and NACE Code Mapping.xlsx`
+- Brand: `Templates/_resources/brand/Moore_Logo.png`
+
+## License
+
+Internal Moore Global use.

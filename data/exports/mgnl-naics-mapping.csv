@@ -1,0 +1,1013 @@
+naics6,naics_title,sector_id,sector_name,subsector_id,subsector_name,nace_code,nace_description
+325311,Nitrogenous Fertilizer Manufacturing,1,Agriculture,2,Agrichemicals,C20.1.5,Manufacture of fertilisers and nitrogen compounds
+325312,Phosphatic Fertilizer Manufacturing,1,Agriculture,2,Agrichemicals,C20.1.5,Manufacture of fertilisers and nitrogen compounds
+325314,Fertilizer (Mixing Only) Manufacturing,1,Agriculture,2,Agrichemicals,C20.1.5,Manufacture of fertilisers and nitrogen compounds
+325320,Pesticide and Other Agricultural Chemical Manufacturing,1,Agriculture,2,Agrichemicals,C20.2.0,Manufacture of pesticides and other agrochemical products
+112910,Apiculture,1,Agriculture,5,Agriculture Other,A1.4.9,Raising of other animals
+112990,All Other Animal Production,1,Agriculture,5,Agriculture Other,A1.4.9,Raising of other animals
+325315,Compost Manufacturing,1,Agriculture,5,Agriculture Other,E38.2.1,Treatment and disposal of non-hazardous waste
+493130,Farm Product Warehousing and Storage,1,Agriculture,5,Agriculture Other,H52.1.0,Warehousing and storage
+115111,Cotton Ginning,1,Agriculture,3,Agriculture Service Providers,C13.1.0,Preparation and spinning of textile fibres
+115112,"Soil Preparation, Planting, and Cultivating",1,Agriculture,3,Agriculture Service Providers,A1.6.1,Support activities for crop production
+115113,"Crop Harvesting, Primarily by Machine",1,Agriculture,3,Agriculture Service Providers,A1.6.1,Support activities for crop production
+115114,Postharvest Crop Activities (except Cotton Ginning),1,Agriculture,3,Agriculture Service Providers,A1.6.3,Post-harvest crop activities
+115115,Farm Labor Contractors and Crew Leaders,1,Agriculture,3,Agriculture Service Providers,A1.6.1,Support activities for crop production
+115116,Farm Management Services,1,Agriculture,3,Agriculture Service Providers,A1.6.1,Support activities for crop production
+115210,Support Activities for Animal Production,1,Agriculture,3,Agriculture Service Providers,A1.6.2,Support activities for animal production
+115310,Support Activities for Forestry,1,Agriculture,3,Agriculture Service Providers,A2.4.0,Support services to forestry
+112511,Finfish Farming and Fish Hatcheries,1,Agriculture,106,Aquaculture and Fishing,A3.2.2,Freshwater aquaculture
+112512,Shellfish Farming,1,Agriculture,106,Aquaculture and Fishing,A3.2.1,Marine aquaculture
+112519,Other Aquaculture,1,Agriculture,106,Aquaculture and Fishing,N/A,Unusual Format: N/A
+114111,Finfish Fishing,1,Agriculture,106,Aquaculture and Fishing,A3.1.1,Marine fishing
+114112,Shellfish Fishing,1,Agriculture,106,Aquaculture and Fishing,A3.1.1,Marine fishing
+114119,Other Marine Fishing,1,Agriculture,106,Aquaculture and Fishing,A3.1.1,Marine fishing
+111421,Nursery and Tree Production,1,Agriculture,168,Arboriculture/Floriculture,A1.3.0,Plant propagation
+111422,Floriculture Production,1,Agriculture,168,Arboriculture/Floriculture,A1.3.0,Plant propagation
+111110,Soybean Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111120,Oilseed (except Soybean) Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111130,Dry Pea and Bean Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111140,Wheat Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111150,Corn Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111160,Rice Farming,1,Agriculture,1,Farming/Crop Production,A1.1.2,Growing of rice
+111191,Oilseed and Grain Combination Farming,1,Agriculture,1,Farming/Crop Production,A1.5.0,Mixed farming
+111199,All Other Grain Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111211,Potato Farming,1,Agriculture,1,Farming/Crop Production,A1.1.3,"Growing of vegetables and melons, roots and tubers"
+111219,Other Vegetable (except Potato) and Melon Farming,1,Agriculture,1,Farming/Crop Production,A1.1.3,"Growing of vegetables and melons, roots and tubers"
+111310,Orange Groves,1,Agriculture,1,Farming/Crop Production,A1.2.3,Growing of citrus fruits
+111320,Citrus (except Orange) Groves,1,Agriculture,1,Farming/Crop Production,A1.2.3,Growing of citrus fruits
+111331,Apple Orchards,1,Agriculture,1,Farming/Crop Production,A1.2.4,Growing of pome fruits and stone fruits
+111332,Grape Vineyards,1,Agriculture,1,Farming/Crop Production,A1.2.1,Growing of grapes
+111333,Strawberry Farming,1,Agriculture,1,Farming/Crop Production,A1.2.5,Growing of other tree and bush fruits and nuts
+111334,Berry (except Strawberry) Farming,1,Agriculture,1,Farming/Crop Production,A1.2.5,Growing of other tree and bush fruits and nuts
+111335,Tree Nut Farming,1,Agriculture,1,Farming/Crop Production,A1.2.5,Growing of other tree and bush fruits and nuts
+111336,Fruit and Tree Nut Combination Farming,1,Agriculture,1,Farming/Crop Production,A1.5.0,Mixed farming
+111339,Other Noncitrus Fruit Farming,1,Agriculture,1,Farming/Crop Production,A1.2.4,Growing of pome fruits and stone fruits
+111411,Mushroom Production,1,Agriculture,1,Farming/Crop Production,A1.1.3,"Growing of vegetables and melons, roots and tubers"
+111419,Other Food Crops Grown Under Cover,1,Agriculture,1,Farming/Crop Production,A1.1.3,"Growing of vegetables and melons, roots and tubers"
+111920,Cotton Farming,1,Agriculture,1,Farming/Crop Production,A1.1.6,Growing of fibre crops
+111930,Sugarcane Farming,1,Agriculture,1,Farming/Crop Production,A1.1.4,Growing of sugar cane
+111940,Hay Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111991,Sugar Beet Farming,1,Agriculture,1,Farming/Crop Production,A1.1.3,"Growing of vegetables and melons, roots and tubers"
+111992,Peanut Farming,1,Agriculture,1,Farming/Crop Production,A1.1.1,"Growing of cereals (except rice), leguminous crops and oil seeds"
+111998,All Other Miscellaneous Crop Farming,1,Agriculture,1,Farming/Crop Production,A1.5.0,Mixed farming
+112111,Beef Cattle Ranching and Farming,1,Agriculture,108,Farming/Live Stock,A1.4.2,Raising of other cattle and buffaloes
+112112,Cattle Feedlots,1,Agriculture,108,Farming/Live Stock,A1.4.2,Raising of other cattle and buffaloes
+112120,Dairy Cattle and Milk Production,1,Agriculture,108,Farming/Live Stock,A1.4.1,Raising of dairy cattle
+112130,Dual-Purpose Cattle Ranching and Farming,1,Agriculture,108,Farming/Live Stock,A1.5.0,Mixed farming
+112210,Hog and Pig Farming,1,Agriculture,108,Farming/Live Stock,A1.4.6,Raising of swine/pigs
+112310,Chicken Egg Production,1,Agriculture,108,Farming/Live Stock,A1.4.7,Raising of poultry
+112320,Broilers and Other Meat Type Chicken Production,1,Agriculture,108,Farming/Live Stock,A1.4.7,Raising of poultry
+112330,Turkey Production,1,Agriculture,108,Farming/Live Stock,A1.4.7,Raising of poultry
+112340,Poultry Hatcheries,1,Agriculture,108,Farming/Live Stock,A1.6.2,Support activities for animal production
+112390,Other Poultry Production,1,Agriculture,108,Farming/Live Stock,A1.4.7,Raising of poultry
+112410,Sheep Farming,1,Agriculture,108,Farming/Live Stock,A1.4.5,Raising of sheep and goats
+112420,Goat Farming,1,Agriculture,108,Farming/Live Stock,A1.4.5,Raising of sheep and goats
+112920,Horses and Other Equine Production,1,Agriculture,108,Farming/Live Stock,A1.4.3,Raising of horses and other equines
+112930,Fur-Bearing Animal and Rabbit Production,1,Agriculture,108,Farming/Live Stock,A1.4.9,Raising of other animals
+113110,Timber Tract Operations,1,Agriculture,109,Forestry and Logging,A2.1.0,Silviculture and other forestry activities
+113210,Forest Nurseries and Gathering of Forest Products,1,Agriculture,109,Forestry and Logging,A2.1.0,Silviculture and other forestry activities
+113310,Logging,1,Agriculture,109,Forestry and Logging,A2.2.0,Logging
+111910,Tobacco Farming,1,Agriculture,110,Tobacco,A1.1.5,Growing of tobacco
+312230,Tobacco Manufacturing,1,Agriculture,110,Tobacco,C12.0.0,Manufacture of tobacco products
+424940,Tobacco Product and Electronic Cigarette Merchant Wholesalers,1,Agriculture,110,Tobacco,G46.3.5,Wholesale of tobacco products
+459991,"Tobacco, Electronic Cigarette, and Other Smoking Supplies Retailers",1,Agriculture,110,Tobacco,G47.2.6,Retail sale of tobacco products in specialised stores
+813312,"Environment, Conservation and Wildlife Organizations",24,Donor Funded Services,170,Environmental,S94.9.9,Activities of other membership organisations n.e.c.
+813212,Voluntary Health Organizations,24,Donor Funded Services,171,Humanitarian,S94.9.9,Activities of other membership organisations n.e.c.
+813311,Human Rights Organizations,24,Donor Funded Services,171,Humanitarian,S94.9.9,Activities of other membership organisations n.e.c.
+813319,Other Social Advocacy Organizations,24,Donor Funded Services,171,Humanitarian,S94.9.9,Activities of other membership organisations n.e.c.
+221121,Electric Bulk Power Transmission and Control,3,"Energy, Mining and Renewables",22,"Energy, Mining and Renewables Other",D35.1.2,Transmission of electricity
+221122,Electric Power Distribution,3,"Energy, Mining and Renewables",22,"Energy, Mining and Renewables Other",D35.1.3,Distribution of electricity
+221310,Water Supply and Irrigation Systems,3,"Energy, Mining and Renewables",22,"Energy, Mining and Renewables Other",E36.0.0,"Water collection, treatment and supply"
+221320,Sewage Treatment Facilities,3,"Energy, Mining and Renewables",22,"Energy, Mining and Renewables Other",E37.0.0,Sewerage
+532412,"Construction, Mining, and Forestry Machinery and Equipment Rental and Leasing",3,"Energy, Mining and Renewables",22,"Energy, Mining and Renewables Other",N77.3.2,Renting and leasing of construction and civil engineering machinery and equipment
+212114,Surface Coal Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B5.1.0,Mining of hard coal
+212115,Underground Coal Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B5.1.0,Mining of hard coal
+212210,Iron Ore Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B7.1.0,Mining of iron ores
+212220,Gold Ore and Silver Ore Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B7.2.9,Mining of other non-ferrous metal ores
+212230,"Copper, Nickel, Lead, and Zinc Mining",3,"Energy, Mining and Renewables",14,Mining Extraction,B7.2.9,Mining of other non-ferrous metal ores
+212290,Other Metal Ore Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B7.2.9,Mining of other non-ferrous metal ores
+212311,Dimension Stone Mining and Quarrying,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.1,"Quarrying of ornamental and building stone, limestone, gypsum, chalk and slate"
+212312,Crushed and Broken Limestone Mining and Quarrying,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.1,"Quarrying of ornamental and building stone, limestone, gypsum, chalk and slate"
+212313,Crushed and Broken Granite Mining and Quarrying,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.2,Operation of gravel and sand pits; mining of clays and kaolin
+212319,Other Crushed and Broken Stone Mining and Quarrying,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.9.9,Other mining and quarrying n.e.c.
+212321,Construction Sand and Gravel Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.2,Operation of gravel and sand pits; mining of clays and kaolin
+212322,Industrial Sand Mining,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.2,Operation of gravel and sand pits; mining of clays and kaolin
+212323,"Kaolin, Clay, and Ceramic and Refractory Minerals Mining",3,"Energy, Mining and Renewables",14,Mining Extraction,B8.1.2,Operation of gravel and sand pits; mining of clays and kaolin
+212390,Other Nonmetallic Mineral Mining and Quarrying,3,"Energy, Mining and Renewables",14,Mining Extraction,B8.9,Mining and quarrying n.e.c.
+213113,Support Activities for Coal Mining,3,"Energy, Mining and Renewables",15,Mining Service Providers,B9.9.0,Support activities for other mining and quarrying
+213114,Support Activities for Metal Mining,3,"Energy, Mining and Renewables",15,Mining Service Providers,B9.9.0,Support activities for other mining and quarrying
+213115,Support Activities for Nonmetallic Minerals (except Fuels) Mining,3,"Energy, Mining and Renewables",15,Mining Service Providers,B9.9.0,Support activities for other mining and quarrying
+221113,Nuclear Electric Power Generation,3,"Energy, Mining and Renewables",123,Nuclear Energy,D35.1.1,Production of electricity
+211120,Crude Petroleum Extraction,3,"Energy, Mining and Renewables",17,Oil and Gas Extraction,B6.1.0,Extraction of crude petroleum
+211130,Natural Gas Extraction,3,"Energy, Mining and Renewables",17,Oil and Gas Extraction,B6.2.0,Extraction of natural gas
+221112,Fossil Fuel Electric Power Generation,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,D35.1.1,Production of electricity
+221210,Natural Gas Distribution,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,D35.2.2,Distribution of gaseous fuels through mains
+324110,Petroleum Refineries,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,C19.2.0,Manufacture of refined petroleum products
+486110,Pipeline Transportation of Crude Oil,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,H49.5.0,Transport via pipeline
+486210,Pipeline Transportation of Natural Gas,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,H49.5.0,Transport via pipeline
+486910,Pipeline Transportation of Refined Petroleum Products,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,H49.5.0,Transport via pipeline
+486990,All Other Pipeline Transportation,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,H49.5.0,Transport via pipeline
+213111,Drilling Oil and Gas Wells,3,"Energy, Mining and Renewables",18,Oil and Gas Service Providers,B9.1.0,Support activities for petroleum and natural gas extraction
+213112,Support Activities for Oil and Gas Operations,3,"Energy, Mining and Renewables",18,Oil and Gas Service Providers,B9.1.0,Support activities for petroleum and natural gas extraction
+221111,Hydroelectric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+221114,Solar Electric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+221115,Wind Electric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+221116,Geothermal Electric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+221117,Biomass Electric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+221118,Other Electric Power Generation,3,"Energy, Mining and Renewables",124,Renewables,D35.1.1,Production of electricity
+523910,Miscellaneous Intermediation,4,Financial Services,125,Asset Management,K64.9.9,"Other financial service activities, except insurance and pension funding n.e.c."
+523940,Portfolio Management and Investment Advice,4,Financial Services,125,Asset Management,K66.3.0,Fund management activities
+523991,"Trust, Fiduciary, and Custody Activities",4,Financial Services,125,Asset Management,K64.3.0,"Trusts, funds and similar financial entities"
+523999,Miscellaneous Financial Investment Activities,4,Financial Services,125,Asset Management,K66.1.9,"Other activities auxiliary to financial services, except insurance and pension funding"
+525110,Pension Funds,4,Financial Services,125,Asset Management,K65.3.0,Pension funding
+525120,Health and Welfare Funds,4,Financial Services,125,Asset Management,K64.3.0,"Trusts, funds and similar financial entities"
+525910,Open-End Investment Funds,4,Financial Services,125,Asset Management,K64.3.0,"Trusts, funds and similar financial entities"
+525990,Other Financial Vehicles,4,Financial Services,125,Asset Management,K64.3.0,"Trusts, funds and similar financial entities"
+521110,Monetary Authorities-Central Bank,4,Financial Services,23,Banking,K64.1.1,Central banking
+522110,Commercial Banking,4,Financial Services,23,Banking,K64.1.9,Other monetary intermediation
+522130,Credit Unions,4,Financial Services,23,Banking,K64.1.9,Other monetary intermediation
+522180,Savings Institutions and Other Depository Credit Intermediation,4,Financial Services,23,Banking,K64.1.9,Other monetary intermediation
+522210,Credit Card Issuing,4,Financial Services,23,Banking,K64.9.2,Other credit granting
+522220,Sales Financing,4,Financial Services,23,Banking,K64.9.2,Other credit granting
+522291,Consumer Lending,4,Financial Services,23,Banking,K64.9.2,Other credit granting
+522292,Real Estate Credit,4,Financial Services,23,Banking,K64.9.2,Other credit granting
+522299,"International, Secondary Market, and All Other Nondepository Credit Intermediation",4,Financial Services,23,Banking,K64.9.2,Other credit granting
+522310,Mortgage and Nonmortgage Loan Brokers,4,Financial Services,23,Banking,K66.1.9,"Other activities auxiliary to financial services, except insurance and pension funding"
+522320,"Financial Transactions Processing, Reserve, and Clearinghouse Activities",4,Financial Services,23,Banking,K66.1.9,"Other activities auxiliary to financial services, except insurance and pension funding"
+522390,Other Activities Related to Credit Intermediation,4,Financial Services,23,Banking,K64.9.9,"Other financial service activities, except insurance and pension funding n.e.c."
+551111,Offices of Bank Holding Companies,4,Financial Services,29,Financial Services Other,K64.2.0,Activities of holding companies
+551112,Offices of Other Holding Companies,4,Financial Services,29,Financial Services Other,K64.2.0,Activities of holding companies
+561450,Credit Bureaus,4,Financial Services,29,Financial Services Other,N82.9.1,Activities of collection agencies and credit bureaus
+524113,Direct Life Insurance Carriers,4,Financial Services,26,Insurance,K65.1.1,Life insurance
+524114,Direct Health and Medical Insurance Carriers,4,Financial Services,26,Insurance,K65.1.2,Non-life insurance
+524126,Direct Property and Casualty Insurance Carriers,4,Financial Services,26,Insurance,K65.1.2,Non-life insurance
+524127,Direct Title Insurance Carriers,4,Financial Services,26,Insurance,K65.1.2,Non-life insurance
+524128,"Other Direct Insurance (except Life, Health, and Medical) Carriers",4,Financial Services,26,Insurance,K65.1.2,Non-life insurance
+524130,Reinsurance Carriers,4,Financial Services,26,Insurance,K65.2.0,Reinsurance
+524210,Insurance Agencies and Brokerages,4,Financial Services,26,Insurance,K66.2.2,Activities of insurance agents and brokers
+524291,Claims Adjusting,4,Financial Services,26,Insurance,K66.2.1,Risk and damage evaluation
+524292,Pharmacy Benefit Management and Other Third Party Administration of Insurance and Pension Funds,4,Financial Services,26,Insurance,K66.2.9,Other activities auxiliary to insurance and pension funding
+524298,All Other Insurance Related Activities,4,Financial Services,26,Insurance,K66.2.9,Other activities auxiliary to insurance and pension funding
+525190,Other Insurance Funds,4,Financial Services,26,Insurance,K65.1.2,Non-life insurance
+523150,Investment Banking and Securities Intermediation,4,Financial Services,126,Investment Banking and/or Securities Brokerage,K66.1.2,Security and commodity contracts brokerage
+523160,Commodity Contracts Intermediation,4,Financial Services,126,Investment Banking and/or Securities Brokerage,K66.1.2,Security and commodity contracts brokerage
+523210,Securities and Commodity Exchanges,4,Financial Services,126,Investment Banking and/or Securities Brokerage,K66.1.1,Administration of financial markets
+712110,Museums,5,Hotels and Leisure,31,Amusement and Recreation,R91.0.2,Museums activities
+712120,Historical Sites,5,Hotels and Leisure,31,Amusement and Recreation,R91.0.3,Operation of historical sites and buildings and similar visitor attractions
+712130,Zoos and Botanical Gardens,5,Hotels and Leisure,31,Amusement and Recreation,R91.0.4,Botanical and zoological gardens and nature reserves activities
+712190,Nature Parks and Other Similar Institutions,5,Hotels and Leisure,31,Amusement and Recreation,R91.0.4,Botanical and zoological gardens and nature reserves activities
+713110,Amusement and Theme Parks,5,Hotels and Leisure,31,Amusement and Recreation,R93.2.1,Activities of amusement parks and theme parks
+713120,Amusement Arcades,5,Hotels and Leisure,31,Amusement and Recreation,R93.2.9,Other amusement and recreation activities
+713910,Golf Courses and Country Clubs,5,Hotels and Leisure,31,Amusement and Recreation,R93.1.1,Operation of sports facilities
+713920,Skiing Facilities,5,Hotels and Leisure,31,Amusement and Recreation,R93.2.9,Other amusement and recreation activities
+713930,Marinas,5,Hotels and Leisure,31,Amusement and Recreation,R93.2.9,Other amusement and recreation activities
+713940,Fitness and Recreational Sports Centers,5,Hotels and Leisure,31,Amusement and Recreation,R93.1.3,Fitness facilities
+713950,Bowling Centers,5,Hotels and Leisure,31,Amusement and Recreation,R93.1.1,Operation of sports facilities
+713990,All Other Amusement and Recreation Industries,5,Hotels and Leisure,31,Amusement and Recreation,R93.2.9,Other amusement and recreation activities
+721310,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",5,Hotels and Leisure,127,Boarding Houses,I55.9.0,Other accommodation
+721211,RV (Recreational Vehicle) Parks and Campgrounds,5,Hotels and Leisure,128,Camps and Campgrounds,I55.3.0,"Camping grounds, recreational vehicle parks and trailer parks"
+721214,Recreational and Vacation Camps (except Campgrounds),5,Hotels and Leisure,128,Camps and Campgrounds,I55.2.0,Holiday and other short-stay accommodation
+713210,Casinos (except Casino Hotels),5,Hotels and Leisure,32,Casinos,R92.0.0,Gambling and betting activities
+713290,Other Gambling Industries,5,Hotels and Leisure,32,Casinos,R92.0.0,Gambling and betting activities
+721120,Casino Hotels,5,Hotels and Leisure,32,Casinos,I55.1.0,Hotels and similar accommodation
+721110,Hotels (except Casino Hotels) and Motels,5,Hotels and Leisure,30,Hotel Chains and Independents,I55.1.0,Hotels and similar accommodation
+721191,Bed-and-Breakfast Inns,5,Hotels and Leisure,30,Hotel Chains and Independents,I55.2.0,Holiday and other short-stay accommodation
+721199,All Other Traveler Accommodation,5,Hotels and Leisure,30,Hotel Chains and Independents,I55.2.0,Holiday and other short-stay accommodation
+114210,Hunting and Trapping,5,Hotels and Leisure,129,Hunting,A1.7.0,"Hunting, trapping and related service activities"
+722310,Food Service Contractors,5,Hotels and Leisure,35,Restaurants and Catering,I56.2.9,Other food service activities
+722320,Caterers,5,Hotels and Leisure,35,Restaurants and Catering,I56.2.1,Event catering activities
+722330,Mobile Food Services,5,Hotels and Leisure,35,Restaurants and Catering,I56.1.0,Restaurants and mobile food service activities
+722410,Drinking Places (Alcoholic Beverages),5,Hotels and Leisure,35,Restaurants and Catering,I56.3.0,Beverage serving activities
+722511,Full-Service Restaurants,5,Hotels and Leisure,35,Restaurants and Catering,I56.1.0,Restaurants and mobile food service activities
+722513,Limited-Service Restaurants,5,Hotels and Leisure,35,Restaurants and Catering,I56.1.0,Restaurants and mobile food service activities
+722514,"Cafeterias, Grill Buffets, and Buffets",5,Hotels and Leisure,35,Restaurants and Catering,I56.1.0,Restaurants and mobile food service activities
+722515,Snack and Nonalcoholic Beverage Bars,5,Hotels and Leisure,35,Restaurants and Catering,I56.1.0,Restaurants and mobile food service activities
+561510,Travel Agencies,5,Hotels and Leisure,34,Travel Agents,N79.1.1,Travel agency activities
+561520,Tour Operators,5,Hotels and Leisure,34,Travel Agents,N79.1.2,Tour operator activities
+561591,Convention and Visitors Bureaus,5,Hotels and Leisure,34,Travel Agents,N79.9.0,Other reservation service and related activities
+561599,All Other Travel Arrangement and Reservation Services,5,Hotels and Leisure,34,Travel Agents,N79.9.0,Other reservation service and related activities
+621420,Outpatient Mental Health and Substance Abuse Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621491,HMO Medical Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.2.1,General medical practice activities
+621492,Kidney Dialysis Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621493,Freestanding Ambulatory Surgical and Emergency Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.2.2,Specialist medical practice activities
+621498,All Other Outpatient Care Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,N/A,Empty Response
+621511,Medical Laboratories,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621512,Diagnostic Imaging Centers,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621610,Home Health Care Services,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621910,Ambulance Services,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621991,Blood and Organ Banks,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621999,All Other Miscellaneous Ambulatory Health Care Services,6,Life Sciences and Healthcare,130,Ambulance Centres,Q86.9.0,Other human health activities
+621210,Offices of Dentists,6,Life Sciences and Healthcare,131,Dentists,Q86.2.3,Dental practice activities
+622110,General Medical and Surgical Hospitals,6,Life Sciences and Healthcare,132,Hospitals,Q86.1.0,Hospital activities
+622210,Psychiatric and Substance Abuse Hospitals,6,Life Sciences and Healthcare,132,Hospitals,Q86.1.0,Hospital activities
+622310,Specialty (except Psychiatric and Substance Abuse) Hospitals,6,Life Sciences and Healthcare,132,Hospitals,Q86.1.0,Hospital activities
+541713,Research and Development in Nanotechnology,6,Life Sciences and Healthcare,38,Life Sciences,M72.1.9,Other research and experimental development on natural sciences and engineering
+541714,Research and Development in Biotechnology (except Nanobiotechnology),6,Life Sciences and Healthcare,38,Life Sciences,M72.1.1,Research and experimental development on biotechnology
+541715,"Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",6,Life Sciences and Healthcare,38,Life Sciences,M72.1.9,Other research and experimental development on natural sciences and engineering
+541720,Research and Development in the Social Sciences and Humanities,6,Life Sciences and Healthcare,38,Life Sciences,M72.2.0,Research and experimental development on social sciences and humanities
+624110,Child and Youth Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624120,Services for the Elderly and Persons with Disabilities,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.1.0,Social work activities without accommodation for the elderly and disabled
+624190,Other Individual and Family Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624210,Community Food Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624221,Temporary Shelters,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q87.9.0,Other residential care activities
+624229,Other Community Housing Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624230,Emergency and Other Relief Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624310,Vocational Rehabilitation Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.9,Other social work activities without accommodation n.e.c.
+624410,Child Care Services,6,Life Sciences and Healthcare,40,Life Sciences and Healthcare Other,Q88.9.1,Child day-care activities
+621112,"Offices of Physicians, Mental Health Specialists",6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.2.2,Specialist medical practice activities
+621310,Offices of Chiropractors,6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.9.0,Other human health activities
+621320,Offices of Optometrists,6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.2.2,Specialist medical practice activities
+621330,Offices of Mental Health Practitioners (except Physicians),6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.9.0,Other human health activities
+621340,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.9.0,Other human health activities
+621391,Offices of Podiatrists,6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.2.2,Specialist medical practice activities
+621399,Offices of All Other Miscellaneous Health Practitioners,6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.9.0,Other human health activities
+621410,Family Planning Centers,6,Life Sciences and Healthcare,133,Other Physicians Groups,Q86.2.2,Specialist medical practice activities
+621111,Offices of Physicians (except Mental Health Specialists),6,Life Sciences and Healthcare,134,Physicians,Q86.2.2,Specialist medical practice activities
+623110,Nursing Care Facilities (Skilled Nursing Facilities),6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.1.0,Residential nursing care activities
+623210,Residential Intellectual and Developmental Disability Facilities,6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.2.0,"Residential care activities for mental retardation, mental health and substance abuse"
+623220,Residential Mental Health and Substance Abuse Facilities,6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.2.0,"Residential care activities for mental retardation, mental health and substance abuse"
+623311,Continuing Care Retirement Communities,6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.3.0,Residential care activities for the elderly and disabled
+623312,Assisted Living Facilities for the Elderly,6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.3.0,Residential care activities for the elderly and disabled
+623990,Other Residential Care Facilities,6,Life Sciences and Healthcare,135,Senior Housing Facilities,Q87.9.0,Other residential care activities
+325411,Medicinal and Botanical Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C21.1.0,Manufacture of basic pharmaceutical products
+325412,Pharmaceutical Preparation Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C21.2.0,Manufacture of pharmaceutical preparations
+325413,In-Vitro Diagnostic Substance Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C21.2.0,Manufacture of pharmaceutical preparations
+325414,Biological Product (except Diagnostic) Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C21.2.0,Manufacture of pharmaceutical preparations
+326211,Tire Manufacturing (except Retreading),7,Manufacturing and Distribution,42,Automotive – Manufacturing,C22.1.1,Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres
+336110,Automobile and Light Duty Motor Vehicle Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.1.0,Manufacture of motor vehicles
+336120,Heavy Duty Truck Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.1.0,Manufacture of motor vehicles
+336211,Motor Vehicle Body Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.2.0,Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers
+336212,Truck Trailer Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.2.0,Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers
+336213,Motor Home Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.2.0,"""Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers"""
+336214,Travel Trailer and Camper Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.2.0,Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers
+336310,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336320,Motor Vehicle Electrical and Electronic Equipment Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.1,Manufacture of electrical and electronic equipment for motor vehicles
+336330,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336340,Motor Vehicle Brake System Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336350,Motor Vehicle Transmission and Power Train Parts Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336360,Motor Vehicle Seating and Interior Trim Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336370,Motor Vehicle Metal Stamping,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+336390,Other Motor Vehicle Parts Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,C29.3.2,Manufacture of other parts and accessories for motor vehicles
+441227,"Motorcycle, ATV, and All Other Motor Vehicle Dealers",7,Manufacturing and Distribution,42,Automotive – Manufacturing,G45.4.0,"Sale, maintenance and repair of motorcycles and related parts and accessories"
+441330,Automotive Parts and Accessories Retailers,7,Manufacturing and Distribution,42,Automotive – Manufacturing,G45.3.2,Retail trade of motor vehicle parts and accessories
+334511,"Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",7,Manufacturing and Distribution,41,Aviation – Manufacturing,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+336411,Aircraft Manufacturing,7,Manufacturing and Distribution,41,Aviation – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+336412,Aircraft Engine and Engine Parts Manufacturing,7,Manufacturing and Distribution,41,Aviation – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+336413,Other Aircraft Parts and Auxiliary Equipment Manufacturing,7,Manufacturing and Distribution,41,Aviation – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+321211,Hardwood Veneer and Plywood Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.1,Manufacture of veneer sheets and wood-based panels
+321212,Softwood Veneer and Plywood Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.1,Manufacture of veneer sheets and wood-based panels
+321215,Engineered Wood Member Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.3,Manufacture of other builders' carpentry and joinery
+321219,Reconstituted Wood Product Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.1,Manufacture of veneer sheets and wood-based panels
+321911,Wood Window and Door Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.3,Manufacture of other builders' carpentry and joinery
+321912,"Cut Stock, Resawing Lumber, and Planing",7,Manufacturing and Distribution,136,Building Materials,C16.1.0,Sawmilling and planing of wood
+321918,Other Millwork (including Flooring),7,Manufacturing and Distribution,136,Building Materials,C16.2.3,Manufacture of other builders' carpentry and joinery
+321991,Manufactured Home (Mobile Home) Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C29.2.0,"""Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers"""
+321992,Prefabricated Wood Building Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C16.2.3,Manufacture of other builders' carpentry and joinery
+324121,Asphalt Paving Mixture and Block Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.9.9,Manufacture of other non-metallic mineral products n.e.c.
+324122,Asphalt Shingle and Coating Materials Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.9.9,Manufacture of other non-metallic mineral products n.e.c.
+327120,Clay Building Material and Refractories Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.3.2,"Manufacture of bricks, tiles and construction products, in baked clay"
+327211,Flat Glass Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.1.1,Manufacture of flat glass
+327310,Cement Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.5.1,Manufacture of cement
+327320,Ready-Mix Concrete Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.6.3,Manufacture of ready-mixed concrete
+327331,Concrete Block and Brick Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.6.1,Manufacture of concrete products for construction purposes
+327332,Concrete Pipe Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.6.1,Manufacture of concrete products for construction purposes
+327390,Other Concrete Product Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.6.9,"Manufacture of other articles of concrete, plaster and cement"
+327410,Lime Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.5.2,Manufacture of lime and plaster
+327420,Gypsum Product Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.6.2,Manufacture of plaster products for construction purposes
+327993,Mineral Wool Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.1.4,Manufacture of glass fibres
+327999,All Other Miscellaneous Nonmetallic Mineral Product Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C23.9.9,Manufacture of other non-metallic mineral products n.e.c.
+332311,Prefabricated Metal Building and Component Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C25.1.1,Manufacture of metal structures and parts of structures
+332312,Fabricated Structural Metal Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C25.1.1,Manufacture of metal structures and parts of structures
+332321,Metal Window and Door Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C25.1.2,Manufacture of doors and windows of metal
+332323,Ornamental and Architectural Metal Work Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C25.1.1,Manufacture of metal structures and parts of structures
+332510,Hardware Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C25.7.2,Manufacture of locks and hinges
+332911,Industrial Valve Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C28.1.4,Manufacture of other taps and valves
+332913,Plumbing Fixture Fitting and Trim Manufacturing,7,Manufacturing and Distribution,136,Building Materials,C28.1.4,Manufacture of other taps and valves
+423310,"Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",7,Manufacturing and Distribution,136,Building Materials,G46.7.3,"Wholesale of wood, construction materials and sanitary equipment"
+423320,"Brick, Stone, and Related Construction Material Merchant Wholesalers",7,Manufacturing and Distribution,136,Building Materials,G46.7.3,"Wholesale of wood, construction materials and sanitary equipment"
+423330,"Roofing, Siding, and Insulation Material Merchant Wholesalers",7,Manufacturing and Distribution,136,Building Materials,G46.7.3,"Wholesale of wood, construction materials and sanitary equipment"
+423390,Other Construction Material Merchant Wholesalers,7,Manufacturing and Distribution,136,Building Materials,G46.7.3,"Wholesale of wood, construction materials and sanitary equipment"
+444120,Paint and Wallpaper Retailers,7,Manufacturing and Distribution,136,Building Materials,G47.5.2,"Retail sale of hardware, paints and glass in specialised stores"
+444140,Hardware Retailers,7,Manufacturing and Distribution,136,Building Materials,G47.5.2,"Retail sale of hardware, paints and glass in specialised stores"
+444180,Other Building Material Dealers,7,Manufacturing and Distribution,136,Building Materials,G47.5.2,"Retail sale of hardware, paints and glass in specialised stores"
+314110,Carpet and Rug Mills,7,Manufacturing and Distribution,46,Consumer Products,C13.9.3,Manufacture of carpets and rugs
+314120,Curtain and Linen Mills,7,Manufacturing and Distribution,46,Consumer Products,C13.9.2,"Manufacture of made-up textile articles, except apparel"
+314910,Textile Bag and Canvas Mills,7,Manufacturing and Distribution,46,Consumer Products,C13.9.2,"Manufacture of made-up textile articles, except apparel"
+314994,"Rope, Cordage, Twine, Tire Cord, and Tire Fabric Mills",7,Manufacturing and Distribution,46,Consumer Products,C13.9.4,"Manufacture of cordage, rope, twine and netting"
+314999,All Other Miscellaneous Textile Product Mills,7,Manufacturing and Distribution,46,Consumer Products,C13.9.9,Manufacture of other textiles n.e.c.
+315120,Apparel Knitting Mills,7,Manufacturing and Distribution,46,Consumer Products,C14.3.9,Manufacture of other knitted and crocheted apparel
+315210,Cut and Sew Apparel Contractors,7,Manufacturing and Distribution,46,Consumer Products,C14.1.9,Manufacture of other wearing apparel and accessories
+315250,Cut and Sew Apparel Manufacturing (except Contractors),7,Manufacturing and Distribution,46,Consumer Products,C14.1.9,Manufacture of other wearing apparel and accessories
+315990,Apparel Accessories and Other Apparel Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C14.1.9,Manufacture of other wearing apparel and accessories
+316110,Leather and Hide Tanning and Finishing,7,Manufacturing and Distribution,46,Consumer Products,C15.1.1,Tanning and dressing of leather; dressing and dyeing of fur
+316210,Footwear Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C15.2.0,Manufacture of footwear
+316990,Other Leather and Allied Product Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C15.1.2,"Manufacture of luggage, handbags and the like, saddlery and harness"
+325611,Soap and Other Detergent Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C20.4.1,"Manufacture of soap and detergents, cleaning and polishing preparations"
+325612,Polish and Other Sanitation Good Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C20.4.1,"Manufacture of soap and detergents, cleaning and polishing preparations"
+325613,Surface Active Agent Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C20.4.1,"Manufacture of soap and detergents, cleaning and polishing preparations"
+325620,Toilet Preparation Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C20.4.2,Manufacture of perfumes and toilet preparations
+326220,Rubber and Plastics Hoses and Belting Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C22.1.9,Manufacture of other rubber products
+327110,"Pottery, Ceramics, and Plumbing Fixture Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C23.4,Manufacture of other porcelain and ceramic products
+327212,Other Pressed and Blown Glass and Glassware Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C23.1.9,"Manufacture and processing of other glass, including technical glassware"
+335220,Major Household Appliance Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C27.5.1,Manufacture of electric domestic appliances
+337110,Wood Kitchen Cabinet and Countertop Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.2,Manufacture of kitchen furniture
+337121,Upholstered Household Furniture Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.9,Manufacture of other furniture
+337122,Nonupholstered Wood Household Furniture Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.9,Manufacture of other furniture
+337126,Household Furniture (except Wood and Upholstered) Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.9,Manufacture of other furniture
+337127,Institutional Furniture Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.9,Manufacture of other furniture
+337211,Wood Office Furniture Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.1,Manufacture of office and shop furniture
+337212,Custom Architectural Woodwork and Millwork Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C16.2.3,Manufacture of other builders' carpentry and joinery
+337214,Office Furniture (except Wood) Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.1,Manufacture of office and shop furniture
+337215,"Showcase, Partition, Shelving, and Locker Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C31.0.1,Manufacture of office and shop furniture
+337910,Mattress Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C31.0.3,Manufacture of mattresses
+337920,Blind and Shade Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+339910,Jewelry and Silverware Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.1.2,Manufacture of jewellery and related articles
+339920,Sporting and Athletic Goods Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.3.0,Manufacture of sports goods
+339930,"Doll, Toy, and Game Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C32.4.0,Manufacture of games and toys
+339940,Office Supplies (except Paper) Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+339950,Sign Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+339991,"Gasket, Packing, and Sealing Device Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+339992,Musical Instrument Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.2.0,Manufacture of musical instruments
+339993,"Fastener, Button, Needle, and Pin Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C25.9.4,Manufacture of fasteners and screw machine products
+339994,"Broom, Brush, and Mop Manufacturing",7,Manufacturing and Distribution,46,Consumer Products,C32.9.1,Manufacture of brooms and brushes
+339995,Burial Casket Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+339999,All Other Miscellaneous Manufacturing,7,Manufacturing and Distribution,46,Consumer Products,C32.9.9,Other manufacturing n.e.c.
+423410,Photographic Equipment and Supplies Merchant Wholesalers,7,Manufacturing and Distribution,46,Consumer Products,G46.5.2,Wholesale of electronic and telecommunications equipment and parts
+332992,Small Arms Ammunition Manufacturing,7,Manufacturing and Distribution,173,Defence – Manufacturing,C25.4.0,Manufacture of weapons and ammunition
+332993,Ammunition (except Small Arms) Manufacturing,7,Manufacturing and Distribution,173,Defence – Manufacturing,C25.4.0,Manufacture of weapons and ammunition
+332994,"Small Arms, Ordnance, and Ordnance Accessories Manufacturing",7,Manufacturing and Distribution,173,Defence – Manufacturing,C25.4.0,Manufacture of weapons and ammunition
+336414,Guided Missile and Space Vehicle Manufacturing,7,Manufacturing and Distribution,173,Defence – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+336415,Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing,7,Manufacturing and Distribution,173,Defence – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+336419,Other Guided Missile and Space Vehicle Parts and Auxiliary Equipment Manufacturing,7,Manufacturing and Distribution,173,Defence – Manufacturing,C30.3.0,Manufacture of air and spacecraft and related machinery
+336992,"Military Armored Vehicle, Tank, and Tank Component Manufacturing",7,Manufacturing and Distribution,173,Defence – Manufacturing,C30.4.0,Manufacture of military fighting vehicles
+334111,Electronic Computer Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.2.0,Manufacture of computers and peripheral equipment
+334112,Computer Storage Device Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.2.0,Manufacture of computers and peripheral equipment
+334118,Computer Terminal and Other Computer Peripheral Equipment Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.2.0,Manufacture of computers and peripheral equipment
+334210,Telephone Apparatus Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.3.0,Manufacture of communication equipment
+334220,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.3.0,Manufacture of communication equipment
+334290,Other Communications Equipment Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.3.0,Manufacture of communication equipment
+334310,Audio and Video Equipment Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.4.0,Manufacture of consumer electronics
+334412,Bare Printed Circuit Board Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.1,Manufacture of electronic components
+334413,Semiconductor and Related Device Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.1,Manufacture of electronic components
+334416,"Capacitor, Resistor, Coil, Transformer, and Other Inductor Manufacturing",7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.1,Manufacture of electronic components
+334417,Electronic Connector Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.1,Manufacture of electronic components
+334418,Printed Circuit Assembly (Electronic Assembly) Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.2,Manufacture of loaded electronic boards
+334419,Other Electronic Component Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.1.1,Manufacture of electronic components
+334510,Electromedical and Electrotherapeutic Apparatus Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.6.0,"Manufacture of irradiation, electromedical and electrotherapeutic equipment"
+334515,Instrument Manufacturing for Measuring and Testing Electricity and Electrical Signals,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+334610,Manufacturing and Reproducing Magnetic and Optical Media,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C26.8.0,Manufacture of magnetic and optical media
+335131,Residential Electric Lighting Fixture Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.4.0,Manufacture of electric lighting equipment
+335132,"Commercial, Industrial, and Institutional Electric Lighting Fixture Manufacturing",7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.4.0,Manufacture of electric lighting equipment
+335139,Electric Lamp Bulb and Other Lighting Equipment Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.4.0,Manufacture of electric lighting equipment
+335210,Small Electrical Appliance Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.5.1,Manufacture of electric domestic appliances
+335921,Fiber Optic Cable Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.3.1,Manufacture of fibre optic cables
+335929,Other Communication and Energy Wire Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.3.2,Manufacture of other electronic and electric wires and cables
+335931,Current-Carrying Wiring Device Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.3.3,Manufacture of wiring devices
+335932,Noncurrent-Carrying Wiring Device Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.3.3,Manufacture of wiring devices
+335999,All Other Miscellaneous Electrical Equipment and Component Manufacturing,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,C27.9.0,Manufacture of other electrical equipment
+423430,Computer and Computer Peripheral Equipment and Software Merchant Wholesalers,7,Manufacturing and Distribution,140,Electronics and Technology - Manufacturing,G46.5.1,"Wholesale of computers, computer peripheral equipment and software"
+311211,Flour Milling,7,Manufacturing and Distribution,44,Food and Beverages,C10.6.1,Manufacture of grain mill products
+311212,Rice Milling,7,Manufacturing and Distribution,44,Food and Beverages,C10.6.1,Manufacture of grain mill products
+311213,Malt Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C11.0.6,Manufacture of malt
+311221,Wet Corn Milling and Starch Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.6.2,Manufacture of starches and starch products
+311224,Soybean and Other Oilseed Processing,7,Manufacturing and Distribution,44,Food and Beverages,C10.4.1,Manufacture of oils and fats
+311225,Fats and Oils Refining and Blending,7,Manufacturing and Distribution,44,Food and Beverages,C10.4.1,Manufacture of oils and fats
+311230,Breakfast Cereal Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.6.1,Manufacture of grain mill products
+311313,Beet Sugar Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.1,Manufacture of sugar
+311314,Cane Sugar Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.1,Manufacture of sugar
+311340,Nonchocolate Confectionery Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.2,"Manufacture of cocoa, chocolate and sugar confectionery"
+311351,Chocolate and Confectionery Manufacturing from Cacao Beans,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.2,"Manufacture of cocoa, chocolate and sugar confectionery"
+311352,Confectionery Manufacturing from Purchased Chocolate,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.2,"Manufacture of cocoa, chocolate and sugar confectionery"
+311411,"Frozen Fruit, Juice, and Vegetable Manufacturing",7,Manufacturing and Distribution,44,Food and Beverages,C10.3.9,Other processing and preserving of fruit and vegetables
+311412,Frozen Specialty Food Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.5,Manufacture of prepared meals and dishes
+311421,Fruit and Vegetable Canning,7,Manufacturing and Distribution,44,Food and Beverages,C10.3.9,Other processing and preserving of fruit and vegetables
+311422,Specialty Canning,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.6,Manufacture of homogenised food preparations and dietetic food
+311423,Dried and Dehydrated Food Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.3.9,Other processing and preserving of fruit and vegetables
+311511,Fluid Milk Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.5.1,Operation of dairies and cheese making
+311512,Creamery Butter Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.5.1,Operation of dairies and cheese making
+311513,Cheese Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.5.1,Operation of dairies and cheese making
+311514,"Dry, Condensed, and Evaporated Dairy Product Manufacturing",7,Manufacturing and Distribution,44,Food and Beverages,C10.5.1,Operation of dairies and cheese making
+311520,Ice Cream and Frozen Dessert Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.5.2,Manufacture of ice cream
+311611,Animal (except Poultry) Slaughtering,7,Manufacturing and Distribution,44,Food and Beverages,C10.1.1,Processing and preserving of meat
+311612,Meat Processed from Carcasses,7,Manufacturing and Distribution,44,Food and Beverages,C10.1.1,Processing and preserving of meat
+311613,Rendering and Meat Byproduct Processing,7,Manufacturing and Distribution,44,Food and Beverages,C10.4.1,Manufacture of oils and fats
+311615,Poultry Processing,7,Manufacturing and Distribution,44,Food and Beverages,C10.1.2,Processing and preserving of poultry meat
+311710,Seafood Product Preparation and Packaging,7,Manufacturing and Distribution,44,Food and Beverages,C10.2.0,"Processing and preserving of fish, crustaceans and molluscs"
+311811,Retail Bakeries,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.4,"Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores"
+311812,Commercial Bakeries,7,Manufacturing and Distribution,44,Food and Beverages,C10.7.1,Manufacture of bread; manufacture of fresh pastry goods and cakes
+311813,"Frozen Cakes, Pies, and Other Pastries Manufacturing",7,Manufacturing and Distribution,44,Food and Beverages,C10.7.2,Manufacture of rusks and biscuits; manufacture of preserved pastry goods and cakes
+311821,Cookie and Cracker Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.7.2,"""Manufacture of rusks and biscuits; manufacture of preserved pastry goods and cakes"""
+311824,"Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour",7,Manufacturing and Distribution,44,Food and Beverages,C10.7.3,"Manufacture of macaroni, noodles, couscous and similar farinaceous products"
+311830,Tortilla Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.7.1,Manufacture of bread; manufacture of fresh pastry goods and cakes
+311911,Roasted Nuts and Peanut Butter Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.3.9,Other processing and preserving of fruit and vegetables
+311919,Other Snack Food Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.9,Manufacture of other food products n.e.c.
+311920,Coffee and Tea Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.3,Processing of tea and coffee
+311930,Flavoring Syrup and Concentrate Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C11.0.7,Manufacture of soft drinks; production of mineral waters and other bottled waters
+311941,"Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",7,Manufacturing and Distribution,44,Food and Beverages,C10.8.4,Manufacture of condiments and seasonings
+311942,Spice and Extract Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.4,Manufacture of condiments and seasonings
+311991,Perishable Prepared Food Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.5,Manufacture of prepared meals and dishes
+311999,All Other Miscellaneous Food Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.9,Manufacture of other food products n.e.c.
+312111,Soft Drink Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C11.0.7,Manufacture of soft drinks; production of mineral waters and other bottled waters
+312112,Bottled Water Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C11.0.7,"""Manufacture of soft drinks; production of mineral waters and other bottled waters"""
+312113,Ice Manufacturing,7,Manufacturing and Distribution,44,Food and Beverages,C10.8.9,Manufacture of other food products n.e.c.
+445110,Supermarkets and Other Grocery Retailers (except Convenience Retailers),7,Manufacturing and Distribution,44,Food and Beverages,G47.1.1,"Retail sale in non-specialised stores with food, beverages or tobacco predominating"
+445131,Convenience Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.1.1,"Retail sale in non-specialised stores with food, beverages or tobacco predominating"
+445132,Vending Machine Operators,7,Manufacturing and Distribution,44,Food and Beverages,G47.9.9,"Other retail sale not in stores, stalls or markets"
+445230,Fruit and Vegetable Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.1,Retail sale of fruit and vegetables in specialised stores
+445240,Meat Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.2,Retail sale of meat and meat products in specialised stores
+445250,Fish and Seafood Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.3,"Retail sale of fish, crustaceans and molluscs in specialised stores"
+445291,Baked Goods Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.4,"Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores"
+445292,Confectionery and Nut Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.4,"Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores"
+445298,All Other Specialty Food Retailers,7,Manufacturing and Distribution,44,Food and Beverages,G47.2.9,Other retail sale of food in specialised stores
+325920,Explosives Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.5.1,Manufacture of explosives
+313110,"Fiber, Yarn, and Thread Mills",7,Manufacturing and Distribution,47,Industrial Products,C13.1.0,Preparation and spinning of textile fibres
+313210,Broadwoven Fabric Mills,7,Manufacturing and Distribution,47,Industrial Products,C13.2.0,Weaving of textiles
+313220,Narrow Fabric Mills and Schiffli Machine Embroidery,7,Manufacturing and Distribution,47,Industrial Products,C13.9.9,Manufacture of other textiles n.e.c.
+313230,Nonwoven Fabric Mills,7,Manufacturing and Distribution,47,Industrial Products,C13.9.5,"Manufacture of non-wovens and articles made from non-wovens, except apparel"
+313240,Knit Fabric Mills,7,Manufacturing and Distribution,47,Industrial Products,C13.9.1,Manufacture of knitted and crocheted fabrics
+313310,Textile and Fabric Finishing Mills,7,Manufacturing and Distribution,47,Industrial Products,C13.3.0,Finishing of textiles
+313320,Fabric Coating Mills,7,Manufacturing and Distribution,47,Industrial Products,C13.3.0,Finishing of textiles
+321113,Sawmills,7,Manufacturing and Distribution,47,Industrial Products,C16.1.0,Sawmilling and planing of wood
+321114,Wood Preservation,7,Manufacturing and Distribution,47,Industrial Products,C16.1.0,Sawmilling and planing of wood
+321920,Wood Container and Pallet Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C16.2.4,Manufacture of wooden containers
+321999,All Other Miscellaneous Wood Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C16.2.9,"Manufacture of other products of wood; manufacture of articles of cork, straw and plaiting materials"
+322110,Pulp Mills,7,Manufacturing and Distribution,47,Industrial Products,C17.1.1,Manufacture of pulp
+322120,Paper Mills,7,Manufacturing and Distribution,47,Industrial Products,C17.1.2,Manufacture of paper and paperboard
+322130,Paperboard Mills,7,Manufacturing and Distribution,47,Industrial Products,C17.1.2,Manufacture of paper and paperboard
+322211,Corrugated and Solid Fiber Box Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.1,Manufacture of corrugated paper and paperboard and of containers of paper and paperboard
+322212,Folding Paperboard Box Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.1,Manufacture of corrugated paper and paperboard and of containers of paper and paperboard
+322219,Other Paperboard Container Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.1,Manufacture of corrugated paper and paperboard and of containers of paper and paperboard
+322220,Paper Bag and Coated and Treated Paper Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.9,Manufacture of other articles of paper and paperboard
+322230,Stationery Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.3,Manufacture of paper stationery
+322291,Sanitary Paper Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.2,Manufacture of household and sanitary goods and of toilet requisites
+322299,All Other Converted Paper Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C17.2.9,Manufacture of other articles of paper and paperboard
+323111,Commercial Printing (except Screen and Books),7,Manufacturing and Distribution,47,Industrial Products,C18.1.2,Other printing
+323113,Commercial Screen Printing,7,Manufacturing and Distribution,47,Industrial Products,C18.1.2,Other printing
+323117,Books Printing,7,Manufacturing and Distribution,47,Industrial Products,C18.1.2,Other printing
+323120,Support Activities for Printing,7,Manufacturing and Distribution,47,Industrial Products,C18.1.4,Binding and related services
+324191,Petroleum Lubricating Oil and Grease Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C19.2.0,Manufacture of refined petroleum products
+324199,All Other Petroleum and Coal Products Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C19.2.0,Manufacture of refined petroleum products
+325110,Petrochemical Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.4,Manufacture of other organic basic chemicals
+325120,Industrial Gas Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.1,Manufacture of industrial gases
+325130,Synthetic Dye and Pigment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.2,Manufacture of dyes and pigments
+325180,Other Basic Inorganic Chemical Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.3,Manufacture of other inorganic basic chemicals
+325193,Ethyl Alcohol Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.4,Manufacture of other organic basic chemicals
+325194,"Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C20.1.4,Manufacture of other organic basic chemicals
+325199,All Other Basic Organic Chemical Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.4,Manufacture of other organic basic chemicals
+325211,Plastics Material and Resin Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.6,Manufacture of plastics in primary forms
+325212,Synthetic Rubber Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.1.7,Manufacture of synthetic rubber in primary forms
+325220,Artificial and Synthetic Fibers and Filaments Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.6.0,Manufacture of man-made fibres
+325510,Paint and Coating Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.3.0,"Manufacture of paints, varnishes and similar coatings, printing ink and mastics"
+325520,Adhesive Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.5.2,Manufacture of glues
+325910,Printing Ink Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.3.0,"Manufacture of paints, varnishes and similar coatings, printing ink and mastics"
+325991,Custom Compounding of Purchased Resins,7,Manufacturing and Distribution,47,Industrial Products,C20.5.9,Manufacture of other chemical products n.e.c.
+325992,"Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C20.5.9,Manufacture of other chemical products n.e.c.
+325998,All Other Miscellaneous Chemical Product and Preparation Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C20.5.9,Manufacture of other chemical products n.e.c.
+326111,Plastics Bag and Pouch Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.2,Manufacture of plastic packing goods
+326112,Plastics Packaging Film and Sheet (including Laminated) Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.2,Manufacture of plastic packing goods
+326113,Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.1,"Manufacture of plastic plates, sheets, tubes and profiles"
+326121,Unlaminated Plastics Profile Shape Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.1,"Manufacture of plastic plates, sheets, tubes and profiles"
+326122,Plastics Pipe and Pipe Fitting Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.1,"Manufacture of plastic plates, sheets, tubes and profiles"
+326130,"Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C22.2.1,"Manufacture of plastic plates, sheets, tubes and profiles"
+326140,Polystyrene Foam Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.9,Manufacture of other plastic products
+326150,Urethane and Other Foam Product (except Polystyrene) Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.9,Manufacture of other plastic products
+326160,Plastics Bottle Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.2,Manufacture of plastic packing goods
+326191,Plastics Plumbing Fixture Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.3,Manufacture of builders? ware of plastic
+326199,All Other Plastics Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.2.9,Manufacture of other plastic products
+326291,Rubber Product Manufacturing for Mechanical Use,7,Manufacturing and Distribution,47,Industrial Products,C22.1.9,Manufacture of other rubber products
+326299,All Other Rubber Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C22.1.9,Manufacture of other rubber products
+327213,Glass Container Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C23.1.3,Manufacture of hollow glass
+327215,Glass Product Manufacturing Made of Purchased Glass,7,Manufacturing and Distribution,47,Industrial Products,C23.1.2,Shaping and processing of flat glass
+327910,Abrasive Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C23.9.1,Production of abrasive products
+327991,Cut Stone and Stone Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C23.7.0,"Cutting, shaping and finishing of stone"
+327992,Ground or Treated Mineral and Earth Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C23.9.9,Manufacture of other non-metallic mineral products n.e.c.
+331110,Iron and Steel Mills and Ferroalloy Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C24.1.0,Manufacture of basic iron and steel and of ferro-alloys
+331210,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,7,Manufacturing and Distribution,47,Industrial Products,C24.2.0,"Manufacture of tubes, pipes, hollow profiles and related fittings, of steel"
+331221,Rolled Steel Shape Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C24.3.2,Cold rolling of narrow strip
+331222,Steel Wire Drawing,7,Manufacturing and Distribution,47,Industrial Products,C24.3.4,Cold drawing of wire
+331313,Alumina Refining and Primary Aluminum Production,7,Manufacturing and Distribution,47,Industrial Products,C24.4.2,Aluminium production
+331314,Secondary Smelting and Alloying of Aluminum,7,Manufacturing and Distribution,47,Industrial Products,C24.4.2,Aluminium production
+331315,"Aluminum Sheet, Plate, and Foil Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C24.4.2,Aluminium production
+331318,"Other Aluminum Rolling, Drawing, and Extruding",7,Manufacturing and Distribution,47,Industrial Products,C24.4.2,Aluminium production
+331410,Nonferrous Metal (except Aluminum) Smelting and Refining,7,Manufacturing and Distribution,47,Industrial Products,C24.4.5,Other non-ferrous metal production
+331420,"Copper Rolling, Drawing, Extruding, and Alloying",7,Manufacturing and Distribution,47,Industrial Products,C24.4.4,Copper production
+331491,"Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding",7,Manufacturing and Distribution,47,Industrial Products,C24.4.5,Other non-ferrous metal production
+331492,"Secondary Smelting, Refining, and Alloying of Nonferrous Metal (except Copper and Aluminum)",7,Manufacturing and Distribution,47,Industrial Products,C24.4.5,Other non-ferrous metal production
+331511,Iron Foundries,7,Manufacturing and Distribution,47,Industrial Products,C24.5.1,Casting of iron
+331512,Steel Investment Foundries,7,Manufacturing and Distribution,47,Industrial Products,C24.5.2,Casting of steel
+331513,Steel Foundries (except Investment),7,Manufacturing and Distribution,47,Industrial Products,C24.5.2,Casting of steel
+331523,Nonferrous Metal Die-Casting Foundries,7,Manufacturing and Distribution,47,Industrial Products,C24.5.3,Casting of light metals
+331524,Aluminum Foundries (except Die-Casting),7,Manufacturing and Distribution,47,Industrial Products,C24.5.3,Casting of light metals
+331529,Other Nonferrous Metal Foundries (except Die-Casting),7,Manufacturing and Distribution,47,Industrial Products,C24.5.4,Casting of other non-ferrous metals
+332111,Iron and Steel Forging,7,Manufacturing and Distribution,47,Industrial Products,C25.5.0,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy"
+332112,Nonferrous Forging,7,Manufacturing and Distribution,47,Industrial Products,C25.5.0,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy"
+332114,Custom Roll Forming,7,Manufacturing and Distribution,47,Industrial Products,C25.5.0,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy"
+332117,Powder Metallurgy Part Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.5.0,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy"
+332119,"Metal Crown, Closure, and Other Metal Stamping (except Automotive)",7,Manufacturing and Distribution,47,Industrial Products,C25.5.0,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy"
+332215,"Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+332216,Saw Blade and Handtool Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.7.3,Manufacture of tools
+332313,Plate Work Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+332322,Sheet Metal Work Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+332410,Power Boiler and Heat Exchanger Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.3.0,"Manufacture of steam generators, except central heating hot water boilers"
+332420,Metal Tank (Heavy Gauge) Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.2.9,"Manufacture of other tanks, reservoirs and containers of metal"
+332431,Metal Can Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.2,Manufacture of light metal packaging
+332439,Other Metal Container Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.1,Manufacture of steel drums and similar containers
+332613,Spring Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.3,"Manufacture of wire products, chain and springs"
+332618,Other Fabricated Wire Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.3,"Manufacture of wire products, chain and springs"
+332710,Machine Shops,7,Manufacturing and Distribution,47,Industrial Products,C25.6.2,Machining
+332721,Precision Turned Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.6.2,Machining
+332722,"Bolt, Nut, Screw, Rivet, and Washer Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C25.9.4,Manufacture of fasteners and screw machine products
+332811,Metal Heat Treating,7,Manufacturing and Distribution,47,Industrial Products,C25.6.1,Treatment and coating of metals
+332812,"Metal Coating, Engraving (except Jewelry and Silverware), and Allied Services to Manufacturers",7,Manufacturing and Distribution,47,Industrial Products,C25.6.1,Treatment and coating of metals
+332813,"Electroplating, Plating, Polishing, Anodizing, and Coloring",7,Manufacturing and Distribution,47,Industrial Products,C25.6.1,Treatment and coating of metals
+332912,Fluid Power Valve and Hose Fitting Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.2,Manufacture of fluid power equipment
+332919,Other Metal Valve and Pipe Fitting Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+332991,Ball and Roller Bearing Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.5,"Manufacture of bearings, gears, gearing and driving elements"
+332996,Fabricated Pipe and Pipe Fitting Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+332999,All Other Miscellaneous Fabricated Metal Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.9.9,Manufacture of other fabricated metal products n.e.c.
+333111,Farm Machinery and Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.3.0,Manufacture of agricultural and forestry machinery
+333112,Lawn and Garden Tractor and Home Lawn and Garden Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.3.0,Manufacture of agricultural and forestry machinery
+333120,Construction Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.2,"Manufacture of machinery for mining, quarrying and construction"
+333131,Mining Machinery and Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.2,"Manufacture of machinery for mining, quarrying and construction"
+333132,Oil and Gas Field Machinery and Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.2,"Manufacture of machinery for mining, quarrying and construction"
+333241,Food Product Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.3,"Manufacture of machinery for food, beverage and tobacco processing"
+333242,Semiconductor Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.9,Manufacture of other special-purpose machinery n.e.c.
+333243,"Sawmill, Woodworking, and Paper Machinery Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C28.9.5,Manufacture of machinery for paper and paperboard production
+333248,All Other Industrial Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.9,Manufacture of other special-purpose machinery n.e.c.
+333310,Commercial and Service Industry Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.9,Manufacture of other special-purpose machinery n.e.c.
+333413,Industrial and Commercial Fan and Blower and Air Purification Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.5,Manufacture of non-domestic cooling and ventilation equipment
+333414,Heating Equipment (except Warm Air Furnaces) Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.2.1,Manufacture of central heating radiators and boilers
+333415,Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.5,Manufacture of non-domestic cooling and ventilation equipment
+333511,Industrial Mold Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.7.3,Manufacture of tools
+333514,"Special Die and Tool, Die Set, Jig, and Fixture Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C25.7.3,Manufacture of tools
+333515,Cutting Tool and Machine Tool Accessory Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C25.7.3,Manufacture of tools
+333517,Machine Tool Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.4.9,Manufacture of other machine tools
+333519,Rolling Mill and Other Metalworking Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.1,Manufacture of machinery for metallurgy
+333611,Turbine and Turbine Generator Set Units Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.1,"Manufacture of engines and turbines, except aircraft, vehicle and cycle engines"
+333612,"Speed Changer, Industrial High-Speed Drive, and Gear Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C28.1.5,"Manufacture of bearings, gears, gearing and driving elements"
+333613,Mechanical Power Transmission Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.5,"Manufacture of bearings, gears, gearing and driving elements"
+333618,Other Engine Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.1,"Manufacture of engines and turbines, except aircraft, vehicle and cycle engines"
+333912,Air and Gas Compressor Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.3,Manufacture of other pumps and compressors
+333914,"Measuring, Dispensing, and Other Pumping Equipment Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C28.1.3,Manufacture of other pumps and compressors
+333921,Elevator and Moving Stairway Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.2,Manufacture of lifting and handling equipment
+333922,Conveyor and Conveying Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.2,Manufacture of lifting and handling equipment
+333923,"Overhead Traveling Crane, Hoist, and Monorail System Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C28.2.2,Manufacture of lifting and handling equipment
+333924,"Industrial Truck, Tractor, Trailer, and Stacker Machinery Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C28.2.2,Manufacture of lifting and handling equipment
+333991,Power-Driven Handtool Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.4,Manufacture of power-driven hand tools
+333992,Welding and Soldering Equipment Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.9,Manufacture of other special-purpose machinery n.e.c.
+333993,Packaging Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.9.9,Manufacture of other special-purpose machinery n.e.c.
+333994,Industrial Process Furnace and Oven Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.1,"Manufacture of ovens, furnaces and furnace burners"
+333995,Fluid Power Cylinder and Actuator Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.2,Manufacture of fluid power equipment
+333996,Fluid Power Pump and Motor Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.1.2,Manufacture of fluid power equipment
+333998,All Other Miscellaneous General Purpose Machinery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C28.2.9,Manufacture of other general-purpose machinery n.e.c.
+334512,"Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use",7,Manufacturing and Distribution,47,Industrial Products,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+334513,"Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables",7,Manufacturing and Distribution,47,Industrial Products,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+334514,Totalizing Fluid Meter and Counting Device Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+334516,Analytical Laboratory Instrument Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C26.5.1,"Manufacture of instruments and appliances for measuring, testing and navigation"
+334519,Other Measuring and Controlling Device Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C26.5,"Manufacture of instruments and appliances for measuring, testing and navigation; watches and clocks"
+335311,"Power, Distribution, and Specialty Transformer Manufacturing",7,Manufacturing and Distribution,47,Industrial Products,C27.1.1,"Manufacture of electric motors, generators and transformers"
+335312,Motor and Generator Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C27.1.1,"Manufacture of electric motors, generators and transformers"
+335313,Switchgear and Switchboard Apparatus Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C27.1.2,Manufacture of electricity distribution and control apparatus
+335314,Relay and Industrial Control Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C27.1.2,Manufacture of electricity distribution and control apparatus
+335910,Battery Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C27.2.0,Manufacture of batteries and accumulators
+335991,Carbon and Graphite Product Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C23.9.9,Manufacture of other non-metallic mineral products n.e.c.
+423420,Office Equipment Merchant Wholesalers,7,Manufacturing and Distribution,47,Industrial Products,G46.6.6,Wholesale of other office machinery and equipment
+423440,Other Commercial Equipment Merchant Wholesalers,7,Manufacturing and Distribution,47,Industrial Products,G46.6.9,Wholesale of other machinery and equipment
+423460,Ophthalmic Goods Merchant Wholesalers,7,Manufacturing and Distribution,47,Industrial Products,G46.4.6,Wholesale of pharmaceutical goods
+336510,Railroad Rolling Stock Manufacturing,7,Manufacturing and Distribution,47,Industrial Products,C30.2.0,Manufacture of railway locomotives and rolling stock
+311111,Dog and Cat Food Manufacturing,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,C10.9.2,Manufacture of prepared pet foods
+311119,Other Animal Food Manufacturing,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,C10.9.1,Manufacture of prepared feeds for farm animals
+336991,"Motorcycle, Bicycle, and Parts Manufacturing",7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,C30.9.2,Manufacture of bicycles and invalid carriages
+336999,All Other Transportation Equipment Manufacturing,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,C30.9.9,Manufacture of other transport equipment n.e.c.
+493110,General Warehousing and Storage,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,H52.1.0,Warehousing and storage
+493120,Refrigerated Warehousing and Storage,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,H52.1.0,Warehousing and storage
+493190,Other Warehousing and Storage,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,H52.1.0,Warehousing and storage
+532420,Office Machinery and Equipment Rental and Leasing,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,N77.3.3,Renting and leasing of office machinery and equipment (including computers)
+532490,Other Commercial and Industrial Machinery and Equipment Rental and Leasing,7,Manufacturing and Distribution,49,Manufacturing and Distribution Other,N77.3.9,"Renting and leasing of other machinery, equipment and tangible goods n.e.c."
+334517,Irradiation Apparatus Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C26.6.0,"Manufacture of irradiation, electromedical and electrotherapeutic equipment"
+339112,Surgical and Medical Instrument Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C32.5.0,Manufacture of medical and dental instruments and supplies
+339113,Surgical Appliance and Supplies Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C32.5.0,Manufacture of medical and dental instruments and supplies
+339114,Dental Equipment and Supplies Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C32.5.0,Manufacture of medical and dental instruments and supplies
+339115,Ophthalmic Goods Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C32.5.0,Manufacture of medical and dental instruments and supplies
+339116,Dental Laboratories,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,C32.5.0,Manufacture of medical and dental instruments and supplies
+423450,"Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,G46.4.6,Wholesale of pharmaceutical goods
+488991,Packing and Crating,7,Manufacturing and Distribution,137,Postal and Distrbution,N82.9.2,Packaging activities
+491110,Postal Service,7,Manufacturing and Distribution,137,Postal and Distrbution,H53.1.0,Postal activities under universal service obligation
+492110,Couriers and Express Delivery Services,7,Manufacturing and Distribution,137,Postal and Distrbution,H53.2.0,Other postal and courier activities
+492210,Local Messengers and Local Delivery,7,Manufacturing and Distribution,137,Postal and Distrbution,H53.2.0,Other postal and courier activities
+561431,Private Mail Centers,7,Manufacturing and Distribution,137,Postal and Distrbution,N82.1.9,"Photocopying, document preparation and other specialised office support activities"
+561910,Packaging and Labeling Services,7,Manufacturing and Distribution,137,Postal and Distrbution,N82.9.2,Packaging activities
+927110,Space Research and Technology,7,Manufacturing and Distribution,138,Space,M72.1.9,Other research and experimental development on natural sciences and engineering
+312120,Breweries,7,Manufacturing and Distribution,139,"Wine, Breweries and Distilleries",C11.0.5,Manufacture of beer
+312130,Wineries,7,Manufacturing and Distribution,139,"Wine, Breweries and Distilleries",C11.0.2,Manufacture of wine from grape
+312140,Distilleries,7,Manufacturing and Distribution,139,"Wine, Breweries and Distilleries",C11.0.1,"Distilling, rectifying and blending of spirits"
+445320,"Beer, Wine, and Liquor Retailers",7,Manufacturing and Distribution,139,"Wine, Breweries and Distilleries",G47.2.5,Retail sale of beverages in specialised stores
+541430,Graphic Design Services,9,Media,58,Advertising,M74.1.0,Specialised design activities
+541810,Advertising Agencies,9,Media,58,Advertising,M73.1.1,Advertising agencies
+541820,Public Relations Agencies,9,Media,58,Advertising,M70.2.1,Public relations and communication activities
+541830,Media Buying Agencies,9,Media,58,Advertising,M73.1.2,Media representation
+541840,Media Representatives,9,Media,58,Advertising,M73.1.2,Media representation
+541850,Indoor and Outdoor Display Advertising,9,Media,58,Advertising,M73.1.2,Media representation
+541860,Direct Mail Advertising,9,Media,58,Advertising,M73.1.1,Advertising agencies
+541870,Advertising Material Distribution Services,9,Media,58,Advertising,N/A,Empty Response
+541890,Other Services Related to Advertising,9,Media,58,Advertising,M74.9.0,"Other professional, scientific and technical activities n.e.c."
+541910,Marketing Research and Public Opinion Polling,9,Media,58,Advertising,M73.2.0,Market research and public opinion polling
+711310,"Promoters of Performing Arts, Sports, and Similar Events with Facilities",9,Media,141,Agents and Promoters,R93.1.1,Operation of sports facilities
+711320,"Promoters of Performing Arts, Sports, and Similar Events without Facilities",9,Media,141,Agents and Promoters,R90.0.2,Support activities to performing arts
+711410,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",9,Media,141,Agents and Promoters,M74.9.0,"Other professional, scientific and technical activities n.e.c."
+516210,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",9,Media,67,Media Other,J60.2.0,Television programming and broadcasting activities
+541922,Commercial Photography,9,Media,67,Media Other,M74.2.0,Photographic activities
+561920,Convention and Trade Show Organizers,9,Media,67,Media Other,N82.3.0,Organisation of conventions and trade shows
+512230,Music Publishers,9,Media,65,Music,J59.2.0,Sound recording and music publishing activities
+512240,Sound Recording Studios,9,Media,65,Music,J59.2.0,Sound recording and music publishing activities
+512250,Record Production and Distribution,9,Media,65,Music,J59.2.0,Sound recording and music publishing activities
+512290,Other Sound Recording Industries,9,Media,65,Music,J59.2.0,Sound recording and music publishing activities
+513110,Newspaper Publishers,9,Media,64,Publishing,J58.1.3,Publishing of newspapers
+513120,Periodical Publishers,9,Media,64,Publishing,J58.1.4,Publishing of journals and periodicals
+513130,Book Publishers,9,Media,64,Publishing,J58.1.1,Book publishing
+513140,Directory and Mailing List Publishers,9,Media,64,Publishing,J58.1.2,Publishing of directories and mailing lists
+513191,Greeting Card Publishers,9,Media,64,Publishing,J58.1.9,Other publishing activities
+513199,All Other Publishers,9,Media,64,Publishing,J58.1.9,Other publishing activities
+516110,Radio Broadcasting Stations,9,Media,66,Radio,J60.1.0,Radio broadcasting
+711211,Sports Teams and Clubs,9,Media,63,Sports,R93.1.2,Activities of sport clubs
+711212,Racetracks,9,Media,63,Sports,R93.1.1,Operation of sports facilities
+711219,Other Spectator Sports,9,Media,63,Sports,R93.1.9,Other sports activities
+711110,Theater Companies and Dinner Theaters,9,Media,60,Stage/Theatre,R90.0.1,Performing arts
+711120,Dance Companies,9,Media,60,Stage/Theatre,R90.0.1,Performing arts
+711130,Musical Groups and Artists,9,Media,60,Stage/Theatre,R90.0.1,Performing arts
+711190,Other Performing Arts Companies,9,Media,60,Stage/Theatre,R90.0.1,Performing arts
+711510,"Independent Artists, Writers, and Performers",9,Media,60,Stage/Theatre,R90.0.3,Artistic creation
+512110,Motion Picture and Video Production,9,Media,59,TV and Film,J59.1.1,"Motion picture, video and television programme production activities"
+512120,Motion Picture and Video Distribution,9,Media,59,TV and Film,J59.1.3,"Motion picture, video and television programme distribution activities"
+512131,Motion Picture Theaters (except Drive-Ins),9,Media,59,TV and Film,J59.1.4,Motion picture projection activities
+512132,Drive-In Motion Picture Theaters,9,Media,59,TV and Film,J59.1.4,Motion picture projection activities
+512191,Teleproduction and Other Postproduction Services,9,Media,59,TV and Film,J59.1.2,"Motion picture, video and television programme post-production activities"
+512199,Other Motion Picture and Video Industries,9,Media,59,TV and Film,R91.0.1,Library and archives activities
+516120,Television Broadcasting Stations,9,Media,59,TV and Film,J60.2.0,Television programming and broadcasting activities
+813910,Business Associations,2,Not For Profit,142,"Business, Political and Professional Organizations",S94.1.1,Activities of business and employers membership organisations
+813920,Professional Organizations,2,Not For Profit,142,"Business, Political and Professional Organizations",S94.1.2,Activities of professional membership organisations
+813930,Labor Unions and Similar Labor Organizations,2,Not For Profit,142,"Business, Political and Professional Organizations",S94.2.0,Activities of trade unions
+813940,Political Organizations,2,Not For Profit,142,"Business, Political and Professional Organizations",S94.9.2,Activities of political organisations
+813990,"Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",2,Not For Profit,142,"Business, Political and Professional Organizations",S94.9.9,Activities of other membership organisations n.e.c.
+921110,Executive Offices,2,Not For Profit,142,"Business, Political and Professional Organizations",O84.1.1,General public administration activities
+921120,Legislative Bodies,2,Not For Profit,142,"Business, Political and Professional Organizations",O84.1.1,General public administration activities
+921140,"Executive and Legislative Offices, Combined",2,Not For Profit,142,"Business, Political and Professional Organizations",O84.1.1,General public administration activities
+921150,American Indian and Alaska Native Tribal Governments,2,Not For Profit,142,"Business, Political and Professional Organizations",O84.1.1,General public administration activities
+921190,Other General Government Support,2,Not For Profit,142,"Business, Political and Professional Organizations",O84.1.1,General public administration activities
+922110,Courts,2,Not For Profit,143,Courts and Safety,O84.2.3,Justice and judicial activities
+922120,Police Protection,2,Not For Profit,143,Courts and Safety,O84.2.4,Public order and safety activities
+922130,Legal Counsel and Prosecution,2,Not For Profit,143,Courts and Safety,O84.2.3,Justice and judicial activities
+922140,Correctional Institutions,2,Not For Profit,143,Courts and Safety,O84.2.4,Public order and safety activities
+922150,Parole Offices and Probation Offices,2,Not For Profit,143,Courts and Safety,O84.2.3,Justice and judicial activities
+922160,Fire Protection,2,Not For Profit,143,Courts and Safety,O84.2.5,Fire service activities
+922190,"Other Justice, Public Order, and Safety Activities",2,Not For Profit,143,Courts and Safety,O84.2.4,Public order and safety activities
+611110,Elementary and Secondary Schools,2,Not For Profit,8,Education,P85.3.1,General secondary education
+611210,Junior Colleges,2,Not For Profit,8,Education,P85.4.1,Post-secondary non-tertiary education
+611310,"Colleges, Universities, and Professional Schools",2,Not For Profit,8,Education,P85.4.2,Tertiary education
+611410,Business and Secretarial Schools,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611420,Computer Training,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611430,Professional and Management Development Training,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611511,Cosmetology and Barber Schools,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611512,Flight Training,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611513,Apprenticeship Training,2,Not For Profit,8,Education,P85.4.1,Post-secondary non-tertiary education
+611519,Other Technical and Trade Schools,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611610,Fine Arts Schools,2,Not For Profit,8,Education,P85.5.2,Cultural education
+611620,Sports and Recreation Instruction,2,Not For Profit,8,Education,P85.5.1,Sports and recreation education
+611630,Language Schools,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611691,Exam Preparation and Tutoring,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611692,Automobile Driving Schools,2,Not For Profit,8,Education,P85.5.3,Driving school activities
+611699,All Other Miscellaneous Schools and Instruction,2,Not For Profit,8,Education,P85.5.9,Other education n.e.c.
+611710,Educational Support Services,2,Not For Profit,8,Education,P85.6.0,Educational support activities
+519210,Libraries and Archives,2,Not For Profit,8,Education,R91.0.1,Library and archives activities
+813211,Grantmaking Foundations,2,Not For Profit,144,Grants,K64.3.0,"Trusts, funds and similar financial entities"
+813219,Other Grantmaking and Giving Services,2,Not For Profit,144,Grants,S94.9.9,Activities of other membership organisations n.e.c.
+813410,Civic and Social Organizations,2,Not For Profit,145,Health and Human Services,S94.9.9,Activities of other membership organisations n.e.c.
+813110,Religious Organizations,2,Not For Profit,146,Religious Organisations,S94.9.1,Activities of religious organisations
+221330,Steam and Air-Conditioning Supply,16,Other,0,Other (uncategorized),D35.3.0,Steam and air conditioning supply
+533110,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),16,Other,0,Other (uncategorized),N77.4.0,"Leasing of intellectual property and similar products, except copyrighted works"
+541921,"Photography Studios, Portrait",16,Other,0,Other (uncategorized),M74.2.0,Photographic activities
+561990,All Other Support Services,16,Other,0,Other (uncategorized),N82.9.9,Other business support service activities n.e.c.
+814110,Private Households,10,Private Clients,68,Private Clients/Family Offices,T97.0.0,Activities of households as employers of domestic personnel
+525920,"Trusts, Estates, and Agency Accounts",10,Private Clients,147,Trusts and Estates,K64.3.0,"Trusts, funds and similar financial entities"
+541211,Offices of Certified Public Accountants,11,Professional Firms,70,Accounting and Tax,M69.2.0,"Accounting, bookkeeping and auditing activities; tax consultancy"
+541213,Tax Preparation Services,11,Professional Firms,70,Accounting and Tax,M69.2.0,"Accounting, bookkeeping and auditing activities; tax consultancy"
+541214,Payroll Services,11,Professional Firms,70,Accounting and Tax,N82.9.9,Other business support service activities n.e.c.
+541219,Other Accounting Services,11,Professional Firms,70,Accounting and Tax,M69.2.0,"Accounting, bookkeeping and auditing activities; tax consultancy"
+561330,Professional Employer Organizations,11,Professional Firms,70,Accounting and Tax,N78.3.0,Other human resources provision
+541310,Architectural Services,11,Professional Firms,73,Architects and Engineers,M71.1.1,Architectural activities
+541320,Landscape Architectural Services,11,Professional Firms,73,Architects and Engineers,M71.1.1,Architectural activities
+541330,Engineering Services,11,Professional Firms,73,Architects and Engineers,M71.1.2,Engineering activities and related technical consultancy
+541340,Drafting Services,11,Professional Firms,73,Architects and Engineers,M71.1.1,Architectural activities
+541350,Building Inspection Services,11,Professional Firms,73,Architects and Engineers,M71.2.0,Technical testing and analysis
+541360,Geophysical Surveying and Mapping Services,11,Professional Firms,73,Architects and Engineers,M71.1.2,Engineering activities and related technical consultancy
+541370,Surveying and Mapping (except Geophysical) Services,11,Professional Firms,73,Architects and Engineers,M71.1.2,Engineering activities and related technical consultancy
+541380,Testing Laboratories and Services,11,Professional Firms,73,Architects and Engineers,M71.2.0,Technical testing and analysis
+541410,Interior Design Services,11,Professional Firms,73,Architects and Engineers,M74.1.0,Specialised design activities
+541420,Industrial Design Services,11,Professional Firms,73,Architects and Engineers,M74.1.0,Specialised design activities
+561421,Telephone Answering Services,11,Professional Firms,148,Call Centres,N82.2.0,Activities of call centres
+561422,Telemarketing Bureaus and Other Contact Centers,11,Professional Firms,148,Call Centres,N82.2.0,Activities of call centres
+541511,Custom Computer Programming Services,11,Professional Firms,149,Computer Services,J62.0.1,Computer programming activities
+541512,Computer Systems Design Services,11,Professional Firms,149,Computer Services,J62.0.2,Computer consultancy activities
+541513,Computer Facilities Management Services,11,Professional Firms,149,Computer Services,J62.0.3,Computer facilities management activities
+541519,Other Computer Related Services,11,Professional Firms,149,Computer Services,J62.0.9,Other information technology and computer service activities
+541110,Offices of Lawyers,11,Professional Firms,71,Legal,M69.1.0,Legal activities
+541120,Offices of Notaries,11,Professional Firms,71,Legal,M69.1.0,Legal activities
+541191,Title Abstract and Settlement Offices,11,Professional Firms,71,Legal,M69.1.0,Legal activities
+541199,All Other Legal Services,11,Professional Firms,71,Legal,M69.1.0,Legal activities
+561492,Court Reporting and Stenotype Services,11,Professional Firms,71,Legal,N82.1.9,"Photocopying, document preparation and other specialised office support activities"
+561611,Investigation and Personal Background Check Services,11,Professional Firms,71,Legal,N80.3.0,Investigation activities
+541611,Administrative Management and General Management Consulting Services,11,Professional Firms,150,Management Consulting,M70.2.2,Business and other management consultancy activities
+541612,Human Resources Consulting Services,11,Professional Firms,150,Management Consulting,M70.2.2,Business and other management consultancy activities
+541613,Marketing Consulting Services,11,Professional Firms,150,Management Consulting,M70.2.2,Business and other management consultancy activities
+541614,"Process, Physical Distribution, and Logistics Consulting Services",11,Professional Firms,150,Management Consulting,M70.2.2,Business and other management consultancy activities
+541618,Other Management Consulting Services,11,Professional Firms,150,Management Consulting,M70.2.2,Business and other management consultancy activities
+561612,Security Guards and Patrol Services,11,Professional Firms,151,Private Security Services,N80.1.0,Private security activities
+561613,Armored Car Services,11,Professional Firms,151,Private Security Services,N80.1.0,Private security activities
+561621,Security Systems Services (except Locksmiths),11,Professional Firms,151,Private Security Services,N80.2.0,Security systems service activities
+541490,Other Specialized Design Services,11,Professional Firms,77,Professional Firms Other,M74.1.0,Specialised design activities
+541930,Translation and Interpretation Services,11,Professional Firms,77,Professional Firms Other,M74.3.0,Translation and interpretation activities
+541990,"All Other Professional, Scientific, and Technical Services",11,Professional Firms,77,Professional Firms Other,M74.9.0,"Other professional, scientific and technical activities n.e.c."
+551114,"Corporate, Subsidiary, and Regional Managing Offices",11,Professional Firms,77,Professional Firms Other,M70.1.0,Activities of head offices
+561110,Office Administrative Services,11,Professional Firms,77,Professional Firms Other,N82.1.1,Combined office administrative service activities
+561410,Document Preparation Services,11,Professional Firms,77,Professional Firms Other,N82.1.9,"Photocopying, document preparation and other specialised office support activities"
+561439,Other Business Service Centers (including Copy Shops),11,Professional Firms,77,Professional Firms Other,N82.1.9,"Photocopying, document preparation and other specialised office support activities"
+561440,Collection Agencies,11,Professional Firms,77,Professional Firms Other,N82.9.1,Activities of collection agencies and credit bureaus
+561491,Repossession Services,11,Professional Firms,77,Professional Firms Other,N82.9.1,Activities of collection agencies and credit bureaus
+561499,All Other Business Support Services,11,Professional Firms,77,Professional Firms Other,N82.9.9,Other business support service activities n.e.c.
+561311,Employment Placement Agencies,11,Professional Firms,152,Recruitment Agents,N78.1.0,Activities of employment placement agencies
+561312,Executive Search Services,11,Professional Firms,152,Recruitment Agents,N78.1.0,Activities of employment placement agencies
+561320,Temporary Help Services,11,Professional Firms,152,Recruitment Agents,N78.2.0,Temporary employment agency activities
+541620,Environmental Consulting Services,11,Professional Firms,76,Sustainability Consultants,M74.9.0,"Other professional, scientific and technical activities n.e.c."
+541940,Veterinary Services,11,Professional Firms,153,Veterinarians,M75.0.0,Veterinary activities
+921130,Public Finance Activities,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+923110,Administration of Education Programs,12,Public Sector,154,Administration and Regulation,O84.1.2,"Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security"
+923120,Administration of Public Health Programs,12,Public Sector,154,Administration and Regulation,O84.1.2,"Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security"
+923130,"Administration of Human Resource Programs (except Education, Public Health, and Veterans' Affairs Programs)",12,Public Sector,154,Administration and Regulation,O84.3.0,Compulsory social security activities
+923140,Administration of Veterans' Affairs,12,Public Sector,154,Administration and Regulation,O84.3.0,Compulsory social security activities
+924110,Administration of Air and Water Resource and Solid Waste Management Programs,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+924120,Administration of Conservation Programs,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+925110,Administration of Housing Programs,12,Public Sector,154,Administration and Regulation,O84.1.2,"Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security"
+925120,Administration of Urban Planning and Community and Rural Development,12,Public Sector,154,Administration and Regulation,O84.1.2,"Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security"
+926110,Administration of General Economic Programs,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+926120,Regulation and Administration of Transportation Programs,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+926130,"Regulation and Administration of Communications, Electric, Gas, and Other Utilities",12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+926140,Regulation of Agricultural Marketing and Commodities,12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+926150,"Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors",12,Public Sector,154,Administration and Regulation,O84.1.3,Regulation of and contribution to more efficient operation of businesses
+928110,National Security,12,Public Sector,155,Defence,O84.2.2,Defence activities
+928120,International Affairs,12,Public Sector,155,Defence,O84.2.1,Foreign affairs
+236115,New Single-Family Housing Construction (except For-Sale Builders),13,Real Estate and Construction,83,Construction – Contractors,F41.2.0,Construction of residential and non-residential buildings
+236116,New Multifamily Housing Construction (except For-Sale Builders),13,Real Estate and Construction,83,Construction – Contractors,F41.2.0,Construction of residential and non-residential buildings
+236117,New Housing For-Sale Builders,13,Real Estate and Construction,83,Construction – Contractors,F41.1.0,Development of building projects
+236118,Residential Remodelers,13,Real Estate and Construction,83,Construction – Contractors,F41.2.0,Construction of residential and non-residential buildings
+236210,Industrial Building Construction,13,Real Estate and Construction,83,Construction – Contractors,F41.2.0,Construction of residential and non-residential buildings
+236220,Commercial and Institutional Building Construction,13,Real Estate and Construction,83,Construction – Contractors,F41.2.0,Construction of residential and non-residential buildings
+238110,Poured Concrete Foundation and Structure Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238120,Structural Steel and Precast Concrete Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238130,Framing Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238140,Masonry Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238150,Glass and Glazing Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.4,Painting and glazing
+238160,Roofing Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.1,Roofing activities
+238170,Siding Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238190,"Other Foundation, Structure, and Building Exterior Contractors",13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+238210,Electrical Contractors and Other Wiring Installation Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.2.1,Electrical installation
+238220,"Plumbing, Heating, and Air-Conditioning Contractors",13,Real Estate and Construction,83,Construction – Contractors,F43.2.2,"Plumbing, heat and air-conditioning installation"
+238290,Other Building Equipment Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.2.9,Other construction installation
+238310,Drywall and Insulation Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.1,Plastering
+238320,Painting and Wall Covering Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.4,Painting and glazing
+238330,Flooring Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.3,Floor and wall covering
+238340,Tile and Terrazzo Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.3,Floor and wall covering
+238350,Finish Carpentry Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.2,Joinery installation
+238390,Other Building Finishing Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.3.9,Other building completion and finishing
+238910,Site Preparation Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.1.2,Site preparation
+238990,All Other Specialty Trade Contractors,13,Real Estate and Construction,83,Construction – Contractors,F43.9.9,Other specialised construction activities n.e.c.
+561730,Landscaping Services,13,Real Estate and Construction,83,Construction – Contractors,N81.3.0,Landscape service activities
+237110,Water and Sewer Line and Related Structures Construction,13,Real Estate and Construction,156,Infrastructure – Construction,F42.2.1,Construction of utility projects for fluids
+237120,Oil and Gas Pipeline and Related Structures Construction,13,Real Estate and Construction,156,Infrastructure – Construction,F42.2.1,Construction of utility projects for fluids
+237130,Power and Communication Line and Related Structures Construction,13,Real Estate and Construction,156,Infrastructure – Construction,F42.2.2,Construction of utility projects for electricity and telecommunications
+237310,"Highway, Street, and Bridge Construction",13,Real Estate and Construction,156,Infrastructure – Construction,F42.1.1,Construction of roads and motorways
+237990,Other Heavy and Civil Engineering Construction,13,Real Estate and Construction,156,Infrastructure – Construction,F42.9.9,Construction of other civil engineering projects n.e.c.
+237210,Land Subdivision,13,Real Estate and Construction,157,Land and Sitework,F41.1.0,Development of building projects
+531110,Lessors of Residential Buildings and Dwellings,13,Real Estate and Construction,158,Lessors,L68.2.0,Renting and operating of own or leased real estate
+531120,Lessors of Nonresidential Buildings (except Miniwarehouses),13,Real Estate and Construction,158,Lessors,L68.2.0,Renting and operating of own or leased real estate
+531130,Lessors of Miniwarehouses and Self-Storage Units,13,Real Estate and Construction,158,Lessors,L68.2.0,Renting and operating of own or leased real estate
+531190,Lessors of Other Real Estate Property,13,Real Estate and Construction,158,Lessors,L68.2.0,Renting and operating of own or leased real estate
+531210,Offices of Real Estate Agents and Brokers,13,Real Estate and Construction,86,Real Estate Agents,L68.3.1,Real estate agencies
+531311,Residential Property Managers,13,Real Estate and Construction,86,Real Estate Agents,L68.3.2,Management of real estate on a fee or contract basis
+531312,Nonresidential Property Managers,13,Real Estate and Construction,86,Real Estate Agents,L68.3.2,Management of real estate on a fee or contract basis
+531320,Offices of Real Estate Appraisers,13,Real Estate and Construction,86,Real Estate Agents,L68.3.1,Real estate agencies
+531390,Other Activities Related to Real Estate,13,Real Estate and Construction,89,Real Estate and Construction Other,L68.3.1,Real estate agencies
+561210,Facilities Support Services,13,Real Estate and Construction,89,Real Estate and Construction Other,N81.1.0,Combined facilities support activities
+561720,Janitorial Services,13,Real Estate and Construction,89,Real Estate and Construction Other,N81.2.1,General cleaning of buildings
+561790,Other Services to Buildings and Dwellings,13,Real Estate and Construction,89,Real Estate and Construction Other,N81.2.2,Other building and industrial cleaning activities
+326212,Tire Retreading,14,Retail,43,Automotive – Dealerships,C22.1.1,Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres
+423110,Automobile and Other Motor Vehicle Merchant Wholesalers,14,Retail,43,Automotive – Dealerships,G45.1.9,Sale of other motor vehicles
+423120,Motor Vehicle Supplies and New Parts Merchant Wholesalers,14,Retail,43,Automotive – Dealerships,G45.3.1,Wholesale trade of motor vehicle parts and accessories
+423130,Tire and Tube Merchant Wholesalers,14,Retail,43,Automotive – Dealerships,G45.3.1,Wholesale trade of motor vehicle parts and accessories
+423140,Motor Vehicle Parts (Used) Merchant Wholesalers,14,Retail,43,Automotive – Dealerships,G45.3.1,Wholesale trade of motor vehicle parts and accessories
+425120,Wholesale Trade Agents and Brokers,14,Retail,43,Automotive – Dealerships,G46.1,Wholesale on a fee or contract basis
+441110,New Car Dealers,14,Retail,43,Automotive – Dealerships,G45.1.1,Sale of cars and light motor vehicles
+441120,Used Car Dealers,14,Retail,43,Automotive – Dealerships,G45.1.1,Sale of cars and light motor vehicles
+441210,Recreational Vehicle Dealers,14,Retail,43,Automotive – Dealerships,G45.1.9,Sale of other motor vehicles
+441340,Tire Dealers,14,Retail,43,Automotive – Dealerships,G45.3.2,Retail trade of motor vehicle parts and accessories
+811111,General Automotive Repair,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811114,Specialized Automotive Repair,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811121,"Automotive Body, Paint, and Interior Repair and Maintenance",14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811122,Automotive Glass Replacement Shops,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811191,Automotive Oil Change and Lubrication Shops,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811192,Car Washes,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+811198,All Other Automotive Repair and Maintenance,14,Retail,43,Automotive – Dealerships,G45.2.0,Maintenance and repair of motor vehicles
+812210,Funeral Homes and Funeral Services,14,Retail,159,Funeral Services,S96.0.3,Funeral and related activities
+812220,Cemeteries and Crematories,14,Retail,159,Funeral Services,S96.0.3,Funeral and related activities
+811210,Electronic and Precision Equipment Repair and Maintenance,14,Retail,160,Personal and Household Good Repair,C33.1.3,Repair of electronic and optical equipment
+811310,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,14,Retail,160,Personal and Household Good Repair,C33.1.2,Repair of machinery
+811411,Home and Garden Equipment Repair and Maintenance,14,Retail,160,Personal and Household Good Repair,S95.2.2,Repair of household appliances and home and garden equipment
+811412,Appliance Repair and Maintenance,14,Retail,160,Personal and Household Good Repair,S95.2.2,Repair of household appliances and home and garden equipment
+811420,Reupholstery and Furniture Repair,14,Retail,160,Personal and Household Good Repair,S95.2.4,Repair of furniture and home furnishings
+811430,Footwear and Leather Goods Repair,14,Retail,160,Personal and Household Good Repair,S95.2.3,Repair of footwear and leather goods
+811490,Other Personal and Household Goods Repair and Maintenance,14,Retail,160,Personal and Household Good Repair,S95.2.9,Repair of other personal and household goods
+812111,Barber Shops,14,Retail,161,Personal Care,S96.0.2,Hairdressing and other beauty treatment
+812112,Beauty Salons,14,Retail,161,Personal Care,S96.0.2,Hairdressing and other beauty treatment
+812113,Nail Salons,14,Retail,161,Personal Care,S96.0.2,Hairdressing and other beauty treatment
+812191,Diet and Weight Reducing Centers,14,Retail,161,Personal Care,S96.0.4,Physical well-being activities
+812199,Other Personal Care Services,14,Retail,161,Personal Care,S96.0.9,Other personal service activities n.e.c.
+812310,Coin-Operated Laundries and Drycleaners,14,Retail,162,Personal Services,S96.0.1,Washing and (dry-)cleaning of textile and fur products
+812320,Drycleaning and Laundry Services (except Coin-Operated),14,Retail,162,Personal Services,S96.0.1,Washing and (dry-)cleaning of textile and fur products
+812331,Linen Supply,14,Retail,162,Personal Services,S96.0.1,Washing and (dry-)cleaning of textile and fur products
+812332,Industrial Launderers,14,Retail,162,Personal Services,S96.0.1,Washing and (dry-)cleaning of textile and fur products
+812910,Pet Care (except Veterinary) Services,14,Retail,162,Personal Services,S96.0.9,Other personal service activities n.e.c.
+812921,Photofinishing Laboratories (except One-Hour),14,Retail,162,Personal Services,M74.2.0,Photographic activities
+812922,One-Hour Photofinishing,14,Retail,162,Personal Services,M74.2.0,Photographic activities
+812930,Parking Lots and Garages,14,Retail,162,Personal Services,H52.2.1,Service activities incidental to land transportation
+812990,All Other Personal Services,14,Retail,162,Personal Services,S96.0.9,Other personal service activities n.e.c.
+532210,Consumer Electronics and Appliances Rental,14,Retail,163,Rental Stores,N77.2.9,Renting and leasing of other personal and household goods
+532281,Formal Wear and Costume Rental,14,Retail,163,Rental Stores,N77.2.9,Renting and leasing of other personal and household goods
+532282,Video Tape and Disc Rental,14,Retail,163,Rental Stores,N77.2.2,Renting of video tapes and disks
+532283,Home Health Equipment Rental,14,Retail,163,Rental Stores,N77.2.9,Renting and leasing of other personal and household goods
+532284,Recreational Goods Rental,14,Retail,163,Rental Stores,N77.2.1,Renting and leasing of recreational and sports goods
+532289,All Other Consumer Goods Rental,14,Retail,163,Rental Stores,N77.2.9,Renting and leasing of other personal and household goods
+532310,General Rental Centers,14,Retail,163,Rental Stores,N77.3.9,"Renting and leasing of other machinery, equipment and tangible goods n.e.c."
+459999,All Other Miscellaneous Retailers,14,Retail,94,Retail Other,G47.7.8,Other retail sale of new goods in specialised stores
+561622,Locksmiths,14,Retail,94,Retail Other,N80.2.0,Security systems service activities
+561710,Exterminating and Pest Control Services,14,Retail,94,Retail Other,N81.2.9,Other cleaning activities
+561740,Carpet and Upholstery Cleaning Services,14,Retail,94,Retail Other,S96.0.1,Washing and (dry-)cleaning of textile and fur products
+444110,Home Centers,14,Retail,164,Stores and/or E-Commerce,G47.5.2,"Retail sale of hardware, paints and glass in specialised stores"
+444230,Outdoor Power Equipment Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.2,"Retail sale of hardware, paints and glass in specialised stores"
+444240,"Nursery, Garden Center, and Farm Supply Retailers",14,Retail,164,Stores and/or E-Commerce,G47.7.6,"Retail sale of flowers, plants, seeds, fertilisers, pet animals and pet food in specialised stores"
+449110,Furniture Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.9,"Retail sale of furniture, lighting equipment and other household articles in specialised stores"
+449121,Floor Covering Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.3,"Retail sale of carpets, rugs, wall and floor coverings in specialised stores"
+449122,Window Treatment Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.9,"Retail sale of furniture, lighting equipment and other household articles in specialised stores"
+449129,All Other Home Furnishings Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.9,"Retail sale of furniture, lighting equipment and other household articles in specialised stores"
+449210,Electronics and Appliance Retailers,14,Retail,164,Stores and/or E-Commerce,G47.5.4,Retail sale of electrical household appliances in specialised stores
+455110,Department Stores,14,Retail,164,Stores and/or E-Commerce,G47.1.9,Other retail sale in non-specialised stores
+455211,Warehouse Clubs and Supercenters,14,Retail,164,Stores and/or E-Commerce,G47.1.1,"Retail sale in non-specialised stores with food, beverages or tobacco predominating"
+455219,All Other General Merchandise Retailers,14,Retail,164,Stores and/or E-Commerce,G47.1.9,Other retail sale in non-specialised stores
+456110,Pharmacies and Drug Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.3,Dispensing chemist in specialised stores
+456120,"Cosmetics, Beauty Supplies, and Perfume Retailers",14,Retail,164,Stores and/or E-Commerce,G47.7.5,Retail sale of cosmetic and toilet articles in specialised stores
+456130,Optical Goods Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.4,Retail sale of medical and orthopaedic goods in specialised stores
+456191,Food (Health) Supplement Retailers,14,Retail,164,Stores and/or E-Commerce,G47.2.9,Other retail sale of food in specialised stores
+456199,All Other Health and Personal Care Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.4,Retail sale of medical and orthopaedic goods in specialised stores
+457110,Gasoline Stations with Convenience Stores,14,Retail,164,Stores and/or E-Commerce,G47.3.0,Retail sale of automotive fuel in specialised stores
+457120,Other Gasoline Stations,14,Retail,164,Stores and/or E-Commerce,G47.3.0,Retail sale of automotive fuel in specialised stores
+457210,Fuel Dealers,14,Retail,164,Stores and/or E-Commerce,G47.9.9,"Other retail sale not in stores, stalls or markets"
+458110,Clothing and Clothing Accessories Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.1,Retail sale of clothing in specialised stores
+458210,Shoe Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.2,Retail sale of footwear and leather goods in specialised stores
+458310,Jewelry Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.7,Retail sale of watches and jewellery in specialised stores
+458320,Luggage and Leather Goods Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.2,Retail sale of footwear and leather goods in specialised stores
+459110,Sporting Goods Retailers,14,Retail,164,Stores and/or E-Commerce,G47.6.4,Retail sale of sporting equipment in specialised stores
+459120,"Hobby, Toy, and Game Retailers",14,Retail,164,Stores and/or E-Commerce,G47.6.5,Retail sale of games and toys in specialised stores
+459130,"Sewing, Needlework, and Piece Goods Retailers",14,Retail,164,Stores and/or E-Commerce,G47.5.1,Retail sale of textiles in specialised stores
+459140,Musical Instrument and Supplies Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.8,Other retail sale of new goods in specialised stores
+459210,Book Retailers and News Dealers,14,Retail,164,Stores and/or E-Commerce,G47.6.2,Retail sale of newspapers and stationery in specialised stores
+459310,Florists,14,Retail,164,Stores and/or E-Commerce,G47.7.6,"Retail sale of flowers, plants, seeds, fertilisers, pet animals and pet food in specialised stores"
+459410,Office Supplies and Stationery Retailers,14,Retail,164,Stores and/or E-Commerce,G47.6.2,Retail sale of newspapers and stationery in specialised stores
+459420,"Gift, Novelty, and Souvenir Retailers",14,Retail,164,Stores and/or E-Commerce,G47.7.8,Other retail sale of new goods in specialised stores
+459510,Used Merchandise Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.9,Retail sale of second-hand goods in stores
+459910,Pet and Pet Supplies Retailers,14,Retail,164,Stores and/or E-Commerce,G47.7.6,"Retail sale of flowers, plants, seeds, fertilisers, pet animals and pet food in specialised stores"
+459920,Art Dealers,14,Retail,164,Stores and/or E-Commerce,G47.7.8,Other retail sale of new goods in specialised stores
+459930,Manufactured (Mobile) Home Dealers,14,Retail,164,Stores and/or E-Commerce,G45.1.9,Sale of other motor vehicles
+562111,Solid Waste Collection,14,Retail,165,Waste Management Services,E38.1.1,Collection of non-hazardous waste
+562112,Hazardous Waste Collection,14,Retail,165,Waste Management Services,E38.1.2,Collection of hazardous waste
+562119,Other Waste Collection,14,Retail,165,Waste Management Services,E38.1.1,Collection of non-hazardous waste
+562211,Hazardous Waste Treatment and Disposal,14,Retail,165,Waste Management Services,E38.2.2,Treatment and disposal of hazardous waste
+562212,Solid Waste Landfill,14,Retail,165,Waste Management Services,E38.2.1,Treatment and disposal of non-hazardous waste
+562213,Solid Waste Combustors and Incinerators,14,Retail,165,Waste Management Services,E38.2.1,Treatment and disposal of non-hazardous waste
+562219,Other Nonhazardous Waste Treatment and Disposal,14,Retail,165,Waste Management Services,E38.2.1,Treatment and disposal of non-hazardous waste
+562910,Remediation Services,14,Retail,165,Waste Management Services,E39.0.0,Remediation activities and other waste management services
+562920,Materials Recovery Facilities,14,Retail,165,Waste Management Services,E38.3.2,Recovery of sorted materials
+562991,Septic Tank and Related Services,14,Retail,165,Waste Management Services,E37.0.0,Sewerage
+562998,All Other Miscellaneous Waste Management Services,14,Retail,165,Waste Management Services,E39.0.0,Remediation activities and other waste management services
+423210,Furniture Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.7,"Wholesale of furniture, carpets and lighting equipment"
+423220,Home Furnishing Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.7,"Wholesale of furniture, carpets and lighting equipment"
+423490,Other Professional Equipment and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423510,Metal Service Centers and Other Metal Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.2,Wholesale of metals and metal ores
+423520,Coal and Other Mineral and Ore Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.2,Wholesale of metals and metal ores
+423610,"Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers",14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423620,"Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers",14,Retail,91,Wholesale,G46.4.3,Wholesale of electrical household appliances
+423690,Other Electronic Parts and Equipment Merchant Wholesalers,14,Retail,91,Wholesale,G46.5.2,Wholesale of electronic and telecommunications equipment and parts
+423710,Hardware Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.4,"Wholesale of hardware, plumbing and heating equipment and supplies"
+423720,Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.4,"Wholesale of hardware, plumbing and heating equipment and supplies"
+423730,Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.4,"Wholesale of hardware, plumbing and heating equipment and supplies"
+423740,Refrigeration Equipment and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423810,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.3,"Wholesale of mining, construction and civil engineering machinery"
+423820,Farm and Garden Machinery and Equipment Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.1,"Wholesale of agricultural machinery, equipment and supplies"
+423830,Industrial Machinery and Equipment Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423840,Industrial Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.6,Wholesale of other intermediate products
+423850,Service Establishment Equipment and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423860,Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.9,Wholesale of other machinery and equipment
+423910,Sporting and Recreational Goods and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.9,Wholesale of other household goods
+423920,Toy and Hobby Goods and Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.9,Wholesale of other household goods
+423930,Recyclable Material Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.7,Wholesale of waste and scrap
+423940,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",14,Retail,91,Wholesale,G46.4.8,Wholesale of watches and jewellery
+423990,Other Miscellaneous Durable Goods Merchant Wholesalers,14,Retail,91,Wholesale,G46.9.0,Non-specialised wholesale trade
+424110,Printing and Writing Paper Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.6,Wholesale of other intermediate products
+424120,Stationery and Office Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.9,Wholesale of other household goods
+424130,Industrial and Personal Service Paper Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.6,Wholesale of other intermediate products
+424210,Drugs and Druggists' Sundries Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.6,Wholesale of pharmaceutical goods
+424310,"Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",14,Retail,91,Wholesale,G46.4.1,Wholesale of textiles
+424340,Footwear Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.2,Wholesale of clothing and footwear
+424350,Clothing and Clothing Accessories Merchant Wholesalers,14,Retail,91,Wholesale,G46.4.2,Wholesale of clothing and footwear
+424410,General Line Grocery Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.9,"Non-specialised wholesale of food, beverages and tobacco"
+424420,Packaged Frozen Food Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.9,"Non-specialised wholesale of food, beverages and tobacco"
+424430,Dairy Product (except Dried or Canned) Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.3,"Wholesale of dairy products, eggs and edible oils and fats"
+424440,Poultry and Poultry Product Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.2,Wholesale of meat and meat products
+424450,Confectionery Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.6,Wholesale of sugar and chocolate and sugar confectionery
+424460,Fish and Seafood Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.8,"Wholesale of other food, including fish, crustaceans and molluscs"
+424470,Meat and Meat Product Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.2,Wholesale of meat and meat products
+424480,Fresh Fruit and Vegetable Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.1,Wholesale of fruit and vegetables
+424490,Other Grocery and Related Products Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.8,"Wholesale of other food, including fish, crustaceans and molluscs"
+424510,Grain and Field Bean Merchant Wholesalers,14,Retail,91,Wholesale,G46.2.1,"Wholesale of grain, unmanufactured tobacco, seeds and animal feeds"
+424520,Livestock Merchant Wholesalers,14,Retail,91,Wholesale,G46.2.3,Wholesale of live animals
+424590,Other Farm Product Raw Material Merchant Wholesalers,14,Retail,91,Wholesale,G46.2.1,"Wholesale of grain, unmanufactured tobacco, seeds and animal feeds"
+424610,Plastics Materials and Basic Forms and Shapes Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.5,Wholesale of chemical products
+424690,Other Chemical and Allied Products Merchant Wholesalers,14,Retail,91,Wholesale,G46.7.5,Wholesale of chemical products
+424710,Petroleum Bulk Stations and Terminals,14,Retail,91,Wholesale,G46.7.1,"Wholesale of solid, liquid and gaseous fuels and related products"
+424720,Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals),14,Retail,91,Wholesale,G46.7.1,"Wholesale of solid, liquid and gaseous fuels and related products"
+424810,Beer and Ale Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.4,Wholesale of beverages
+424820,Wine and Distilled Alcoholic Beverage Merchant Wholesalers,14,Retail,91,Wholesale,G46.3.4,Wholesale of beverages
+424910,Farm Supplies Merchant Wholesalers,14,Retail,91,Wholesale,G46.6.1,"Wholesale of agricultural machinery, equipment and supplies"
+424920,"Book, Periodical, and Newspaper Merchant Wholesalers",14,Retail,91,Wholesale,G46.4.9,Wholesale of other household goods
+424930,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",14,Retail,91,Wholesale,G46.2.2,Wholesale of flowers and plants
+424950,"Paint, Varnish, and Supplies Merchant Wholesalers",14,Retail,91,Wholesale,G46.7.4,"Wholesale of hardware, plumbing and heating equipment and supplies"
+424990,Other Miscellaneous Nondurable Goods Merchant Wholesalers,14,Retail,91,Wholesale,G46.9.0,Non-specialised wholesale trade
+518210,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",15,Technology and Telecommunications,166,Data Processing and Hosting,J63.1.1,"Data processing, hosting and related activities"
+513210,Software Publishers,15,Technology and Telecommunications,102,SaaS,J58.2.9,Other software publishing
+519290,Web Search Portals and All Other Information Services,15,Technology and Telecommunications,95,Software,J63.1.2,Web portals
+541690,Other Scientific and Technical Consulting Services,15,Technology and Telecommunications,103,Technology and Telecommunication Service Providers,M74.9.0,"Other professional, scientific and technical activities n.e.c."
+517111,Wired Telecommunications Carriers,15,Technology and Telecommunications,100,Telecommunications,J61.1.0,Wired telecommunications activities
+517112,Wireless Telecommunications Carriers (except Satellite),15,Technology and Telecommunications,100,Telecommunications,J61.2.0,Wireless telecommunications activities
+517121,Telecommunications Resellers,15,Technology and Telecommunications,100,Telecommunications,J61.9.0,Other telecommunications activities
+517122,Agents for Wireless Telecommunications Services,15,Technology and Telecommunications,100,Telecommunications,G47.4.2,Retail sale of telecommunications equipment in specialised stores
+517410,Satellite Telecommunications,15,Technology and Telecommunications,100,Telecommunications,J61.3.0,Satellite telecommunications activities
+517810,All Other Telecommunications,15,Technology and Telecommunications,100,Telecommunications,J61.9.0,Other telecommunications activities
+481111,Scheduled Passenger Air Transportation,8,Transportation,53,Aviation,H51.1.0,Passenger air transport
+481112,Scheduled Freight Air Transportation,8,Transportation,53,Aviation,H51.2.1,Freight air transport
+481211,Nonscheduled Chartered Passenger Air Transportation,8,Transportation,53,Aviation,H51.1.0,Passenger air transport
+481212,Nonscheduled Chartered Freight Air Transportation,8,Transportation,53,Aviation,H51.2.1,Freight air transport
+481219,Other Nonscheduled Air Transportation,8,Transportation,53,Aviation,H51.1.0,Passenger air transport
+487110,"Scenic and Sightseeing Transportation, Land",8,Transportation,53,Aviation,H49.3.9,Other passenger land transport n.e.c.
+487210,"Scenic and Sightseeing Transportation, Water",8,Transportation,53,Aviation,H50.3.0,Inland passenger water transport
+487990,"Scenic and Sightseeing Transportation, Other",8,Transportation,53,Aviation,H51.1.0,Passenger air transport
+488111,Air Traffic Control,8,Transportation,53,Aviation,H52.2.3,Service activities incidental to air transportation
+488119,Other Airport Operations,8,Transportation,53,Aviation,H52.2.3,Service activities incidental to air transportation
+488190,Other Support Activities for Air Transportation,8,Transportation,53,Aviation,H52.2.3,Service activities incidental to air transportation
+532411,"Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",8,Transportation,53,Aviation,N77.3.9,"Renting and leasing of other machinery, equipment and tangible goods n.e.c."
+484110,"General Freight Trucking, Local",8,Transportation,52,Haulage – Trucking,H49.4.1,Freight transport by road
+484121,"General Freight Trucking, Long-Distance, Truckload",8,Transportation,52,Haulage – Trucking,H49.4.1,Freight transport by road
+484122,"General Freight Trucking, Long-Distance, Less Than Truckload",8,Transportation,52,Haulage – Trucking,H49.4.1,Freight transport by road
+484210,Used Household and Office Goods Moving,8,Transportation,52,Haulage – Trucking,H49.4.2,Removal services
+484220,"Specialized Freight (except Used Goods) Trucking, Local",8,Transportation,52,Haulage – Trucking,H49.4.1,Freight transport by road
+484230,"Specialized Freight (except Used Goods) Trucking, Long-Distance",8,Transportation,52,Haulage – Trucking,H49.4.1,Freight transport by road
+441222,Boat Dealers,8,Transportation,50,Maritime,G47.6.4,Retail sale of sporting equipment in specialised stores
+483111,Deep Sea Freight Transportation,8,Transportation,50,Maritime,H50.2.0,Sea and coastal freight water transport
+483112,Deep Sea Passenger Transportation,8,Transportation,50,Maritime,H50.1.0,Sea and coastal passenger water transport
+483113,Coastal and Great Lakes Freight Transportation,8,Transportation,50,Maritime,H50.2.0,Sea and coastal freight water transport
+483114,Coastal and Great Lakes Passenger Transportation,8,Transportation,50,Maritime,H50.1.0,Sea and coastal passenger water transport
+483211,Inland Water Freight Transportation,8,Transportation,50,Maritime,H50.4.0,Inland freight water transport
+483212,Inland Water Passenger Transportation,8,Transportation,50,Maritime,H50.3.0,Inland passenger water transport
+488310,Port and Harbor Operations,8,Transportation,50,Maritime,H52.2.2,Service activities incidental to water transportation
+488320,Marine Cargo Handling,8,Transportation,50,Maritime,H52.2.4,Cargo handling
+488330,Navigational Services to Shipping,8,Transportation,50,Maritime,H52.2.2,Service activities incidental to water transportation
+488390,Other Support Activities for Water Transportation,8,Transportation,50,Maritime,H52.2.2,Service activities incidental to water transportation
+488510,Freight Transportation Arrangement,8,Transportation,50,Maritime,H52.2.9,Other transportation support activities
+336611,Ship Building and Repairing,8,Transportation,50,Maritime,C30.1.1,Building of ships and floating structures
+336612,Boat Building,8,Transportation,50,Maritime,C30.1.2,Building of pleasure and sporting boats
+482111,Line-Haul Railroads,8,Transportation,51,Railways,H49.1.0,"Passenger rail transport, interurban"
+482112,Short Line Railroads,8,Transportation,51,Railways,H49.2.0,Freight rail transport
+485112,Commuter Rail Systems,8,Transportation,51,Railways,H49.3.1,Urban and suburban passenger land transport
+488210,Support Activities for Rail Transportation,8,Transportation,51,Railways,H52.2.1,Service activities incidental to land transportation
+485113,Bus and Other Motor Vehicle Transit Systems,8,Transportation,167,Road Passenger Services,H49.3.1,Urban and suburban passenger land transport
+485210,Interurban and Rural Bus Transportation,8,Transportation,167,Road Passenger Services,H49.3.9,Other passenger land transport n.e.c.
+485310,Taxi and Ridesharing Services,8,Transportation,167,Road Passenger Services,H49.3.2,Taxi operation
+485320,Limousine Service,8,Transportation,167,Road Passenger Services,H49.3.9,Other passenger land transport n.e.c.
+485410,School and Employee Bus Transportation,8,Transportation,167,Road Passenger Services,H49.3.9,Other passenger land transport n.e.c.
+485510,Charter Bus Industry,8,Transportation,167,Road Passenger Services,H49.3.9,Other passenger land transport n.e.c.
+488410,Motor Vehicle Towing,8,Transportation,167,Road Passenger Services,H52.2.1,Service activities incidental to land transportation
+488490,Other Support Activities for Road Transportation,8,Transportation,167,Road Passenger Services,H52.2.1,Service activities incidental to land transportation
+532111,Passenger Car Rental,8,Transportation,167,Road Passenger Services,N77.1.1,Renting and leasing of cars and light motor vehicles
+532112,Passenger Car Leasing,8,Transportation,167,Road Passenger Services,N77.1.1,Renting and leasing of cars and light motor vehicles
+532120,"Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",8,Transportation,167,Road Passenger Services,N77.1.2,Renting and leasing of trucks
+485111,Mixed Mode Transit Systems,8,Transportation,57,Transportation Other,H49.3.1,Urban and suburban passenger land transport
+485119,Other Urban Transit Systems,8,Transportation,57,Transportation Other,H49.3.1,Urban and suburban passenger land transport
+485991,Special Needs Transportation,8,Transportation,57,Transportation Other,H49.3.9,Other passenger land transport n.e.c.
+485999,All Other Transit and Ground Passenger Transportation,8,Transportation,57,Transportation Other,H49.3.9,Other passenger land transport n.e.c.
+488999,All Other Support Activities for Transportation,8,Transportation,57,Transportation Other,H52.2.9,Other transportation support activities

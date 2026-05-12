@@ -1,0 +1,18 @@
+sector_id,sector_name,naics_row_count,share_of_taxonomy
+7,Manufacturing and Distribution,373,0.3686
+14,Retail,150,0.1482
+1,Agriculture,72,0.0711
+8,Transportation,52,0.0514
+11,Professional Firms,50,0.0494
+13,Real Estate and Construction,44,0.0435
+6,Life Sciences and Healthcare,43,0.0425
+9,Media,42,0.0415
+3,"Energy, Mining and Renewables",40,0.0395
+2,Not For Profit,39,0.0385
+4,Financial Services,37,0.0366
+5,Hotels and Leisure,34,0.0336
+12,Public Sector,16,0.0158
+15,Technology and Telecommunications,10,0.0099
+16,Other,4,0.0040
+24,Donor Funded Services,4,0.0040
+10,Private Clients,2,0.0020

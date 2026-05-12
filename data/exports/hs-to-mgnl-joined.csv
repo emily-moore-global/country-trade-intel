@@ -1,0 +1,11 @@
+hs6,hs_label,naics6,naics_title,sector_id,sector_name,subsector_id,subsector_name,weight,status
+870321,"Passenger vehicles, spark-ignition <=1500cc",336110,Automobile and Light Duty Motor Vehicle Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+870322,"Passenger vehicles, spark-ignition 1500-3000cc",336110,Automobile and Light Duty Motor Vehicle Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+870323,"Passenger vehicles, spark-ignition >3000cc",336110,Automobile and Light Duty Motor Vehicle Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+870324,"Passenger vehicles, compression-ignition",336110,Automobile and Light Duty Motor Vehicle Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+870829,Vehicle body parts and accessories,336390,Other Motor Vehicle Parts Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+870839,Vehicle brake parts,336340,Motor Vehicle Brake System Manufacturing,7,Manufacturing and Distribution,42,Automotive – Manufacturing,1,ok
+300490,"Medicaments, packaged for retail sale",325412,Pharmaceutical Preparation Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,1,ok
+300210,Antisera and other blood fractions,325414,Biological Product (except Diagnostic) Manufacturing,7,Manufacturing and Distribution,45,Medical Equipment and Pharmaceuticals,1,ok
+270900,"Petroleum oils, crude",211120,Crude Petroleum Extraction,3,"Energy, Mining and Renewables",17,Oil and Gas Extraction,1,ok
+271019,"Petroleum oils, refined (other)",324110,Petroleum Refineries,3,"Energy, Mining and Renewables",16,Oil and Gas Operators,1,ok

@@ -1,0 +1,24 @@
+# PLACEHOLDER concordance file.
+#
+# Phase 1 ships a tiny illustrative concordance hard-coded in lib/mapping/hsToNaics.ts.
+# Phase 3 will replace that with a real concordance loaded from this file.
+#
+# Recommended source: US Census HS->NAICS concordance (USITC-maintained).
+# Format expected by the future loader:
+#   hs6,naics6,weight
+# `weight` may be omitted; when omitted, equal-split across rows for the same hs6.
+# NOTE: NAICS codes here are NAICS 2022 vintage to match the MGNL taxonomy.
+# Pre-2022 concordances will still reference 336111/336112 etc. — these were
+# merged into 336110 in the 2022 revision. Always check the vintage before
+# loading a third-party concordance.
+hs6,naics6,weight
+870321,336110,1.0
+870322,336110,1.0
+870323,336110,1.0
+870324,336110,1.0
+870829,336390,1.0
+870839,336340,1.0
+300490,325412,1.0
+300210,325414,1.0
+270900,211120,1.0
+271019,324110,1.0
