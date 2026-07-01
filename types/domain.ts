@@ -155,6 +155,8 @@ export interface CountryTradeResult {
   coverage: MappingCoverage;
   /** Top HS6 codes by value, sourced from OEC when available. Optional in Phase 1. */
   topHs?: { hsCode: string; hsLabel?: string; valueUsd: number }[];
+  /** Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser. */
+  productTree?: ProductNode[];
   /** Provenance for the methodology drawer. */
   provenance: ResultProvenance;
 }
@@ -191,6 +193,7 @@ export interface LiveCountrySummary {
   hsRecordCount: number;
   topHs: { hsCode: string; hsLabel?: string; valueUsd: number }[];
   topSectors: SectorRollup[];
+  productTree: ProductNode[];
   unmappedUsd: number;
   unmappedShare: number;
   coverage: MappingCoverage;

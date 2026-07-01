@@ -33,10 +33,15 @@ export async function GET(req: Request) {
     ? resolve(process.env.OEC_CACHE_DIR)
     : resolve(".cache/oec");
 
-  // Discover cached countries: files named `<iso3>_<year>_<flow>_<level>.json`.
+  // Discover cached countries. This report is about EXPORT mapping coverage (its original
+  // scope), so only export HS-level trade files are aggregated. Import files and other cached
+  // cuts (`_partners.json`, `_product_*.json`) have different shapes/semantics and are excluded
+  // so they neither pollute the gap totals nor double-count a country.
   let cacheFiles: string[] = [];
   try {
-    cacheFiles = (await fs.readdir(cacheDir)).filter((f) => f.endsWith(".json"));
+    cacheFiles = (await fs.readdir(cacheDir)).filter(
+      (f) => f.endsWith("_exports_HS6.json") || f.endsWith("_exports_HS4.json"),
+    );
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") {
       return NextResponse.json(

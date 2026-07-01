@@ -65,6 +65,30 @@ export async function fetchPartners(
   return (await res.json()) as PartnerResponse;
 }
 
+/** On-demand top partners for a single HS6 product (destinations/origins for that product). */
+export async function fetchProductPartners(
+  iso3: string,
+  hs6: string,
+  flow: TradeFlow = "exports",
+  signal?: AbortSignal,
+): Promise<PartnerResponse> {
+  const res = await fetch(
+    `/api/country/${iso3.toLowerCase()}/product/${hs6}/partners?flow=${flow}`,
+    { signal },
+  );
+  if (!res.ok) {
+    let detail: string | undefined;
+    try {
+      const body = await res.json();
+      detail = body?.error;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(detail ?? `API responded ${res.status}`);
+  }
+  return (await res.json()) as PartnerResponse;
+}
+
 /**
  * Turn the Phase 3 live API response into a CountryTradeResult that the UI
  * components render. Pure projection — no fixture data involved.
@@ -84,6 +108,7 @@ export function liveToResult(iso3: string, live: LiveCountrySummary): CountryTra
     unmappedShare: live.unmappedShare,
     coverage: live.coverage,
     topHs: live.topHs,
+    productTree: live.productTree,
     provenance: {
       source: "oec",
       cube: live.cube,

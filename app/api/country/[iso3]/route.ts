@@ -6,6 +6,7 @@ import { loadConcordance } from "@/lib/mapping/hsToNaics";
 import { applyMappingPipeline } from "@/lib/mapping/mappingEngine";
 import { rollupToSectors } from "@/lib/aggregation/rollup";
 import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
+import { buildProductTree } from "@/lib/aggregation/productTree";
 import { MVP_YEAR, type HsTradeRecord, type TradeFlow } from "@/types/domain";
 import { resolve } from "node:path";
 
@@ -70,6 +71,9 @@ export async function GET(
         // The selected country sits on the exporter side for exports, importer side for imports.
         exporterIso3: flow === "exports" ? iso3 : undefined,
         importerIso3: flow === "imports" ? iso3 : undefined,
+        // Request Section / HS2 / HS4 labels so we can build the product-category browser
+        // without HS codes leaking into the default UI.
+        includeParents: true,
         cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
       });
     } catch (e) {
@@ -140,12 +144,16 @@ export async function GET(
 
   const unmappedUsd = coverage.unmappedHsUsd + coverage.unmappedNaicsUsd;
 
+  // Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser.
+  const productTree = buildProductTree(records);
+
   return NextResponse.json({
     country: { iso3, year, flow },
     totalExportsUsd,
     hsRecordCount: records.length,
     topHs,
     topSectors: topSectorsList,
+    productTree,
     unmappedUsd,
     unmappedShare: coverage.totalUsd > 0 ? unmappedUsd / coverage.totalUsd : 0,
     coverage,

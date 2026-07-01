@@ -5,7 +5,7 @@ import { CountrySelector } from "@/components/CountrySelector";
 import { CountryHeader } from "@/components/CountryHeader";
 import { StatCards } from "@/components/StatCards";
 import { SectorRanking } from "@/components/SectorRanking";
-import { SubsectorDrilldown } from "@/components/SubsectorDrilldown";
+import { Products } from "@/components/Products";
 import { NarrativeBox } from "@/components/NarrativeBox";
 import { MethodologyDrawer } from "@/components/MethodologyDrawer";
 import { AdvancedDetails } from "@/components/AdvancedDetails";
@@ -103,7 +103,7 @@ export default function Page() {
                 <StatCards result={result} />
                 <NarrativeBox result={result} />
                 <SectorRanking result={result} />
-                <SubsectorDrilldown result={result} />
+                <Products result={result} iso3={iso3} flow={flow} />
                 <TradingPartners iso3={iso3} flow={flow} />
                 <AdvancedDetails result={result} />
               </>
