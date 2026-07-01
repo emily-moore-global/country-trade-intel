@@ -65,14 +65,22 @@ export default function Page() {
   return (
     <div className="flex min-h-full flex-col">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-          <div>
-            <h1 className="text-base font-semibold tracking-tight text-slate-900">
-              Country Trade Sector Intelligence
-            </h1>
-            <p className="text-xs text-slate-500">
-              Moore Global · public trade data translated into Moore Global sectors
-            </p>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+          <div className="flex items-center gap-2.5">
+            {/* Brand mark placeholder — swap for the Moore logo asset (public/) when available. */}
+            <span aria-hidden className="inline-block h-6 w-6 rounded-sm bg-primary" />
+            <span className="text-base font-bold uppercase tracking-tight text-slate-900">
+              Moore
+            </span>
+            <span aria-hidden className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" />
+            <div className="leading-tight">
+              <h1 className="text-sm font-semibold tracking-tight text-slate-900">
+                Market Sector Intelligence
+              </h1>
+              <p className="hidden text-[11px] text-slate-500 sm:block">
+                Public 2024 trade data in Moore Global sector language
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <FlowToggle flow={flow} onChange={setFlow} />

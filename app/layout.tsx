@@ -9,7 +9,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Country Trade Sector Intelligence — Moore Global",
+  title: "Moore Market Sector Intelligence",
   description:
     "Translate public 2024 trade data into Moore Global sector language for leadership use.",
 };
