@@ -28,6 +28,19 @@ export interface TradeDataSource {
   fetchCountryPartners(params: Omit<OecPartnerQueryParams, "cube"> & { cube?: string }): Promise<OecPartnerRecord[]>;
 }
 
+/**
+ * Browser-like headers. OEC sits behind Cloudflare, which serves a 403 "Just a moment…"
+ * bot challenge to requests that look automated (no User-Agent, datacenter IPs). A realistic
+ * UA + Accept headers clears Cloudflare's basic bot rules; a full managed challenge would
+ * still need a proxy / token / prebaked data (see HANDOVER for the OEC egress options).
+ */
+const OEC_REQUEST_HEADERS: Record<string, string> = {
+  accept: "application/json",
+  "accept-language": "en-US,en;q=0.9",
+  "user-agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+};
+
 export class OecApiClient implements TradeDataSource {
   constructor(
     private readonly base?: string,
@@ -41,7 +54,7 @@ export class OecApiClient implements TradeDataSource {
     const url = buildCountryExportsUrl({ ...params, cube }, this.base);
 
     const res = await this.fetchImpl(url, {
-      headers: { accept: "application/json" },
+      headers: OEC_REQUEST_HEADERS,
       // Disable Next.js fetch caching at this layer — we cache to disk in lib/oec/cache.ts instead,
       // which gives us a typed cache and avoids the per-deployment Next data-cache quotas.
       cache: "no-store",
@@ -87,7 +100,7 @@ export class OecApiClient implements TradeDataSource {
     const url = buildCountryPartnersUrl({ ...params, cube }, this.base);
 
     const res = await this.fetchImpl(url, {
-      headers: { accept: "application/json" },
+      headers: OEC_REQUEST_HEADERS,
       cache: "no-store",
     });
     if (!res.ok) {

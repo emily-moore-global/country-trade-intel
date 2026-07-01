@@ -51,8 +51,15 @@ export class DiskCache<T = OecTradeRecord[]> implements OecCache<T> {
   }
 
   async set(key: string, value: T): Promise<void> {
-    await fs.mkdir(this.dir, { recursive: true });
-    await fs.writeFile(this.filePath(key), JSON.stringify(value), "utf-8");
+    // Best-effort: on a read-only or ephemeral filesystem (e.g. serverless/Vercel, where only
+    // /tmp is writable) a failed write must degrade to "no cache" rather than failing the whole
+    // request. Point OEC_CACHE_DIR at a writable path (e.g. /tmp/oec-cache) to enable caching there.
+    try {
+      await fs.mkdir(this.dir, { recursive: true });
+      await fs.writeFile(this.filePath(key), JSON.stringify(value), "utf-8");
+    } catch {
+      /* cache disabled for this write; read path will simply re-fetch next time */
+    }
   }
 }
 
