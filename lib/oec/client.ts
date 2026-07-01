@@ -1,13 +1,31 @@
-import { OecJsonRecordsResponse, type OecQueryParams, type OecTradeRecord } from "./types";
-import { buildCountryExportsUrl, DEFAULT_CUBE, HS4_LEVEL, HS6_LEVEL, EXPORTER_LEVEL, IMPORTER_LEVEL } from "./queries";
+import {
+  OecJsonRecordsResponse,
+  type OecQueryParams,
+  type OecPartnerQueryParams,
+  type OecTradeRecord,
+  type OecPartnerRecord,
+} from "./types";
+import {
+  buildCountryExportsUrl,
+  buildCountryPartnersUrl,
+  DEFAULT_CUBE,
+  HS2_LEVEL,
+  HS4_LEVEL,
+  HS6_LEVEL,
+  SECTION_LEVEL,
+  EXPORTER_LEVEL,
+  IMPORTER_LEVEL,
+} from "./queries";
 
 /**
- * Pluggable trade data source. Any implementation that returns `OecTradeRecord[]`
- * can replace the default OEC client — for example an OECD adaptor or an OEC Pro client.
- * The mapping engine and aggregation layers are agnostic of the source.
+ * Pluggable trade data source. Any implementation that returns the normalised record
+ * shapes can replace the default OEC client — for example an OECD adaptor or an OEC Pro
+ * client. The mapping engine and aggregation layers are agnostic of the source.
  */
 export interface TradeDataSource {
   fetchCountryTrade(params: Omit<OecQueryParams, "cube"> & { cube?: string }): Promise<OecTradeRecord[]>;
+  /** Bilateral cut: top trading partners for one country on the opposite side of the flow. */
+  fetchCountryPartners(params: Omit<OecPartnerQueryParams, "cube"> & { cube?: string }): Promise<OecPartnerRecord[]>;
 }
 
 export class OecApiClient implements TradeDataSource {
@@ -42,14 +60,54 @@ export class OecApiClient implements TradeDataSource {
     const hsLabelField = params.hsLevel === "HS6" ? HS6_LEVEL : HS4_LEVEL;
     const partyIdField = `${params.flow === "exports" ? EXPORTER_LEVEL : IMPORTER_LEVEL} ID`;
 
+    const str = (v: unknown) => (typeof v === "string" ? v : undefined);
+
     return parsed.data.map((row) => ({
       year: Number(row["Year"] ?? 0),
       hsCode: String(row[hsIdField] ?? ""),
-      hsLabel: typeof row[hsLabelField] === "string" ? (row[hsLabelField] as string) : undefined,
+      hsLabel: str(row[hsLabelField]),
       exporterIso3:
         params.flow === "exports" ? String(row[partyIdField] ?? "").toLowerCase() : (params.exporterIso3 ?? ""),
       importerIso3:
         params.flow === "imports" ? String(row[partyIdField] ?? "").toLowerCase() : params.importerIso3,
+      tradeValueUsd: Number(row["Trade Value"] ?? 0),
+      // Populated only when the query requested parents (includeParents).
+      hs2Code: row[`${HS2_LEVEL} ID`] != null ? String(row[`${HS2_LEVEL} ID`]) : undefined,
+      hs2Label: str(row[HS2_LEVEL]),
+      hs4Code: row[`${HS4_LEVEL} ID`] != null ? String(row[`${HS4_LEVEL} ID`]) : undefined,
+      hs4Label: str(row[HS4_LEVEL]),
+      sectionLabel: str(row[SECTION_LEVEL]),
+    }));
+  }
+
+  async fetchCountryPartners(
+    params: Omit<OecPartnerQueryParams, "cube"> & { cube?: string },
+  ): Promise<OecPartnerRecord[]> {
+    const cube = params.cube ?? DEFAULT_CUBE;
+    const url = buildCountryPartnersUrl({ ...params, cube }, this.base);
+
+    const res = await this.fetchImpl(url, {
+      headers: { accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      throw new OecApiError(
+        `OEC API responded ${res.status} ${res.statusText}: ${body.slice(0, 200)}`,
+        res.status,
+      );
+    }
+    const json = await res.json();
+    const parsed = OecJsonRecordsResponse.parse(json);
+
+    // Partners sit on the opposite side of the flow from the selected country.
+    const partnerLevel = params.flow === "exports" ? IMPORTER_LEVEL : EXPORTER_LEVEL;
+    const partnerIdField = `${partnerLevel} ID`;
+
+    return parsed.data.map((row) => ({
+      year: Number(row["Year"] ?? 0),
+      partnerIso3: String(row[partnerIdField] ?? "").toLowerCase(),
+      partnerName: typeof row[partnerLevel] === "string" ? (row[partnerLevel] as string) : undefined,
       tradeValueUsd: Number(row["Trade Value"] ?? 0),
     }));
   }

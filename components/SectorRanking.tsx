@@ -1,6 +1,6 @@
 import type { CountryTradeResult } from "@/types/domain";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
-import { formatPercent } from "@/lib/utils/cn";
+import { formatPercent, flowNoun } from "@/lib/utils/cn";
 import { Money } from "@/components/Money";
 
 export function SectorRanking({ result }: { result: CountryTradeResult }) {
@@ -10,7 +10,7 @@ export function SectorRanking({ result }: { result: CountryTradeResult }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Top 5 sectors by 2024 export value</CardTitle>
+        <CardTitle>Top 5 sectors by 2024 {flowNoun(result.flow) === "imports" ? "import" : "export"} value</CardTitle>
       </CardHeader>
       <CardBody>
         <ol className="space-y-3">

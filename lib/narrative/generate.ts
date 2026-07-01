@@ -9,9 +9,11 @@ import type { CountryTradeResult, SectorRollup } from "@/types/domain";
  * in v1.1 once the templates are validated.
  */
 export function generateNarrative(result: CountryTradeResult): string {
-  const { country, year, totalExportsUsd, topSectors, coverage } = result;
+  const { country, year, totalExportsUsd, topSectors, coverage, flow } = result;
+  const noun = flow === "imports" ? "import" : "export";
+  const plural = flow === "imports" ? "imports" : "exports";
   if (topSectors.length === 0) {
-    return `${country.name}'s ${year} export profile could not be mapped to internal sectors with the current concordance. Mapping coverage: ${(coverage.coverage * 100).toFixed(0)}%.`;
+    return `${country.name}'s ${year} ${noun} profile could not be mapped to internal sectors with the current concordance. Mapping coverage: ${(coverage.coverage * 100).toFixed(0)}%.`;
   }
 
   const lead = topSectors.slice(0, 5).map((s) => s.sectorName);
@@ -21,9 +23,9 @@ export function generateNarrative(result: CountryTradeResult): string {
   const driver = topSubsectorPhrase(top);
 
   return [
-    `${country.name}'s ${year} export economy is led by ${sectorList}.`,
+    `${country.name}'s ${year} ${noun} economy is led by ${sectorList}.`,
     driver ? `${top.sectorName} is driven primarily by ${driver}.` : null,
-    `Total mapped exports: ${formatHeadline(totalExportsUsd * coverage.coverage)} of ${formatHeadline(totalExportsUsd)} reported (${(coverage.coverage * 100).toFixed(0)}% mapping coverage).`,
+    `Total mapped ${plural}: ${formatHeadline(totalExportsUsd * coverage.coverage)} of ${formatHeadline(totalExportsUsd)} reported (${(coverage.coverage * 100).toFixed(0)}% mapping coverage).`,
   ]
     .filter(Boolean)
     .join(" ");

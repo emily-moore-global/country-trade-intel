@@ -1,5 +1,5 @@
 import type { CountryTradeResult, ResultSource } from "@/types/domain";
-import { formatPercent } from "@/lib/utils/cn";
+import { formatPercent, flowLabel } from "@/lib/utils/cn";
 import { Money } from "@/components/Money";
 
 export function CountryHeader({ result }: { result: CountryTradeResult }) {
@@ -29,7 +29,7 @@ export function CountryHeader({ result }: { result: CountryTradeResult }) {
         )}
       </div>
       <p className="text-sm text-slate-600">
-        Total exports <Money value={result.totalExportsUsd} />
+        Total {flowLabel(result.flow).toLowerCase()} <Money value={result.totalExportsUsd} />
         {showCoverage && (
           <>
             {" "}· Mapping coverage {formatPercent(result.coverage.coverage, 0)}

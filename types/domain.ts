@@ -97,6 +97,40 @@ export interface SectorRollup {
   subsectors: SubsectorRollup[];
 }
 
+/** One trading partner and its share of the selected country's trade for a given flow. */
+export interface TradingPartner {
+  iso3: CountryIso3;
+  name: string;
+  valueUsd: number;
+  /** Share of the country's total trade value for this flow (0..1). */
+  share: number;
+}
+
+/** Top trading partners for one country + flow (export destinations or import origins). */
+export interface PartnerBreakdown {
+  iso3: CountryIso3;
+  year: Year;
+  flow: TradeFlow;
+  /** Total trade value for this flow across all partners (the denominator for shares). */
+  totalUsd: number;
+  partnerCount: number;
+  partners: TradingPartner[];
+  /** Present only for the on-demand product×partner cut. */
+  hs6?: Hs6;
+  hsLabel?: string;
+}
+
+/** A node in the native HS product hierarchy: Section → HS2 → HS4 → HS6. */
+export interface ProductNode {
+  /** HS code at this level ("" for the synthetic Section grouping). */
+  code: string;
+  label: string;
+  valueUsd: number;
+  /** Share of the parent node's value (0..1). */
+  share: number;
+  children?: ProductNode[];
+}
+
 export interface MappingCoverage {
   /** Sum of input trade values seen. */
   totalUsd: number;

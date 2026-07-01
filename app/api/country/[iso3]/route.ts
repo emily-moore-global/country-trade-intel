@@ -6,7 +6,7 @@ import { loadConcordance } from "@/lib/mapping/hsToNaics";
 import { applyMappingPipeline } from "@/lib/mapping/mappingEngine";
 import { rollupToSectors } from "@/lib/aggregation/rollup";
 import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
-import { MVP_YEAR, type HsTradeRecord } from "@/types/domain";
+import { MVP_YEAR, type HsTradeRecord, type TradeFlow } from "@/types/domain";
 import { resolve } from "node:path";
 
 /**
@@ -29,7 +29,7 @@ import { resolve } from "node:path";
  *   OEC_DEFAULT_CUBE=<name>  -> override OEC cube
  */
 export async function GET(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ iso3: string }> },
 ) {
   if (process.env.OEC_DISABLED === "true") {
@@ -46,7 +46,8 @@ export async function GET(
   }
 
   const year = MVP_YEAR;
-  const flow = "exports" as const;
+  const flowParam = new URL(req.url).searchParams.get("flow");
+  const flow: TradeFlow = flowParam === "imports" ? "imports" : "exports";
   const hsLevel = "HS6" as const;
 
   const cacheDir = process.env.OEC_CACHE_DIR
@@ -66,7 +67,9 @@ export async function GET(
         year,
         flow,
         hsLevel,
-        exporterIso3: iso3,
+        // The selected country sits on the exporter side for exports, importer side for imports.
+        exporterIso3: flow === "exports" ? iso3 : undefined,
+        importerIso3: flow === "imports" ? iso3 : undefined,
         cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
       });
     } catch (e) {
@@ -84,7 +87,7 @@ export async function GET(
   if (records.length === 0) {
     return NextResponse.json(
       {
-        error: `OEC returned 0 records for ${iso3} ${year} exports. The country code may not exist in cube ${DEFAULT_CUBE}.`,
+        error: `OEC returned 0 records for ${iso3} ${year} ${flow}. The country code may not exist in cube ${DEFAULT_CUBE}.`,
       },
       { status: 404 },
     );

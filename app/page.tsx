@@ -9,41 +9,51 @@ import { SubsectorDrilldown } from "@/components/SubsectorDrilldown";
 import { NarrativeBox } from "@/components/NarrativeBox";
 import { MethodologyDrawer } from "@/components/MethodologyDrawer";
 import { AdvancedDetails } from "@/components/AdvancedDetails";
+import { TradingPartners } from "@/components/TradingPartners";
+import { FlowToggle } from "@/components/FlowToggle";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
 import { fetchLiveCountry, fixtureFallback, liveToResult } from "@/lib/api/country";
-import type { CountryTradeResult, LiveCountrySummary } from "@/types/domain";
+import type { CountryTradeResult, LiveCountrySummary, TradeFlow } from "@/types/domain";
 
 const DEFAULT_ISO3 = "deu";
 
 type FetchStatus =
-  | { kind: "loading"; iso3: string }
-  | { kind: "ready"; iso3: string; data: LiveCountrySummary }
-  | { kind: "error"; iso3: string; message: string };
+  | { kind: "loading"; key: string }
+  | { kind: "ready"; key: string; data: LiveCountrySummary }
+  | { kind: "error"; key: string; message: string };
+
+const fetchKey = (iso3: string, flow: TradeFlow) => `${iso3}:${flow}`;
 
 export default function Page() {
   const [iso3, setIso3] = useState(DEFAULT_ISO3);
+  const [flow, setFlow] = useState<TradeFlow>("exports");
   const [methodologyOpen, setMethodologyOpen] = useState(false);
-  const [status, setStatus] = useState<FetchStatus>({ kind: "loading", iso3: DEFAULT_ISO3 });
+  const [status, setStatus] = useState<FetchStatus>({
+    kind: "loading",
+    key: fetchKey(DEFAULT_ISO3, "exports"),
+  });
+
+  const key = fetchKey(iso3, flow);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchLiveCountry(iso3, controller.signal)
+    fetchLiveCountry(iso3, flow, controller.signal)
       .then((data) => {
-        if (!controller.signal.aborted) setStatus({ kind: "ready", iso3, data });
+        if (!controller.signal.aborted) setStatus({ kind: "ready", key, data });
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
         const message = err instanceof Error ? err.message : "Unknown error";
-        setStatus({ kind: "error", iso3, message });
+        setStatus({ kind: "error", key, message });
       });
     return () => controller.abort();
-  }, [iso3]);
+  }, [iso3, flow, key]);
 
-  // Treat the status as "loading" whenever iso3 has changed but the new fetch hasn't completed yet.
+  // Treat the status as "loading" whenever iso3/flow changed but the new fetch hasn't landed.
   const effectiveStatus: FetchStatus = useMemo(
-    () => (status.iso3 === iso3 ? status : { kind: "loading", iso3 }),
-    [status, iso3],
+    () => (status.key === key ? status : { kind: "loading", key }),
+    [status, key],
   );
 
   const result: CountryTradeResult | null = useMemo(() => {
@@ -65,6 +75,7 @@ export default function Page() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <FlowToggle flow={flow} onChange={setFlow} />
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
               Data year: 2024
             </span>
@@ -93,6 +104,7 @@ export default function Page() {
                 <NarrativeBox result={result} />
                 <SectorRanking result={result} />
                 <SubsectorDrilldown result={result} />
+                <TradingPartners iso3={iso3} flow={flow} />
                 <AdvancedDetails result={result} />
               </>
             )}
