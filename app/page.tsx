@@ -10,9 +10,8 @@ import { NarrativeBox } from "@/components/NarrativeBox";
 import { MethodologyDrawer } from "@/components/MethodologyDrawer";
 import { AdvancedDetails } from "@/components/AdvancedDetails";
 import { Button } from "@/components/ui/Button";
-import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
-import { getFixture } from "@/data/fixtures";
-import { combineLiveAndFixture, fetchLiveCountry } from "@/lib/api/country";
+import { Card, CardBody } from "@/components/ui/Card";
+import { fetchLiveCountry, fixtureFallback, liveToResult } from "@/lib/api/country";
 import type { CountryTradeResult, LiveCountrySummary } from "@/types/domain";
 
 const DEFAULT_ISO3 = "deu";
@@ -42,19 +41,16 @@ export default function Page() {
   }, [iso3]);
 
   // Treat the status as "loading" whenever iso3 has changed but the new fetch hasn't completed yet.
-  // This avoids a synchronous setState inside the effect body.
   const effectiveStatus: FetchStatus = useMemo(
     () => (status.iso3 === iso3 ? status : { kind: "loading", iso3 }),
     [status, iso3],
   );
 
-  const fixture = useMemo(() => getFixture(iso3), [iso3]);
-
   const result: CountryTradeResult | null = useMemo(() => {
-    if (effectiveStatus.kind === "ready") return combineLiveAndFixture(iso3, effectiveStatus.data);
-    if (effectiveStatus.kind === "error" && fixture) return fixture; // graceful fallback to fixture-only
+    if (effectiveStatus.kind === "ready") return liveToResult(iso3, effectiveStatus.data);
+    if (effectiveStatus.kind === "error") return fixtureFallback(iso3);
     return null;
-  }, [effectiveStatus, iso3, fixture]);
+  }, [effectiveStatus, iso3]);
 
   return (
     <div className="flex min-h-full flex-col">
@@ -94,15 +90,9 @@ export default function Page() {
               <>
                 <CountryHeader result={result} />
                 <StatCards result={result} />
-                {result.topSectors.length > 0 ? (
-                  <>
-                    <NarrativeBox result={result} />
-                    <SectorRanking result={result} />
-                    <SubsectorDrilldown result={result} />
-                  </>
-                ) : (
-                  <PendingMappingPanel result={result} />
-                )}
+                <NarrativeBox result={result} />
+                <SectorRanking result={result} />
+                <SubsectorDrilldown result={result} />
                 <AdvancedDetails result={result} />
               </>
             )}
@@ -112,9 +102,9 @@ export default function Page() {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-6 py-4 text-xs text-slate-500">
-          Total exports are live from the Observatory of Economic Complexity (2024 BACI). Sector
-          breakdown is illustrative until the Phase 3 HS→NAICS pipeline ships. Hover any currency for
-          the exact value.
+          Total exports and sector breakdowns are live: trade data from the Observatory of Economic
+          Complexity (2024 BACI), mapped through HS6 → NAICS6 → Moore Global sector. Hover any currency
+          for the exact value.
         </div>
       </footer>
 
@@ -154,26 +144,6 @@ function ErrorPanel({ iso3, message }: { iso3: string; message: string }) {
         <p className="text-sm text-slate-500">{message}</p>
         <p className="pt-3 text-xs text-slate-500">
           Set <code>OEC_DISABLED=true</code> in <code>.env.local</code> to fall back to fixture-only mode for the three sample countries.
-        </p>
-      </CardBody>
-    </Card>
-  );
-}
-
-function PendingMappingPanel({ result }: { result: CountryTradeResult }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Sector breakdown</CardTitle>
-      </CardHeader>
-      <CardBody className="space-y-3">
-        <p className="text-sm text-slate-700">
-          {result.country.name}&apos;s 2024 export total ({result.topHs?.length ?? 0} top HS codes
-          captured) is live from OEC. The Moore Global sector breakdown will be available once
-          Phase 3 wires in the HS→NAICS concordance.
-        </p>
-        <p className="text-xs text-slate-500">
-          You can preview the underlying HS codes via the Advanced details panel below.
         </p>
       </CardBody>
     </Card>

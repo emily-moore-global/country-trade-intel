@@ -2,7 +2,7 @@
 
 An internal Moore Global tool that translates publicly available trade data from the Observatory of Economic Complexity (OEC) into Moore Global sector language for leadership use.
 
-> **Phase 2 (this release): live 2024 OEC totals for any country, with sample sector breakdowns for three demo countries.** The full HS → NAICS6 → Moore Global sector pipeline arrives in Phase 3.
+> **Phase 3 (this release): live 2024 trade for any country, mapped end-to-end** HS6 → NAICS6 (US Census, bridged to NAICS 2022) → Moore Global subsector → sector. Average mapping coverage ~94% across major exporters.
 
 ## What it does
 
@@ -24,7 +24,7 @@ npm install --legacy-peer-deps    # see Dependencies note below
 npm run dev                       # http://localhost:3000
 ```
 
-The default view is Germany. Pick any country from the dropdown / map / search and the page fetches its 2024 export total live from OEC. **Germany / Brazil / Vietnam** additionally render an illustrative sector breakdown from Phase 1 fixtures (clearly labelled "sample sectors") — for every other country the sector breakdown panel says "Sectors pending — Phase 3 will derive these from the live HS6 data".
+The default view is Germany. Pick any country from the dropdown / map / search and the page fetches its 2024 export data live from OEC and runs it through the full mapping pipeline: HS6 → NAICS6 → Moore Global subsector → sector. Total exports, top 5 sectors, leading subsectors, and per-subsector top HS codes all derived from real data.
 
 ### Useful scripts
 
@@ -32,6 +32,12 @@ The default view is Germany. Pick any country from the dropdown / map / search a
 - `npm run build` / `npm start` — production build and serve.
 - `npm run lint` — ESLint.
 - `npm run build:taxonomy <path-to-xlsx>` — regenerate `data/mgnl-sector-taxonomy.json` from the canonical Moore Global NAICS mapping spreadsheet (requires `xlsx` package; see script).
+- `python scripts/build-concordance.py` — rebuild `data/hs-naics-concordance.csv` from US Census Bureau foreign-trade concordance files (auto-bridges NAICS 2017 → 2022). Re-run when Census publishes updates.
+
+### Useful API routes
+
+- `GET /api/country/[iso3]` — full result for one country (totals, top sectors, top HS codes, coverage). Disk-cached.
+- `GET /api/coverage-report?format=csv&limit=100` — coverage gap report across whatever countries are already cached. Shows top unmapped HS codes by aggregate value, with reason (no HS→NAICS link vs NAICS not in MGNL taxonomy). Use this to decide whether any fallback layers earn their keep.
 
 ## Architecture
 
@@ -93,7 +99,7 @@ HS6 product code ─► NAICS 6-digit ─► Moore Global subsector ─► Moore
 
 ### Sources
 
-- **HS6 → NAICS6**: shipped as a tiny illustrative placeholder in `lib/mapping/hsToNaics.ts` plus a placeholder CSV at `data/hs-naics-concordance.csv`. The full real concordance (US Census / USITC) needs to be plugged in for Phase 3.
+- **HS6 → NAICS6**: `data/hs-naics-concordance.csv` (6,606 rows covering 5,597 HS6 codes), built by `scripts/build-concordance.py` from the US Census Bureau Foreign Trade concordance files (`impconcord22.xlsx` + `expconcord22.xlsx`), bridged via the Census NAICS 2017 → 2022 concordance to match the MGNL taxonomy vintage.
 - **NAICS6 → Moore Global subsector / sector**: `data/mgnl-sector-taxonomy.json`, generated from the canonical `MGNL Sectors - NAICS and NACE Code Mapping.xlsx` (1,012 NAICS6 rows across 17 sectors and 111 subsectors).
 
 ### Coverage handling
@@ -141,8 +147,8 @@ The two remaining moderate `npm audit` warnings concern `postcss` nested under N
 | Phase | Scope |
 |-------|-------|
 | 1 (done) | Scaffold, types, modular library skeleton, mock fixtures, full UI flow, methodology drawer, deterministic narrative. |
-| 2 (done) | OEC client + disk cache; live 2024 BACI exports for any country via `/api/country/[iso3]`; advanced details show real top HS6 codes. |
-| 3 | Plug in real HS6→NAICS6 concordance; sector breakdowns derived from the live HS data; mapping coverage reporting; advanced details show NAICS6 attributions. |
+| 2 (done) | OEC client + disk cache; live 2024 BACI exports for any country via `/api/country/[iso3]`. |
+| 3 (done) | Real HS→NAICS concordance (Census, bridged to NAICS 2022); sector breakdowns derived from the live HS data; mapping coverage tracking; `/api/coverage-report` endpoint for gap analysis; advanced details show top HS codes per subsector. |
 | 4 | Loading/empty/error state polish, narrative refinement, Lighthouse + accessibility pass, internal demo prep. |
 
 ## Internal references

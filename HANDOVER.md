@@ -1,6 +1,6 @@
 # Handover — Country Trade Sector Intelligence
 
-For the engineering team taking this to a staging environment. This is a **Phase 2** build: live 2024 OEC trade totals for any country, with illustrative sector breakdowns for three demo countries (Germany, Brazil, Vietnam). Phase 3 (real HS→NAICS mapping for all countries) is not done — see "Status" below.
+For the engineering team taking this to a staging environment. This is a **Phase 3** build: live 2024 OEC trade data for any country, mapped end-to-end through HS6 → NAICS6 → Moore Global sector. Average mapping coverage ~94% across major exporters.
 
 ---
 
@@ -25,7 +25,8 @@ Not statically exportable — it has an API route (`/api/country/[iso3]`). `next
 ### Health checks
 
 - `GET /` → 200, HTML containing "Country Trade Sector Intelligence".
-- `GET /api/country/deu` → JSON `{ "totalExportsUsd": <number>, "hsRecordCount": <number>, ... }`. First call ~1–2 s (OEC roundtrip), subsequent calls ~50 ms (disk cache).
+- `GET /api/country/deu` → JSON with `totalExportsUsd`, `topSectors`, `coverage`, etc. First call ~1–2 s (OEC roundtrip + mapping), subsequent calls ~150 ms (disk cache + in-process mapping).
+- `GET /api/coverage-report` → JSON or CSV (`?format=csv`) summarising per-country coverage + top unmapped HS codes across whatever countries are currently cached.
 - `GET /api/country/zzz` → 404 with `{ "error": "..." }` (graceful invalid-code handling).
 
 ---
@@ -36,7 +37,7 @@ None are required. All optional — see `.env.example`:
 
 | Var | Default | Purpose |
 |---|---|---|
-| `OEC_DISABLED` | `false` | `true` ⇒ `/api/country/[iso3]` returns 503; page falls back to fixture-only for the 3 demo countries. Use if OEC is unreachable from staging and you want a degraded-but-working demo. |
+| `OEC_DISABLED` | `false` | `true` ⇒ `/api/country/[iso3]` returns 503; page falls back to Phase 1 fixtures (Germany / Brazil / Vietnam only). Useful as a degraded-but-working demo if OEC is unreachable. |
 | `OEC_DISABLE_CACHE` | `false` | `true` ⇒ every request hits OEC fresh (no disk cache). |
 | `OEC_CACHE_DIR` | `.cache/oec` | Override cache location — point at a writable/persistent path if the app's working directory is read-only or ephemeral. |
 | `OEC_API_BASE` | `https://api-v2.oec.world/tesseract/data.jsonrecords` | Override the OEC endpoint, e.g. to route through an internal proxy. |
@@ -71,36 +72,53 @@ No database. No message queue. No other services.
 
 ## Status — what's done vs not
 
-**Done (Phase 1 + 2):**
-- Full UI: interactive world map + searchable dropdown + text search for country selection; country header; stat cards; executive narrative; top-5 sector ranking; subsector drilldown; advanced details panel; methodology drawer.
-- Live 2024 OEC export totals for any ISO-3 country via `/api/country/[iso3]`, with a server-side disk cache.
-- Advanced details panel shows the real top 20 HS6 export codes from OEC.
+**Done (Phases 1 + 2 + 3):**
+- Full UI: interactive world map + searchable dropdown + text search; country header; stat cards; executive narrative; top-5 sector ranking; subsector drilldown; advanced details panel; methodology drawer.
+- Live 2024 OEC trade data for any ISO-3 country, mapped end-to-end **HS6 → NAICS6 → Moore Global** via `/api/country/[iso3]`. Server-side disk cache.
+- Real HS6 → NAICS6 concordance: 6,606 rows covering 5,597 HS6 codes, built from US Census Bureau Foreign Trade concordance files, bridged to NAICS 2022 to match the MGNL taxonomy vintage. Script: `python scripts/build-concordance.py`.
+- Mapping coverage tracking: per-country in `/api/country/[iso3]`, aggregate gap report in `/api/coverage-report`.
+- Observed mapping coverage on real OEC 2024 data: 87–98% by trade value across the 8 cached major exporters (China 98.5%, USA 91.2%, Germany 94.6%, Russia 87.1%).
 - Currency shown compact (`$1.55T`) with exact value (`$1,553,266,741,115`) on hover.
 - NAICS6 → Moore Global taxonomy loaded from the canonical spreadsheet (1,012 NAICS6 rows, 17 sectors, 111 subsectors).
 
-**Not done (Phase 3):**
-- Real HS6 → NAICS6 concordance. Currently a ~10-row illustrative placeholder (`data/hs-naics-concordance.csv` + `lib/mapping/hsToNaics.ts`). The full ~5,000-row USITC concordance (NAICS 2022 vintage) needs to be dropped in; the loader is already built.
-- Sector breakdowns for countries other than Germany / Brazil / Vietnam. Those three render fixture-based illustrative sectors (clearly badged "Live total · sample sectors"); every other country shows "Live total · sectors pending" with a Phase 3 placeholder panel. **Totals are real everywhere.**
-- Mapping coverage report (top unmapped HS codes by value).
+**Known coverage gaps (decided to be acceptable; see `MAPPING_AND_REMEDIATION.md`):**
+- Largest single gap: HS 271000 (Bituminous Petroleum Distillates, ~$236B aggregate) has no link in the Census concordance.
+- Several HS codes (cars, scrap metal, gold scrap) are mapped by Census to NAICS 9xxxxx placeholders (Public Administration codes used as "uncoded/special" sentinels); these correctly fall into the "NAICS not in MGNL" bucket.
+- These can be addressed in Phase 4+ via fallback layers (NAICS hierarchy walk-up, HS-chapter fallback, explicit exclusion list). Run `GET /api/coverage-report` against your own data to see which gaps matter for your country basket.
 
-See `IMPLEMENTATION_NOTES.md` for the full breakdown and `MAPPING_AND_REMEDIATION.md` for the data-quality notes and the coverage strategy.
+**Not done (Phase 4+):**
+- Fallback mapping layers (NAICS hierarchy walk-up, HS-chapter fallback, explicit exclusion list).
+- Lighthouse + accessibility pass.
+- Internal demo polish.
+
+See `IMPLEMENTATION_NOTES.md` for the full status and `MAPPING_AND_REMEDIATION.md` for the coverage strategy options.
 
 ---
 
 ## Repo layout
 
 ```
-app/                    Next.js App Router — page.tsx, layout.tsx, api/country/[iso3]/route.ts
+app/                    Next.js App Router — page.tsx, layout.tsx,
+                          api/country/[iso3]/route.ts, api/coverage-report/route.ts
 components/              UI components; components/ui/ has the primitives (Card, Button, Sheet)
 lib/oec/                 OEC client, query builder, response types (Zod), disk cache
-lib/mapping/             HS→NAICS concordance loader + NAICS→Moore Global lookup + pipeline
+lib/mapping/             HS→NAICS concordance loader (file-based) + NAICS→Moore Global lookup + pipeline
 lib/aggregation/         Sector/subsector roll-up and top-N ranking
 lib/narrative/           Deterministic, template-based executive summary
-lib/api/                 Client-side fetch helper + fixture/live blending
+lib/api/                 Client-side fetch helper
 lib/utils/               Shared helpers (cn, currency formatting)
 types/domain.ts          All domain types
-data/                    mgnl-sector-taxonomy.json, countries-iso.json, hs-naics-concordance.csv (placeholder), fixtures/, exports/
-scripts/                 build-taxonomy.mjs (regen taxonomy from xlsx), export-mapping.mjs (emit mapping CSVs)
+data/
+  mgnl-sector-taxonomy.json     NAICS6 -> Moore Global (1,012 rows, generated from xlsx)
+  hs-naics-concordance.csv      HS6 -> NAICS6 (6,606 rows, NAICS 2022 vintage)
+  countries-iso.json            ~60-country list for the dropdown
+  sources/                      raw upstream files (Census concordances, NAICS bridge)
+  fixtures/                     Phase 1 illustrative results (fallback when OEC unreachable)
+  exports/                      generated mapping reference CSVs
+scripts/
+  build-taxonomy.mjs            xlsx -> data/mgnl-sector-taxonomy.json
+  build-concordance.py          Census -> data/hs-naics-concordance.csv (NAICS 2022 vintage)
+  export-mapping.mjs            emit mapping reference CSVs
 public/                  static assets incl. countries-110m.json (world map)
 ```
 

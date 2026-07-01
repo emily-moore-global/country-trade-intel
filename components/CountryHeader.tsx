@@ -46,24 +46,12 @@ function sourceBadge(source: ResultSource):
   switch (source) {
     case "fixture":
       return {
-        label: "Sample data",
+        label: "Fixture fallback",
         className: "bg-amber-100 text-amber-800",
-        title: "All numbers are illustrative Phase 1 fixture data.",
-      };
-    case "oec+fixture-sectors":
-      return {
-        label: "Live total · sample sectors",
-        className: "bg-amber-100 text-amber-800",
-        title: "Total exports are live from OEC; sector breakdown is still fixture-derived. Phase 3 replaces it with real mapping.",
-      };
-    case "oec-pending-mapping":
-      return {
-        label: "Live total · sectors pending",
-        className: "bg-slate-200 text-slate-700",
-        title: "Total exports are live from OEC. Sector breakdown awaits the Phase 3 HS→NAICS pipeline.",
+        title: "OEC was unreachable — this is the Phase 1 illustrative fixture for this country, not live data.",
       };
     case "oec":
-      return null; // fully real — no badge needed
+      return null; // live data is the normal case — no badge needed
     default:
       return null;
   }

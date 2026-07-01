@@ -2,33 +2,31 @@ import { NextResponse } from "next/server";
 import { OecApiClient, OecApiError } from "@/lib/oec/client";
 import { DiskCache, NoopCache, cacheKey } from "@/lib/oec/cache";
 import { DEFAULT_CUBE } from "@/lib/oec/queries";
-import { MVP_YEAR } from "@/types/domain";
+import { loadConcordance } from "@/lib/mapping/hsToNaics";
+import { applyMappingPipeline } from "@/lib/mapping/mappingEngine";
+import { rollupToSectors } from "@/lib/aggregation/rollup";
+import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
+import { MVP_YEAR, type HsTradeRecord } from "@/types/domain";
 import { resolve } from "node:path";
 
 /**
  * GET /api/country/[iso3]
  *
- * Returns 2024 export totals for the given country, sourced from the OEC
- * tesseract API. Full HS6 records are persisted to a server-side disk cache
- * (gitignored .cache/oec/) so subsequent requests for the same country are
- * served instantly without re-hitting the rate-limited free tier.
+ * Returns 2024 export totals for the given country plus the full Moore Global
+ * sector breakdown derived from the HS6 -> NAICS6 -> MGNL pipeline.
  *
- * Response shape (Phase 2):
- *   {
- *     country: { iso3, year, flow },
- *     totalExportsUsd: number,
- *     hsRecordCount: number,
- *     topHs: Array<{ hsCode, hsLabel?, valueUsd }>,   // top 20 by value
- *     source: "oec" | "cache",
- *     cube: string,
- *     hsLevel: "HS6" | "HS4",
- *     fetchedAt: ISO timestamp
- *   }
+ * Pipeline:
+ *   1. Pull HS6 trade records from OEC (or the disk cache).
+ *   2. Apply HS6 -> NAICS6 -> MGNL sector mapping (lib/mapping/mappingEngine.ts).
+ *   3. Roll up to sector and subsector totals (lib/aggregation/rollup.ts).
+ *   4. Return the top 5 sectors with their leading subsectors, plus full coverage.
  *
- * The full sector breakdown is NOT computed here — that's Phase 3 (HS->NAICS->MGNL).
- *
- * Disable OEC entirely with `OEC_DISABLED=true` in .env to make this route
- * return 503 (the page then falls back to fixtures only).
+ * Feature flags (env):
+ *   OEC_DISABLED=true        -> 503, page falls back to fixtures-only for demo countries
+ *   OEC_DISABLE_CACHE=true   -> hit OEC fresh every time
+ *   OEC_CACHE_DIR=<path>     -> override cache location (default .cache/oec)
+ *   OEC_API_BASE=<url>       -> override OEC tesseract endpoint
+ *   OEC_DEFAULT_CUBE=<name>  -> override OEC cube
  */
 export async function GET(
   _req: Request,
@@ -92,21 +90,67 @@ export async function GET(
     );
   }
 
+  // Total + top HS — these don't depend on the mapping pipeline.
   const totalExportsUsd = records.reduce((sum, r) => sum + r.tradeValueUsd, 0);
-
   const topHs = [...records]
     .sort((a, b) => b.tradeValueUsd - a.tradeValueUsd)
     .slice(0, 20)
     .map((r) => ({ hsCode: r.hsCode, hsLabel: r.hsLabel, valueUsd: r.tradeValueUsd }));
+
+  // Phase 3: run the mapping pipeline.
+  const hsRecords: HsTradeRecord[] = records.map((r) => ({
+    hs6: r.hsCode,
+    hsLabel: r.hsLabel,
+    exporterIso3: r.exporterIso3,
+    year: r.year,
+    flow,
+    valueUsd: r.tradeValueUsd,
+  }));
+
+  const concordance = loadConcordance();
+  const { mapped, coverage } = applyMappingPipeline(hsRecords, concordance);
+
+  // Enrich subsector rollups with the leading HS codes per subsector for the
+  // Advanced details view.
+  const allSectors = rollupToSectors(mapped);
+  const topSectorsList = topSectors(allSectors);
+
+  // For each top subsector, attach the top 3 HS codes contributing to it.
+  for (const sector of topSectorsList) {
+    for (const sub of sector.subsectors) {
+      const hsInSub = mapped
+        .filter((m) => m.sectorId === sub.sectorId && m.subsectorId === sub.subsectorId)
+        .reduce((acc, m) => {
+          acc.set(m.hs6, (acc.get(m.hs6) ?? 0) + m.valueUsd);
+          return acc;
+        }, new Map<string, number>());
+      const topHsForSub = [...hsInSub.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([hs6, value]) => {
+          const label = records.find((r) => r.hsCode === hs6)?.hsLabel;
+          return { hs6, hsLabel: label, valueUsd: value };
+        });
+      sub.topHs = topHsForSub;
+    }
+  }
+
+  const unmappedUsd = coverage.unmappedHsUsd + coverage.unmappedNaicsUsd;
 
   return NextResponse.json({
     country: { iso3, year, flow },
     totalExportsUsd,
     hsRecordCount: records.length,
     topHs,
+    topSectors: topSectorsList,
+    unmappedUsd,
+    unmappedShare: coverage.totalUsd > 0 ? unmappedUsd / coverage.totalUsd : 0,
+    coverage,
     source,
     cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
     hsLevel,
     fetchedAt: new Date().toISOString(),
+    concordanceSize: concordance.size(),
+    topSubsectorsPerSector: TOP_N_SUBSECTORS_PER_SECTOR,
   });
 }

@@ -1,58 +1,30 @@
 /**
- * HS6 -> NAICS6 concordance loader.
+ * HS6 -> NAICS6 concordance.
  *
- * Phase 1: ships a clearly-labelled placeholder concordance covering a small
- *          illustrative set of HS6 codes. The structure is deliberately exhaustive
- *          for the codes it covers so the rest of the pipeline can be exercised
- *          end-to-end against fixtures.
+ * Source of truth: data/hs-naics-concordance.csv, built by scripts/build-concordance.py
+ * from the US Census Bureau Foreign Trade concordance files (imp + exp), bridged
+ * via the Census NAICS 2017 -> 2022 concordance so the codes match the MGNL
+ * taxonomy vintage.
  *
- * Phase 3: drop a real concordance CSV at /data/hs-naics-concordance.csv. Two
- *          formats are accepted:
+ * Format expected (lines starting with `#` are comments and skipped):
  *
- *              hs6,naics6,weight
- *              010121,112920,1.0
+ *     hs6,naics6,weight
+ *     010121,112920,1.000000
  *
- *          When `weight` is omitted, the loader defaults to equal-split across all
- *          NAICS6 rows for the same HS6.
+ * When weight is missing or unparseable, equal-split is applied across all rows
+ * sharing the same HS6.
  *
- * Recommended sources for the real concordance:
- *   - US Census HS->NAICS concordance (maintained by USITC)
- *   - WITS/UN Comtrade concordance tables
- *   - JOC HS-to-SIC-to-NAICS bridges
- *
- * REPLACE THIS PLACEHOLDER WITH A REAL CONCORDANCE BEFORE GOING TO PRODUCTION.
+ * NAICS vintage caveat: pre-2022 concordances reference codes (e.g. 336111) that
+ * were merged in 2022 (into 336110). Always confirm the vintage of any new
+ * concordance file before swapping it in. The build script runs the bridge for
+ * you when the input is the Census files.
  */
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import type { HsToNaicsLink } from "@/types/domain";
 
-/**
- * Tiny illustrative concordance (Phase 1 placeholder).
- * Real Phase 3 implementation will load from CSV/JSON in /data.
- */
-// IMPORTANT: NAICS codes here must match the vintage of the MGNL taxonomy
-// spreadsheet, which is NAICS 2022. Several common HS->NAICS concordances in
-// circulation (notably US Census ones produced before 2022) still use 2017 codes
-// — e.g. 336111 ("Automobile Manufacturing") which was merged in 2022 into the
-// new 336110 ("Automobile and Light Duty Motor Vehicle Manufacturing"). Using
-// pre-2022 codes against this taxonomy will silently drop those rows into the
-// "NAICS not in internal taxonomy" bucket. Map to NAICS 2022 only.
-const PLACEHOLDER_HS_TO_NAICS: HsToNaicsLink[] = [
-  // Passenger vehicles -> Automobile and Light Duty Motor Vehicle Mfg (NAICS 2022: 336110)
-  { hs6: "870321", naics6: "336110", weight: 1.0 },
-  { hs6: "870322", naics6: "336110", weight: 1.0 },
-  { hs6: "870323", naics6: "336110", weight: 1.0 },
-  { hs6: "870324", naics6: "336110", weight: 1.0 },
-  // Vehicle parts -> Other Motor Vehicle Parts Manufacturing (336390)
-  { hs6: "870829", naics6: "336390", weight: 1.0 },
-  { hs6: "870839", naics6: "336340", weight: 1.0 }, // Brake parts
-  // Pharmaceuticals -> Pharmaceutical Preparation Manufacturing (325412)
-  { hs6: "300490", naics6: "325412", weight: 1.0 },
-  { hs6: "300210", naics6: "325414", weight: 1.0 },
-  // Crude petroleum -> Crude Petroleum Extraction (211120)
-  { hs6: "270900", naics6: "211120", weight: 1.0 },
-  // Refined petroleum -> Petroleum Refineries (324110)
-  { hs6: "271019", naics6: "324110", weight: 1.0 },
-];
+const CONCORDANCE_PATH = resolve("data/hs-naics-concordance.csv");
 
 export class HsToNaicsConcordance {
   private readonly index: Map<string, HsToNaicsLink[]>;
@@ -80,7 +52,62 @@ export class HsToNaicsConcordance {
   }
 }
 
-/** Phase 1 default: returns the placeholder concordance. */
+/**
+ * Parse the CSV at data/hs-naics-concordance.csv into an HsToNaicsConcordance.
+ * Cached at module level — read & parse happens once per server process.
+ */
+let _cached: HsToNaicsConcordance | undefined;
+
+export function loadConcordance(): HsToNaicsConcordance {
+  if (_cached) return _cached;
+  const text = readFileSync(CONCORDANCE_PATH, "utf-8");
+  const links = parseConcordanceCsv(text);
+  _cached = new HsToNaicsConcordance(links);
+  return _cached;
+}
+
+export function parseConcordanceCsv(text: string): HsToNaicsLink[] {
+  const links: HsToNaicsLink[] = [];
+  let headerSeen = false;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (!headerSeen) {
+      // Accept either "hs6,naics6,weight" header or a data row that happens to
+      // start with digits — be lenient.
+      if (line.toLowerCase().startsWith("hs6")) {
+        headerSeen = true;
+        continue;
+      }
+      headerSeen = true; // no header present; fall through and parse this line
+    }
+    const [hs6Raw, naics6Raw, weightRaw] = line.split(",");
+    if (!hs6Raw || !naics6Raw) continue;
+    const hs6 = hs6Raw.trim().padStart(6, "0");
+    const naics6 = naics6Raw.trim().padStart(6, "0");
+    const w = Number.parseFloat((weightRaw ?? "").trim());
+    links.push({ hs6, naics6, weight: Number.isFinite(w) && w > 0 ? w : 0 });
+  }
+
+  // If any weights were missing/zero, default to equal-split per HS6 across the
+  // rows we have for it. We only do this if at least one weight was zero —
+  // otherwise we honour the supplied weights.
+  const needsEqualSplit = links.some((l) => l.weight === 0);
+  if (needsEqualSplit) {
+    const counts = new Map<string, number>();
+    for (const l of links) counts.set(l.hs6, (counts.get(l.hs6) ?? 0) + 1);
+    for (const l of links) {
+      if (l.weight === 0) {
+        l.weight = 1 / (counts.get(l.hs6) ?? 1);
+      }
+    }
+  }
+
+  return links;
+}
+
+/** Phase 3+: use the real concordance loaded from disk. */
 export function loadPlaceholderConcordance(): HsToNaicsConcordance {
-  return new HsToNaicsConcordance(PLACEHOLDER_HS_TO_NAICS);
+  // Kept for backwards compatibility with callers that pre-date Phase 3.
+  return loadConcordance();
 }

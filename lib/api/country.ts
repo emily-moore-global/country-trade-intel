@@ -12,8 +12,8 @@ interface CountryIsoEntry {
 }
 
 /**
- * Client-side fetch helper for the Phase 2 API route.
- * Throws on HTTP error so the caller can decide how to fall back.
+ * Client-side fetch helper. Throws on HTTP error so the caller can fall back
+ * to a fixture if one is available (used when OEC is unreachable).
  */
 export async function fetchLiveCountry(iso3: string, signal?: AbortSignal): Promise<LiveCountrySummary> {
   const res = await fetch(`/api/country/${iso3.toLowerCase()}`, { signal });
@@ -31,78 +31,43 @@ export async function fetchLiveCountry(iso3: string, signal?: AbortSignal): Prom
 }
 
 /**
- * Combine the live OEC summary with whatever Phase 1 fixture is available
- * for the same country, producing a CountryTradeResult that the existing
- * UI components can render unchanged.
- *
- * Two outcomes:
- *
- * 1. Fixture exists -> use the fixture's sector / subsector breakdown but
- *    overwrite total exports with the real OEC value. The sector totals will
- *    NOT add up to the new total — that's the honest result; we don't rescale
- *    invented numbers. The provenance source is "oec+fixture-sectors" so the
- *    methodology drawer can flag the hybrid status.
- *
- * 2. No fixture -> synthesise an empty-sectors result with the real total,
- *    flagged as "oec-pending-mapping". The page renders a Phase 3 placeholder
- *    in place of the sector breakdown.
+ * Turn the Phase 3 live API response into a CountryTradeResult that the UI
+ * components render. Pure projection — no fixture data involved.
  */
-export function combineLiveAndFixture(
-  iso3: string,
-  live: LiveCountrySummary,
-): CountryTradeResult {
+export function liveToResult(iso3: string, live: LiveCountrySummary): CountryTradeResult {
   const country = lookupCountry(iso3) ?? {
     iso3: iso3.toLowerCase(),
     name: iso3.toUpperCase(),
   };
-  const fixture = getFixture(iso3);
-
-  if (fixture) {
-    return {
-      ...fixture,
-      country: { ...fixture.country, ...country },
-      totalExportsUsd: live.totalExportsUsd,
-      topHs: live.topHs,
-      provenance: {
-        source: "oec+fixture-sectors",
-        cube: live.cube,
-        fetchedAt: live.fetchedAt,
-        hsLevel: live.hsLevel,
-        taxonomyGeneratedAt: fixture.provenance.taxonomyGeneratedAt,
-        cached: live.source === "cache",
-        notes:
-          "Total exports are live from OEC. Sector breakdown is still illustrative (Phase 1 fixture); the full HS→NAICS mapping pipeline lands in Phase 3.",
-      },
-    };
-  }
-
   return {
     country,
     year: live.country.year,
     flow: live.country.flow,
     totalExportsUsd: live.totalExportsUsd,
-    topSectors: [],
-    unmappedUsd: live.totalExportsUsd,
-    unmappedShare: 1,
-    coverage: {
-      totalUsd: live.totalExportsUsd,
-      mappedUsd: 0,
-      unmappedHsUsd: 0,
-      unmappedNaicsUsd: 0,
-      coverage: 0,
-    },
+    topSectors: live.topSectors,
+    unmappedUsd: live.unmappedUsd,
+    unmappedShare: live.unmappedShare,
+    coverage: live.coverage,
     topHs: live.topHs,
     provenance: {
-      source: "oec-pending-mapping",
+      source: "oec",
       cube: live.cube,
       fetchedAt: live.fetchedAt,
       hsLevel: live.hsLevel,
-      taxonomyGeneratedAt: "n/a in Phase 2",
+      taxonomyGeneratedAt: "see data/mgnl-sector-taxonomy.json",
       cached: live.source === "cache",
-      notes:
-        "Total exports are live from OEC. The sector breakdown will be available in Phase 3 once the HS→NAICS concordance is plumbed into the mapping pipeline.",
+      notes: `Mapped via ${live.concordanceSize.toLocaleString()}-row HS6→NAICS concordance and the Moore Global taxonomy. Coverage ${(live.coverage.coverage * 100).toFixed(1)}% of reported trade value.`,
     },
   };
+}
+
+/**
+ * Fallback when the live API fails (e.g. OEC_DISABLED=true or network error)
+ * and the country happens to have a Phase 1 fixture. Returns null otherwise.
+ */
+export function fixtureFallback(iso3: string): CountryTradeResult | null {
+  const fixture = getFixture(iso3);
+  return fixture ?? null;
 }
 
 function lookupCountry(iso3: string): CountryIsoEntry | undefined {

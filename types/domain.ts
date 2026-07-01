@@ -128,18 +128,10 @@ export interface CountryTradeResult {
 /**
  * Source of truth for the trade total in the result.
  *
- * - "fixture": all numbers (total + sectors) come from the Phase 1 fixture.
- * - "oec": all numbers come from the OEC API + the real mapping pipeline (Phase 3).
- * - "oec+fixture-sectors": Phase 2 hybrid — total comes from OEC, sectors are still
- *    fixture-derived because the HS->NAICS concordance isn't fully wired in yet.
- * - "oec-pending-mapping": Phase 2 — total from OEC, sectors not available
- *    because no fixture exists for this country.
+ * - "oec": numbers come from the OEC API + the live HS6→NAICS6→MGNL mapping pipeline.
+ * - "fixture": Phase 1 illustrative fixture — only served as a fallback when OEC is unreachable.
  */
-export type ResultSource =
-  | "fixture"
-  | "oec"
-  | "oec+fixture-sectors"
-  | "oec-pending-mapping";
+export type ResultSource = "fixture" | "oec";
 
 export interface ResultProvenance {
   source: ResultSource;
@@ -153,18 +145,24 @@ export interface ResultProvenance {
 }
 
 /**
- * Phase 2 API response shape for /api/country/[iso3].
+ * Phase 3 API response shape for /api/country/[iso3].
  *
- * This is intentionally narrower than CountryTradeResult — it does not include
- * the sector breakdown because that requires the Phase 3 mapping pipeline.
+ * Includes the full sector rollup derived from the HS6 -> NAICS6 -> MGNL pipeline,
+ * plus the top HS6 codes and coverage breakdown. The page consumes this directly
+ * (no fixture blending needed; fixtures only kick in if OEC_DISABLED=true).
  */
 export interface LiveCountrySummary {
   country: { iso3: CountryIso3; year: Year; flow: TradeFlow };
   totalExportsUsd: number;
   hsRecordCount: number;
   topHs: { hsCode: string; hsLabel?: string; valueUsd: number }[];
+  topSectors: SectorRollup[];
+  unmappedUsd: number;
+  unmappedShare: number;
+  coverage: MappingCoverage;
   source: "oec" | "cache";
   cube: string;
   hsLevel: "HS4" | "HS6";
   fetchedAt: string;
+  concordanceSize: number;
 }

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import countriesData from "@/data/countries-iso.json";
-import { fixtureCountryCodes } from "@/data/fixtures";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/Card";
 import { cn } from "@/lib/utils/cn";
 import { WorldMap } from "@/components/WorldMap";
@@ -22,8 +21,6 @@ interface Props {
 export function CountrySelector({ selectedIso3, onSelect }: Props) {
   const countries = countriesData as Country[];
   const [query, setQuery] = useState("");
-
-  const fixtureSet = useMemo(() => new Set(fixtureCountryCodes()), []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -69,20 +66,18 @@ export function CountrySelector({ selectedIso3, onSelect }: Props) {
             {filtered.map((c) => (
               <option key={c.iso3} value={c.iso3}>
                 {c.name}
-                {fixtureSet.has(c.iso3) ? "  ●" : ""}
               </option>
             ))}
           </select>
           <p className="mt-1 text-xs text-slate-500">
-            All countries show live 2024 OEC totals. ● marks the three with illustrative sector
-            breakdowns (Germany, Brazil, Vietnam) until the Phase 3 mapping pipeline ships.
+            All countries show live 2024 OEC trade data mapped to Moore Global sectors.
           </p>
         </div>
 
         <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-2">
           <WorldMap
             selectedIso3={selectedIso3}
-            highlightIso3={fixtureCountryCodes()}
+            highlightIso3={[]}
             onSelect={onSelect}
           />
         </div>
@@ -103,9 +98,7 @@ export function CountrySelector({ selectedIso3, onSelect }: Props) {
                   )}
                 >
                   <span>{c.name}</span>
-                  <span className="text-xs uppercase text-slate-500">
-                    {fixtureSet.has(c.iso3) ? "sample" : c.region}
-                  </span>
+                  <span className="text-xs uppercase text-slate-500">{c.region}</span>
                 </button>
               </li>
             ))}

@@ -68,13 +68,9 @@ function sourceLabel(source: ResultSource, cube?: string): string {
   const cubeStr = cube ?? "trade_i_baci_a_22";
   switch (source) {
     case "fixture":
-      return "Phase 1 illustrative fixture (not authoritative)";
+      return "Phase 1 illustrative fixture (OEC unreachable — fallback only).";
     case "oec":
-      return `OEC API · cube ${cubeStr}`;
-    case "oec+fixture-sectors":
-      return `OEC API · cube ${cubeStr} (total exports). Sector breakdown is still Phase 1 fixture (not authoritative).`;
-    case "oec-pending-mapping":
-      return `OEC API · cube ${cubeStr} (total exports). Sector breakdown pending Phase 3.`;
+      return `OEC API · cube ${cubeStr}. Sectors derived via the HS6→NAICS6 (US Census, bridged to NAICS 2022) → Moore Global taxonomy pipeline.`;
   }
 }
 
