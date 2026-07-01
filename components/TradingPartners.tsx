@@ -98,7 +98,7 @@ function PartnerList({ data, role }: { data: PartnerResponse; role: string }) {
               </div>
               <div className="h-2 w-full overflow-hidden rounded-sm bg-slate-100">
                 <div
-                  className="h-full rounded-sm bg-[#00aeef]"
+                  className="h-full rounded-sm bg-primary"
                   style={{ width: `${(pct * 100).toFixed(1)}%` }}
                   aria-hidden
                 />

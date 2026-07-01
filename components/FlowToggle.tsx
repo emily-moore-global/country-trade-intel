@@ -35,7 +35,7 @@ export function FlowToggle({
             onClick={() => onChange(o.value)}
             className={cn(
               "rounded-sm px-3 py-1 text-xs font-medium transition-colors",
-              active ? "bg-[#00aeef] text-white shadow-sm" : "text-slate-600 hover:text-slate-900",
+              active ? "bg-primary text-white shadow-sm" : "text-slate-600 hover:text-slate-900",
             )}
           >
             {o.label}

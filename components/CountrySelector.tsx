@@ -49,7 +49,7 @@ export function CountrySelector({ selectedIso3, onSelect }: Props) {
             placeholder="Search countries…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-[#00aeef] focus:outline-none focus:ring-1 focus:ring-[#00aeef]"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
         </div>
 
@@ -61,7 +61,7 @@ export function CountrySelector({ selectedIso3, onSelect }: Props) {
             id="country-select"
             value={selectedIso3}
             onChange={(e) => onSelect(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#00aeef] focus:outline-none focus:ring-1 focus:ring-[#00aeef]"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           >
             {filtered.map((c) => (
               <option key={c.iso3} value={c.iso3}>
@@ -94,7 +94,7 @@ export function CountrySelector({ selectedIso3, onSelect }: Props) {
                   onClick={() => onSelect(c.iso3)}
                   className={cn(
                     "flex w-full items-center justify-between px-3 py-2 hover:bg-slate-50",
-                    selectedIso3 === c.iso3 && "bg-[#00aeef]/10",
+                    selectedIso3 === c.iso3 && "bg-primary/10",
                   )}
                 >
                   <span>{c.name}</span>

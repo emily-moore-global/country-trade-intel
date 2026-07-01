@@ -11,7 +11,7 @@ export function CountryHeader({ result }: { result: CountryTradeResult }) {
         <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
           {result.country.name}
         </h1>
-        <span className="rounded-sm bg-[#00aeef]/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#0095cc]">
+        <span className="rounded-sm bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-hover">
           Data year: {result.year}
         </span>
         {badge && (

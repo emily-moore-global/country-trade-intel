@@ -3,12 +3,17 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --moore-cyan: #00aeef;
+  /* Single source of truth for the brand accent. TODO: set to the exact Moore
+     brand hex from the Figma tokens (references show purple in BD Hub; confirm). */
+  --moore-primary: #00aeef;
+  --moore-primary-hover: #0095cc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--moore-primary);
+  --color-primary-hover: var(--moore-primary-hover);
   --font-sans: var(--font-sans);
 
   /* Moore Global brand: near-square, flat corners to match the reference app UI.
