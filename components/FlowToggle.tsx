@@ -23,7 +23,7 @@ export function FlowToggle({
     <div
       role="group"
       aria-label="Trade flow"
-      className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5"
+      className="inline-flex rounded-sm border border-slate-200 bg-slate-50 p-0.5"
     >
       {options.map((o) => {
         const active = o.value === flow;
@@ -34,7 +34,7 @@ export function FlowToggle({
             aria-pressed={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+              "rounded-sm px-3 py-1 text-xs font-medium transition-colors",
               active ? "bg-[#00aeef] text-white shadow-sm" : "text-slate-600 hover:text-slate-900",
             )}
           >

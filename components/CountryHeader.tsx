@@ -11,19 +11,19 @@ export function CountryHeader({ result }: { result: CountryTradeResult }) {
         <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
           {result.country.name}
         </h1>
-        <span className="rounded-full bg-[#00aeef]/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#0095cc]">
+        <span className="rounded-sm bg-[#00aeef]/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#0095cc]">
           Data year: {result.year}
         </span>
         {badge && (
           <span
-            className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider ${badge.className}`}
+            className={`rounded-sm px-3 py-1 text-xs font-medium uppercase tracking-wider ${badge.className}`}
             title={badge.title}
           >
             {badge.label}
           </span>
         )}
         {result.provenance.cached && (
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-slate-600" title="Served from local disk cache, not a fresh OEC fetch.">
+          <span className="rounded-sm bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-slate-600" title="Served from local disk cache, not a fresh OEC fetch.">
             Cached
           </span>
         )}

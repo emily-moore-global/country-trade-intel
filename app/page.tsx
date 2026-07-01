@@ -76,7 +76,7 @@ export default function Page() {
           </div>
           <div className="flex items-center gap-2">
             <FlowToggle flow={flow} onChange={setFlow} />
-            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
+            <span className="rounded-sm border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
               Data year: 2024
             </span>
             <Button variant="secondary" onClick={() => setMethodologyOpen(true)}>
@@ -113,10 +113,15 @@ export default function Page() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-4 text-xs text-slate-500">
-          Total exports and sector breakdowns are live: trade data from the Observatory of Economic
-          Complexity (2024 BACI), mapped through HS6 → NAICS6 → Moore Global sector. Hover any currency
-          for the exact value.
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            Trade totals and sector breakdowns are live: data from the Observatory of Economic
+            Complexity (2024 BACI), mapped through HS6 → NAICS6 → Moore Global sector. Hover any
+            currency for the exact value.
+          </span>
+          <span className="shrink-0 text-slate-400">
+            © {new Date().getFullYear()} Moore Global Network Limited. Internal use only.
+          </span>
         </div>
       </footer>
 

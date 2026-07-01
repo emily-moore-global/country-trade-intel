@@ -157,6 +157,8 @@ export interface CountryTradeResult {
   topHs?: { hsCode: string; hsLabel?: string; valueUsd: number }[];
   /** Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser. */
   productTree?: ProductNode[];
+  /** Top trading partners for this flow (top few), used by the deterministic narrative. */
+  topPartners?: TradingPartner[];
   /** Provenance for the methodology drawer. */
   provenance: ResultProvenance;
 }
@@ -194,6 +196,7 @@ export interface LiveCountrySummary {
   topHs: { hsCode: string; hsLabel?: string; valueUsd: number }[];
   topSectors: SectorRollup[];
   productTree: ProductNode[];
+  topPartners: TradingPartner[];
   unmappedUsd: number;
   unmappedShare: number;
   coverage: MappingCoverage;

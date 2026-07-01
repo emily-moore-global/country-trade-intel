@@ -43,7 +43,7 @@ export function Products({
         <div
           role="tablist"
           aria-label="Product view"
-          className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5"
+          className="inline-flex rounded-sm border border-slate-200 bg-slate-50 p-0.5"
         >
           {tabs.map((t) => {
             const active = t.value === tab;
@@ -55,7 +55,7 @@ export function Products({
                 aria-selected={active}
                 onClick={() => setTab(t.value)}
                 className={cn(
-                  "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                  "rounded-sm px-3 py-1 text-xs font-medium transition-colors",
                   active ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
                 )}
               >

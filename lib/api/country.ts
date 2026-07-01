@@ -109,6 +109,7 @@ export function liveToResult(iso3: string, live: LiveCountrySummary): CountryTra
     coverage: live.coverage,
     topHs: live.topHs,
     productTree: live.productTree,
+    topPartners: live.topPartners,
     provenance: {
       source: "oec",
       cube: live.cube,

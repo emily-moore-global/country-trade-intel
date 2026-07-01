@@ -7,8 +7,15 @@ import { applyMappingPipeline } from "@/lib/mapping/mappingEngine";
 import { rollupToSectors } from "@/lib/aggregation/rollup";
 import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
 import { buildProductTree } from "@/lib/aggregation/productTree";
-import { MVP_YEAR, type HsTradeRecord, type TradeFlow } from "@/types/domain";
+import { rankPartners } from "@/lib/aggregation/partners";
+import { MVP_YEAR, type HsTradeRecord, type TradeFlow, type TradingPartner } from "@/types/domain";
+import type { OecPartnerRecord } from "@/lib/oec/types";
+import countriesData from "@/data/countries-iso.json";
 import { resolve } from "node:path";
+
+const COUNTRY_NAMES = new Map(
+  (countriesData as { iso3: string; name: string }[]).map((c) => [c.iso3.toLowerCase(), c.name]),
+);
 
 /**
  * GET /api/country/[iso3]
@@ -147,6 +154,32 @@ export async function GET(
   // Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser.
   const productTree = buildProductTree(records);
 
+  // Best-effort: top trading partners for the deterministic narrative sentence. Shares the
+  // same disk cache as /api/country/[iso3]/partners, so the panel's later fetch hits cache.
+  // A failure here must not break the country result — the narrative simply omits partners.
+  let topPartners: TradingPartner[] = [];
+  try {
+    const partnerCache =
+      process.env.OEC_DISABLE_CACHE === "true"
+        ? new NoopCache<OecPartnerRecord[]>()
+        : new DiskCache<OecPartnerRecord[]>(cacheDir);
+    const partnerKey = cacheKey({ country: iso3, year, flow, view: "partners" });
+    let partnerRecords = await partnerCache.get(partnerKey);
+    if (!partnerRecords) {
+      const client = new OecApiClient(process.env.OEC_API_BASE);
+      partnerRecords = await client.fetchCountryPartners({
+        year,
+        flow,
+        iso3,
+        cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
+      });
+      await partnerCache.set(partnerKey, partnerRecords);
+    }
+    topPartners = rankPartners(partnerRecords, (c) => COUNTRY_NAMES.get(c), 3).partners;
+  } catch {
+    /* leave topPartners empty; narrative omits the partner line */
+  }
+
   return NextResponse.json({
     country: { iso3, year, flow },
     totalExportsUsd,
@@ -154,6 +187,7 @@ export async function GET(
     topHs,
     topSectors: topSectorsList,
     productTree,
+    topPartners,
     unmappedUsd,
     unmappedShare: coverage.totalUsd > 0 ? unmappedUsd / coverage.totalUsd : 0,
     coverage,

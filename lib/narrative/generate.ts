@@ -9,7 +9,7 @@ import type { CountryTradeResult, SectorRollup } from "@/types/domain";
  * in v1.1 once the templates are validated.
  */
 export function generateNarrative(result: CountryTradeResult): string {
-  const { country, year, totalExportsUsd, topSectors, coverage, flow } = result;
+  const { country, year, totalExportsUsd, topSectors, coverage, flow, topPartners } = result;
   const noun = flow === "imports" ? "import" : "export";
   const plural = flow === "imports" ? "imports" : "exports";
   if (topSectors.length === 0) {
@@ -25,10 +25,24 @@ export function generateNarrative(result: CountryTradeResult): string {
   return [
     `${country.name}'s ${year} ${noun} economy is led by ${sectorList}.`,
     driver ? `${top.sectorName} is driven primarily by ${driver}.` : null,
+    partnerPhrase(topPartners, flow),
     `Total mapped ${plural}: ${formatHeadline(totalExportsUsd * coverage.coverage)} of ${formatHeadline(totalExportsUsd)} reported (${(coverage.coverage * 100).toFixed(0)}% mapping coverage).`,
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+/** Deterministic top-partner sentence, e.g. "Its largest export destination is the United States (32%), ahead of Germany and the UK." */
+function partnerPhrase(
+  partners: CountryTradeResult["topPartners"],
+  flow: CountryTradeResult["flow"],
+): string | null {
+  if (!partners || partners.length === 0) return null;
+  const role = flow === "imports" ? "source" : "destination";
+  const [first, ...rest] = partners;
+  const firstPart = `Its largest ${role} is ${first.name} (${(first.share * 100).toFixed(0)}%)`;
+  if (rest.length === 0) return `${firstPart}.`;
+  return `${firstPart}, ahead of ${listJoin(rest.map((p) => p.name))}.`;
 }
 
 function listJoin(items: string[]): string {
