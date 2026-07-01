@@ -5,6 +5,7 @@ import { CountrySelector } from "@/components/CountrySelector";
 import { CountryHeader } from "@/components/CountryHeader";
 import { StatCards } from "@/components/StatCards";
 import { SectorRanking } from "@/components/SectorRanking";
+import { MooreLogo } from "@/components/MooreLogo";
 import { Products } from "@/components/Products";
 import { NarrativeBox } from "@/components/NarrativeBox";
 import { MethodologyDrawer } from "@/components/MethodologyDrawer";
@@ -67,11 +68,7 @@ export default function Page() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
           <div className="flex items-center gap-2.5">
-            {/* Brand mark placeholder — swap for the Moore logo asset (public/) when available. */}
-            <span aria-hidden className="inline-block h-6 w-6 rounded-sm bg-primary" />
-            <span className="text-base font-bold uppercase tracking-tight text-slate-900">
-              Moore
-            </span>
+            <MooreLogo />
             <span aria-hidden className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" />
             <div className="leading-tight">
               <h1 className="text-sm font-semibold tracking-tight text-slate-900">
