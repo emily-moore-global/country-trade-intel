@@ -24,7 +24,7 @@ Not statically exportable — it has an API route (`/api/country/[iso3]`). `next
 
 ### Health checks
 
-- `GET /` → 200, HTML containing "Country Trade Sector Intelligence".
+- `GET /` → 200, HTML containing "Moore Market Sector Intelligence".
 - `GET /api/country/deu` → JSON with `totalExportsUsd`, `topSectors`, `coverage`, etc. First call ~1–2 s (OEC roundtrip + mapping), subsequent calls ~150 ms (disk cache + in-process mapping).
 - `GET /api/coverage-report` → JSON or CSV (`?format=csv`) summarising per-country coverage + top unmapped HS codes across whatever countries are currently cached.
 - `GET /api/country/zzz` → 404 with `{ "error": "..." }` (graceful invalid-code handling).

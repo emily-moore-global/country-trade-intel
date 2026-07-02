@@ -2,7 +2,7 @@
 
 import { Sheet } from "@/components/ui/Sheet";
 import type { CountryTradeResult, ResultSource } from "@/types/domain";
-import { formatPercent } from "@/lib/utils/cn";
+import { formatPercent, flowLabel, flowNoun, partnerRoleLabel } from "@/lib/utils/cn";
 import { Money } from "@/components/Money";
 
 interface Props {
@@ -13,12 +13,13 @@ interface Props {
 
 export function MethodologyDrawer({ open, onClose, result }: Props) {
   const showCoverage = result.coverage.coverage > 0;
+  const flowWord = flowNoun(result.flow);
   return (
     <Sheet open={open} onClose={onClose} title="Methodology and provenance">
       <dl className="space-y-5 text-sm">
         <Row label="Source dataset">{sourceLabel(result.provenance.source, result.provenance.cube)}</Row>
         <Row label="Year">{result.year} (fixed for MVP)</Row>
-        <Row label="Flow">Exports</Row>
+        <Row label="Flow">{flowLabel(result.flow)}</Row>
         <Row label="HS level">{result.provenance.hsLevel}</Row>
         <Row label="Mapping path">
           HS{result.provenance.hsLevel === "HS6" ? "6" : "4"} → NAICS6 → Moore Global subsector → Moore Global sector
@@ -29,7 +30,7 @@ export function MethodologyDrawer({ open, onClose, result }: Props) {
         {showCoverage ? (
           <>
             <Row label="Mapping coverage">
-              {formatPercent(result.coverage.coverage, 1)} of reported export value mapped to a Moore Global sector.
+              {formatPercent(result.coverage.coverage, 1)} of reported {flowWord} value mapped to a Moore Global sector.
             </Row>
             <Row label="Coverage breakdown">
               <ul className="mt-1 space-y-1 text-slate-600">
@@ -48,9 +49,21 @@ export function MethodologyDrawer({ open, onClose, result }: Props) {
           </>
         ) : (
           <Row label="Mapping coverage">
-            Pending — Phase 3 will produce the Moore Global sector breakdown from the live HS6 data.
+            No reported {flowWord} value could be mapped to a Moore Global sector for this country.
           </Row>
         )}
+        <Row label="Product categories">
+          The product browser uses the native HS hierarchy (Section → HS2 → HS4 → HS6) with labels
+          supplied by OEC. The top categories are shown per level, with an &ldquo;Other&rdquo; rollup so every
+          dollar of {flowWord} value stays visible. Product names are shown by default; the underlying
+          HS codes are in Advanced details.
+        </Row>
+        <Row label="Trading partners">
+          Top {partnerRoleLabel(result.flow)} come from a bilateral OEC cut (exporter × importer) and
+          are a geographic view — they do <em>not</em> pass through the HS→NAICS→sector pipeline. Shares
+          are of the country&rsquo;s total {flowWord} value. Per-product {partnerRoleLabel(result.flow)} (opened
+          from a product) are the same cut restricted to a single HS6 code, fetched on demand.
+        </Row>
         <Row label="Cache status">
           {result.provenance.cached
             ? "Served from local disk cache (.cache/oec/)"

@@ -6,8 +6,17 @@ import { loadConcordance } from "@/lib/mapping/hsToNaics";
 import { applyMappingPipeline } from "@/lib/mapping/mappingEngine";
 import { rollupToSectors } from "@/lib/aggregation/rollup";
 import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
-import { MVP_YEAR, type HsTradeRecord } from "@/types/domain";
+import { buildProductTree } from "@/lib/aggregation/productTree";
+import { rankPartners } from "@/lib/aggregation/partners";
+import { USE_SNAPSHOTS, countrySnapshot } from "@/lib/snapshot";
+import { MVP_YEAR, type HsTradeRecord, type TradeFlow, type TradingPartner } from "@/types/domain";
+import type { OecPartnerRecord } from "@/lib/oec/types";
+import countriesData from "@/data/countries-iso.json";
 import { resolve } from "node:path";
+
+const COUNTRY_NAMES = new Map(
+  (countriesData as { iso3: string; name: string }[]).map((c) => [c.iso3.toLowerCase(), c.name]),
+);
 
 /**
  * GET /api/country/[iso3]
@@ -29,7 +38,7 @@ import { resolve } from "node:path";
  *   OEC_DEFAULT_CUBE=<name>  -> override OEC cube
  */
 export async function GET(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ iso3: string }> },
 ) {
   if (process.env.OEC_DISABLED === "true") {
@@ -46,8 +55,19 @@ export async function GET(
   }
 
   const year = MVP_YEAR;
-  const flow = "exports" as const;
+  const flowParam = new URL(req.url).searchParams.get("flow");
+  const flow: TradeFlow = flowParam === "imports" ? "imports" : "exports";
   const hsLevel = "HS6" as const;
+
+  // Deployed (Vercel) serves prebaked snapshots — OEC is unreachable from its IPs. See lib/snapshot.ts.
+  if (USE_SNAPSHOTS) {
+    const snap = await countrySnapshot(iso3, flow);
+    if (snap) return NextResponse.json(snap);
+    return NextResponse.json(
+      { error: `No offline snapshot for ${iso3} ${flow}. Regenerate with scripts/build-snapshot.mjs.` },
+      { status: 404 },
+    );
+  }
 
   const cacheDir = process.env.OEC_CACHE_DIR
     ? resolve(process.env.OEC_CACHE_DIR)
@@ -66,7 +86,12 @@ export async function GET(
         year,
         flow,
         hsLevel,
-        exporterIso3: iso3,
+        // The selected country sits on the exporter side for exports, importer side for imports.
+        exporterIso3: flow === "exports" ? iso3 : undefined,
+        importerIso3: flow === "imports" ? iso3 : undefined,
+        // Request Section / HS2 / HS4 labels so we can build the product-category browser
+        // without HS codes leaking into the default UI.
+        includeParents: true,
         cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
       });
     } catch (e) {
@@ -84,7 +109,7 @@ export async function GET(
   if (records.length === 0) {
     return NextResponse.json(
       {
-        error: `OEC returned 0 records for ${iso3} ${year} exports. The country code may not exist in cube ${DEFAULT_CUBE}.`,
+        error: `OEC returned 0 records for ${iso3} ${year} ${flow}. The country code may not exist in cube ${DEFAULT_CUBE}.`,
       },
       { status: 404 },
     );
@@ -137,12 +162,43 @@ export async function GET(
 
   const unmappedUsd = coverage.unmappedHsUsd + coverage.unmappedNaicsUsd;
 
+  // Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser.
+  const productTree = buildProductTree(records);
+
+  // Best-effort: top trading partners for the deterministic narrative sentence. Shares the
+  // same disk cache as /api/country/[iso3]/partners, so the panel's later fetch hits cache.
+  // A failure here must not break the country result — the narrative simply omits partners.
+  let topPartners: TradingPartner[] = [];
+  try {
+    const partnerCache =
+      process.env.OEC_DISABLE_CACHE === "true"
+        ? new NoopCache<OecPartnerRecord[]>()
+        : new DiskCache<OecPartnerRecord[]>(cacheDir);
+    const partnerKey = cacheKey({ country: iso3, year, flow, view: "partners" });
+    let partnerRecords = await partnerCache.get(partnerKey);
+    if (!partnerRecords) {
+      const client = new OecApiClient(process.env.OEC_API_BASE);
+      partnerRecords = await client.fetchCountryPartners({
+        year,
+        flow,
+        iso3,
+        cube: process.env.OEC_DEFAULT_CUBE ?? DEFAULT_CUBE,
+      });
+      await partnerCache.set(partnerKey, partnerRecords);
+    }
+    topPartners = rankPartners(partnerRecords, (c) => COUNTRY_NAMES.get(c), 3).partners;
+  } catch {
+    /* leave topPartners empty; narrative omits the partner line */
+  }
+
   return NextResponse.json({
     country: { iso3, year, flow },
     totalExportsUsd,
     hsRecordCount: records.length,
     topHs,
     topSectors: topSectorsList,
+    productTree,
+    topPartners,
     unmappedUsd,
     unmappedShare: coverage.totalUsd > 0 ? unmappedUsd / coverage.totalUsd : 0,
     coverage,

@@ -1,6 +1,11 @@
 "use client";
 
-import type { CountryTradeResult, LiveCountrySummary } from "@/types/domain";
+import type {
+  CountryTradeResult,
+  LiveCountrySummary,
+  PartnerBreakdown,
+  TradeFlow,
+} from "@/types/domain";
 import { getFixture } from "@/data/fixtures";
 import countriesData from "@/data/countries-iso.json";
 
@@ -15,8 +20,12 @@ interface CountryIsoEntry {
  * Client-side fetch helper. Throws on HTTP error so the caller can fall back
  * to a fixture if one is available (used when OEC is unreachable).
  */
-export async function fetchLiveCountry(iso3: string, signal?: AbortSignal): Promise<LiveCountrySummary> {
-  const res = await fetch(`/api/country/${iso3.toLowerCase()}`, { signal });
+export async function fetchLiveCountry(
+  iso3: string,
+  flow: TradeFlow = "exports",
+  signal?: AbortSignal,
+): Promise<LiveCountrySummary> {
+  const res = await fetch(`/api/country/${iso3.toLowerCase()}?flow=${flow}`, { signal });
   if (!res.ok) {
     let detail: string | undefined;
     try {
@@ -28,6 +37,56 @@ export async function fetchLiveCountry(iso3: string, signal?: AbortSignal): Prom
     throw new Error(detail ?? `API responded ${res.status}`);
   }
   return (await res.json()) as LiveCountrySummary;
+}
+
+/** Response of GET /api/country/[iso3]/partners (PartnerBreakdown + provenance). */
+export type PartnerResponse = PartnerBreakdown & {
+  source: "oec" | "cache";
+  cube: string;
+  fetchedAt: string;
+};
+
+export async function fetchPartners(
+  iso3: string,
+  flow: TradeFlow = "exports",
+  signal?: AbortSignal,
+): Promise<PartnerResponse> {
+  const res = await fetch(`/api/country/${iso3.toLowerCase()}/partners?flow=${flow}`, { signal });
+  if (!res.ok) {
+    let detail: string | undefined;
+    try {
+      const body = await res.json();
+      detail = body?.error;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(detail ?? `API responded ${res.status}`);
+  }
+  return (await res.json()) as PartnerResponse;
+}
+
+/** On-demand top partners for a single HS6 product (destinations/origins for that product). */
+export async function fetchProductPartners(
+  iso3: string,
+  hs6: string,
+  flow: TradeFlow = "exports",
+  signal?: AbortSignal,
+): Promise<PartnerResponse> {
+  const res = await fetch(
+    `/api/country/${iso3.toLowerCase()}/product/${hs6}/partners?flow=${flow}`,
+    { signal },
+  );
+  if (!res.ok) {
+    let detail: string | undefined;
+    try {
+      const body = await res.json();
+      detail = body?.error;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(detail ?? `API responded ${res.status}`);
+  }
+  return (await res.json()) as PartnerResponse;
 }
 
 /**
@@ -49,6 +108,8 @@ export function liveToResult(iso3: string, live: LiveCountrySummary): CountryTra
     unmappedShare: live.unmappedShare,
     coverage: live.coverage,
     topHs: live.topHs,
+    productTree: live.productTree,
+    topPartners: live.topPartners,
     provenance: {
       source: "oec",
       cube: live.cube,

@@ -1,12 +1,12 @@
 import type { CountryTradeResult } from "@/types/domain";
 import { Card, CardBody } from "@/components/ui/Card";
-import { formatPercent } from "@/lib/utils/cn";
+import { formatPercent, flowLabel } from "@/lib/utils/cn";
 import { Money } from "@/components/Money";
 
 export function StatCards({ result }: { result: CountryTradeResult }) {
   const items: { label: string; value: React.ReactNode; sub?: string }[] = [
     {
-      label: "Total exports (2024)",
+      label: `Total ${flowLabel(result.flow).toLowerCase()} (2024)`,
       value: <Money value={result.totalExportsUsd} />,
       sub: "Reported value",
     },

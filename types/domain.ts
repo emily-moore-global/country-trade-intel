@@ -97,6 +97,40 @@ export interface SectorRollup {
   subsectors: SubsectorRollup[];
 }
 
+/** One trading partner and its share of the selected country's trade for a given flow. */
+export interface TradingPartner {
+  iso3: CountryIso3;
+  name: string;
+  valueUsd: number;
+  /** Share of the country's total trade value for this flow (0..1). */
+  share: number;
+}
+
+/** Top trading partners for one country + flow (export destinations or import origins). */
+export interface PartnerBreakdown {
+  iso3: CountryIso3;
+  year: Year;
+  flow: TradeFlow;
+  /** Total trade value for this flow across all partners (the denominator for shares). */
+  totalUsd: number;
+  partnerCount: number;
+  partners: TradingPartner[];
+  /** Present only for the on-demand product×partner cut. */
+  hs6?: Hs6;
+  hsLabel?: string;
+}
+
+/** A node in the native HS product hierarchy: Section → HS2 → HS4 → HS6. */
+export interface ProductNode {
+  /** HS code at this level ("" for the synthetic Section grouping). */
+  code: string;
+  label: string;
+  valueUsd: number;
+  /** Share of the parent node's value (0..1). */
+  share: number;
+  children?: ProductNode[];
+}
+
 export interface MappingCoverage {
   /** Sum of input trade values seen. */
   totalUsd: number;
@@ -121,6 +155,10 @@ export interface CountryTradeResult {
   coverage: MappingCoverage;
   /** Top HS6 codes by value, sourced from OEC when available. Optional in Phase 1. */
   topHs?: { hsCode: string; hsLabel?: string; valueUsd: number }[];
+  /** Native HS product hierarchy (Section → HS2 → HS4 → HS6) for the product browser. */
+  productTree?: ProductNode[];
+  /** Top trading partners for this flow (top few), used by the deterministic narrative. */
+  topPartners?: TradingPartner[];
   /** Provenance for the methodology drawer. */
   provenance: ResultProvenance;
 }
@@ -157,6 +195,8 @@ export interface LiveCountrySummary {
   hsRecordCount: number;
   topHs: { hsCode: string; hsLabel?: string; valueUsd: number }[];
   topSectors: SectorRollup[];
+  productTree: ProductNode[];
+  topPartners: TradingPartner[];
   unmappedUsd: number;
   unmappedShare: number;
   coverage: MappingCoverage;

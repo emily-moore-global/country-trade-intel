@@ -3,13 +3,28 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --moore-cyan: #00aeef;
+  /* Single source of truth for the brand accent. TODO: set to the exact Moore
+     brand hex from the Figma tokens (references show purple in BD Hub; confirm). */
+  --moore-primary: #00aeef;
+  --moore-primary-hover: #0095cc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--moore-primary);
+  --color-primary-hover: var(--moore-primary-hover);
   --font-sans: var(--font-sans);
+
+  /* Moore Global brand: near-square, flat corners to match the reference app UI.
+     (Tailwind defaults are lg .5rem / xl .75rem / 2xl 1rem — far too round.)
+     Everything lands at ~2px; only the largest containers get 3px. */
+  --radius-sm: 0.0625rem; /* 1px */
+  --radius-md: 0.125rem;  /* 2px */
+  --radius-lg: 0.125rem;  /* 2px — buttons, cards' inner boxes */
+  --radius-xl: 0.125rem;  /* 2px */
+  --radius-2xl: 0.1875rem; /* 3px — cards, modal */
+  --radius-3xl: 0.1875rem; /* 3px */
 }
 
 body {

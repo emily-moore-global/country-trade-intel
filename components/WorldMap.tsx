@@ -67,12 +67,14 @@ export function WorldMap({ selectedIso3, highlightIso3, onSelect }: Props) {
               const isSelected = iso3 === selectedIso3;
               const isHighlighted = iso3 ? highlightSet.has(iso3) : false;
 
+              // Map fills follow the brand token: selected uses it directly, highlight/hover
+              // are auto-derived tints via color-mix so they track any brand-colour change.
               const fill = isSelected
-                ? "#00aeef"
+                ? "var(--moore-primary)"
                 : isHighlighted
-                  ? "#cfeefd"
+                  ? "color-mix(in srgb, var(--moore-primary) 20%, white)"
                   : "#e2e8f0";
-              const stroke = isSelected ? "#0095cc" : "#cbd5e1";
+              const stroke = isSelected ? "var(--moore-primary-hover)" : "#cbd5e1";
 
               return (
                 <Geography
@@ -81,8 +83,13 @@ export function WorldMap({ selectedIso3, highlightIso3, onSelect }: Props) {
                   onClick={() => iso3 && onSelect(iso3)}
                   style={{
                     default: { fill, stroke, outline: "none", strokeWidth: 0.5, cursor: iso3 ? "pointer" : "default" },
-                    hover: { fill: iso3 ? "#7fd5f5" : "#e2e8f0", stroke, outline: "none", strokeWidth: 0.5 },
-                    pressed: { fill: "#00aeef", stroke, outline: "none", strokeWidth: 0.5 },
+                    hover: {
+                      fill: iso3 ? "color-mix(in srgb, var(--moore-primary) 55%, white)" : "#e2e8f0",
+                      stroke,
+                      outline: "none",
+                      strokeWidth: 0.5,
+                    },
+                    pressed: { fill: "var(--moore-primary)", stroke, outline: "none", strokeWidth: 0.5 },
                   }}
                 >
                   <title>{name}</title>

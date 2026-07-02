@@ -27,6 +27,25 @@ export interface OecTradeRecord {
   exporterIso3: string;
   importerIso3?: string;
   tradeValueUsd: number;
+  /** HS hierarchy labels, populated only when the query requests parents (used by the product browser). */
+  hs2Code?: string;
+  hs2Label?: string;
+  hs4Code?: string;
+  hs4Label?: string;
+  sectionLabel?: string;
+}
+
+/**
+ * A bilateral (partner) trade record: for the selected country, one partner country
+ * on the opposite side of the flow, with the total trade value between them.
+ */
+export interface OecPartnerRecord {
+  year: number;
+  /** ISO3 (lowercase) of the partner country. */
+  partnerIso3: string;
+  /** OEC's display name for the partner country. */
+  partnerName?: string;
+  tradeValueUsd: number;
 }
 
 /** Parameters used to build an OEC tesseract query. */
@@ -37,4 +56,19 @@ export interface OecQueryParams {
   importerIso3?: string;
   hsLevel: "HS4" | "HS6";
   flow: "exports" | "imports";
+  /** When true, request the HS hierarchy parents (Section / HS2 / HS4) alongside HS6. */
+  includeParents?: boolean;
+  /** Restrict an HS-level query to a single HS6 code (used for the on-demand product×partner cut). */
+  hs6Filter?: string;
+}
+
+/** Parameters for a bilateral partner query (top trading partners for one country). */
+export interface OecPartnerQueryParams {
+  cube: string;
+  year: number;
+  flow: "exports" | "imports";
+  /** The selected country whose partners we want (ISO3, any case). */
+  iso3: string;
+  /** Optional: restrict to a single HS6 product (on-demand "destinations for this product"). */
+  hs6Filter?: string;
 }

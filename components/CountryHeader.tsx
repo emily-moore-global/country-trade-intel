@@ -1,5 +1,5 @@
 import type { CountryTradeResult, ResultSource } from "@/types/domain";
-import { formatPercent } from "@/lib/utils/cn";
+import { formatPercent, flowLabel } from "@/lib/utils/cn";
 import { Money } from "@/components/Money";
 
 export function CountryHeader({ result }: { result: CountryTradeResult }) {
@@ -11,25 +11,25 @@ export function CountryHeader({ result }: { result: CountryTradeResult }) {
         <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
           {result.country.name}
         </h1>
-        <span className="rounded-full bg-[#00aeef]/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#0095cc]">
+        <span className="rounded-sm bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-hover">
           Data year: {result.year}
         </span>
         {badge && (
           <span
-            className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider ${badge.className}`}
+            className={`rounded-sm px-3 py-1 text-xs font-medium uppercase tracking-wider ${badge.className}`}
             title={badge.title}
           >
             {badge.label}
           </span>
         )}
         {result.provenance.cached && (
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-slate-600" title="Served from local disk cache, not a fresh OEC fetch.">
+          <span className="rounded-sm bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-slate-600" title="Served from local disk cache, not a fresh OEC fetch.">
             Cached
           </span>
         )}
       </div>
       <p className="text-sm text-slate-600">
-        Total exports <Money value={result.totalExportsUsd} />
+        Total {flowLabel(result.flow).toLowerCase()} <Money value={result.totalExportsUsd} />
         {showCoverage && (
           <>
             {" "}· Mapping coverage {formatPercent(result.coverage.coverage, 0)}

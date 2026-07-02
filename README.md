@@ -151,6 +151,24 @@ The two remaining moderate `npm audit` warnings concern `postcss` nested under N
 | 3 (done) | Real HS→NAICS concordance (Census, bridged to NAICS 2022); sector breakdowns derived from the live HS data; mapping coverage tracking; `/api/coverage-report` endpoint for gap analysis; advanced details show top HS codes per subsector. |
 | 4 | Loading/empty/error state polish, narrative refinement, Lighthouse + accessibility pass, internal demo prep. |
 
+## Deployment (Vercel) and data snapshots
+
+OEC (`api-v2.oec.world`) sits behind Cloudflare, which returns a `403 "Just a moment…"` bot
+challenge to Vercel's server IPs — so the deployed app **cannot call OEC at runtime**. Because
+2024 data is static, we prebake it:
+
+- **Generate (locally, where OEC is reachable):** run the app (`npm run build && npm start`, with
+  `USE_SNAPSHOTS` unset so it fetches live) and in another terminal `npm run build:snapshot`. This
+  writes `data/snapshots/` — one file per country/flow under `country/`, plus `partners.json` and
+  `product.json` (top-20 products' destinations per country/flow). Idempotent + resumable; commit the result.
+- **Serve (Vercel):** set env `USE_SNAPSHOTS=true`. The API routes then serve the committed
+  snapshots and never call OEC. Also set `OEC_CACHE_DIR=/tmp/oec-cache` (only `/tmp` is writable).
+- **Local dev** leaves `USE_SNAPSHOTS` unset and keeps calling OEC live. If an OEC Pro token or a
+  proxy later makes OEC reachable from the server, unset `USE_SNAPSHOTS` (and add `OEC_API_TOKEN` /
+  `OEC_API_BASE`) to go fully live again — no code change.
+
+Regenerate the snapshots whenever OEC publishes a new data year.
+
 ## Internal references
 
 - Requirements doc: `Market Sector Insights/_resources/country_trade_sector_tool_requirements.docx`

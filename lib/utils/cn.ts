@@ -42,3 +42,26 @@ export function formatPercent(share: number, digits = 1): string {
   if (!Number.isFinite(share)) return "—";
   return `${(share * 100).toFixed(digits)}%`;
 }
+
+/** Trade-flow label helpers so the UI reads correctly for exports vs imports. */
+export type Flow = "exports" | "imports";
+
+/** Lowercase noun: "exports" | "imports". */
+export function flowNoun(flow: Flow): string {
+  return flow === "imports" ? "imports" : "exports";
+}
+
+/** Title-case noun: "Exports" | "Imports". */
+export function flowLabel(flow: Flow): string {
+  return flow === "imports" ? "Imports" : "Exports";
+}
+
+/**
+ * How the partner countries relate to the selected country for a given flow:
+ *   exports -> the country's export "destinations"
+ *   imports -> the country's import "origins"
+ */
+export function partnerRoleLabel(flow: Flow, plural = true): string {
+  if (flow === "imports") return plural ? "origins" : "origin";
+  return plural ? "destinations" : "destination";
+}
