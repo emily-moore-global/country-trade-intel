@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:taxonomy": "node scripts/build-taxonomy.mjs"
+    "build:taxonomy": "node scripts/build-taxonomy.mjs",
+    "build:snapshot": "node scripts/build-snapshot.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.100.9",

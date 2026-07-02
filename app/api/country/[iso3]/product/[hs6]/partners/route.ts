@@ -3,6 +3,7 @@ import { OecApiClient, OecApiError } from "@/lib/oec/client";
 import { DiskCache, NoopCache, cacheKey } from "@/lib/oec/cache";
 import { DEFAULT_CUBE } from "@/lib/oec/queries";
 import { rankPartners } from "@/lib/aggregation/partners";
+import { USE_SNAPSHOTS, productPartnersSnapshot } from "@/lib/snapshot";
 import { MVP_YEAR, type PartnerBreakdown, type TradeFlow } from "@/types/domain";
 import type { OecPartnerRecord } from "@/lib/oec/types";
 import countriesData from "@/data/countries-iso.json";
@@ -42,6 +43,15 @@ export async function GET(
   const flowParam = new URL(req.url).searchParams.get("flow");
   const flow: TradeFlow = flowParam === "imports" ? "imports" : "exports";
   const year = MVP_YEAR;
+
+  if (USE_SNAPSHOTS) {
+    const snap = productPartnersSnapshot(iso3, flow, hs6);
+    if (snap) return NextResponse.json(snap);
+    return NextResponse.json(
+      { error: "Per-product destinations for this product aren't in the offline dataset." },
+      { status: 404 },
+    );
+  }
 
   const cacheDir = process.env.OEC_CACHE_DIR
     ? resolve(process.env.OEC_CACHE_DIR)

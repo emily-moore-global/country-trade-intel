@@ -8,6 +8,7 @@ import { rollupToSectors } from "@/lib/aggregation/rollup";
 import { topSectors, TOP_N_SUBSECTORS_PER_SECTOR } from "@/lib/aggregation/ranking";
 import { buildProductTree } from "@/lib/aggregation/productTree";
 import { rankPartners } from "@/lib/aggregation/partners";
+import { USE_SNAPSHOTS, countrySnapshot } from "@/lib/snapshot";
 import { MVP_YEAR, type HsTradeRecord, type TradeFlow, type TradingPartner } from "@/types/domain";
 import type { OecPartnerRecord } from "@/lib/oec/types";
 import countriesData from "@/data/countries-iso.json";
@@ -57,6 +58,16 @@ export async function GET(
   const flowParam = new URL(req.url).searchParams.get("flow");
   const flow: TradeFlow = flowParam === "imports" ? "imports" : "exports";
   const hsLevel = "HS6" as const;
+
+  // Deployed (Vercel) serves prebaked snapshots — OEC is unreachable from its IPs. See lib/snapshot.ts.
+  if (USE_SNAPSHOTS) {
+    const snap = await countrySnapshot(iso3, flow);
+    if (snap) return NextResponse.json(snap);
+    return NextResponse.json(
+      { error: `No offline snapshot for ${iso3} ${flow}. Regenerate with scripts/build-snapshot.mjs.` },
+      { status: 404 },
+    );
+  }
 
   const cacheDir = process.env.OEC_CACHE_DIR
     ? resolve(process.env.OEC_CACHE_DIR)
