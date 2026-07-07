@@ -10,7 +10,7 @@ export function SectorRanking({ result }: { result: CountryTradeResult }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Top 5 sectors by 2024 {flowNoun(result.flow) === "imports" ? "import" : "export"} value</CardTitle>
+        <CardTitle>Top 5 goods-trade sectors by 2024 {flowNoun(result.flow) === "imports" ? "import" : "export"} value</CardTitle>
       </CardHeader>
       <CardBody>
         <ol className="space-y-3">

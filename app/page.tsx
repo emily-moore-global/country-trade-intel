@@ -11,6 +11,7 @@ import { NarrativeBox } from "@/components/NarrativeBox";
 import { MethodologyDrawer } from "@/components/MethodologyDrawer";
 import { AdvancedDetails } from "@/components/AdvancedDetails";
 import { TradingPartners } from "@/components/TradingPartners";
+import { GoodsTradeNotice } from "@/components/GoodsTradeNotice";
 import { FlowToggle } from "@/components/FlowToggle";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
@@ -105,6 +106,7 @@ export default function Page() {
             {result && (
               <>
                 <CountryHeader result={result} />
+                <GoodsTradeNotice />
                 <StatCards result={result} />
                 <NarrativeBox result={result} />
                 <SectorRanking result={result} />
