@@ -4,6 +4,7 @@ import { DiskCache, NoopCache, cacheKey } from "@/lib/oec/cache";
 import { DEFAULT_CUBE } from "@/lib/oec/queries";
 import { rankPartners } from "@/lib/aggregation/partners";
 import { USE_SNAPSHOTS, productPartnersSnapshot } from "@/lib/snapshot";
+import { fetchProductPartnersFromBotMarket } from "@/lib/oec/botmarket";
 import { MVP_YEAR, type PartnerBreakdown, type TradeFlow } from "@/types/domain";
 import type { OecPartnerRecord } from "@/lib/oec/types";
 import countriesData from "@/data/countries-iso.json";
@@ -45,10 +46,40 @@ export async function GET(
   const year = MVP_YEAR;
 
   if (USE_SNAPSHOTS) {
+    // Top-N products per country/flow are prebaked in the snapshot (fast, HS2022-consistent).
     const snap = productPartnersSnapshot(iso3, flow, hs6);
     if (snap) return NextResponse.json(snap);
+
+    // Long-tail product not in the snapshot: fetch its destinations on demand from BotMarket,
+    // which (unlike raw OEC) is reachable from the cloud. Fixes the top-N drawer limit.
+    const token = process.env.BOT_MARKET;
+    if (token) {
+      const bm = await fetchProductPartnersFromBotMarket({
+        iso3,
+        flow,
+        hs6,
+        token,
+        countryName: (code) => COUNTRY_NAMES.get(code),
+      });
+      if (bm && bm.partners.length > 0) {
+        const body: PartnerBreakdown & { source: string; cube: string; fetchedAt: string } = {
+          iso3,
+          year,
+          flow,
+          totalUsd: bm.totalUsd,
+          partnerCount: bm.partnerCount,
+          partners: bm.partners,
+          hs6,
+          source: "botmarket",
+          cube: "baci-hs17",
+          fetchedAt: new Date().toISOString(),
+        };
+        return NextResponse.json(body);
+      }
+    }
+
     return NextResponse.json(
-      { error: "Per-product destinations for this product aren't in the offline dataset." },
+      { error: "Per-product destinations for this product aren't available." },
       { status: 404 },
     );
   }
