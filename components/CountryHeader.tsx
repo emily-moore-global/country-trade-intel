@@ -14,6 +14,12 @@ export function CountryHeader({ result }: { result: CountryTradeResult }) {
         <span className="rounded-sm bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-hover">
           Data year: {result.year}
         </span>
+        <span
+          className="rounded-sm bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-wider text-slate-600"
+          title="Merchandise (goods) trade only — services and domestic-only sectors are not included."
+        >
+          Goods trade
+        </span>
         {badge && (
           <span
             className={`rounded-sm px-3 py-1 text-xs font-medium uppercase tracking-wider ${badge.className}`}

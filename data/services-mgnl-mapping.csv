@@ -1,0 +1,20 @@
+ebops_code,service_category,level,moore_sector_id,moore_sector_name,status,notes
+SA,Manufacturing services on physical inputs owned by others,top,7,Manufacturing and Distribution,clean,Toll/contract manufacturing.
+SB,Maintenance and repair services n.i.e.,top,7,Manufacturing and Distribution,clean,Industrial MRO.
+SC,Transport,top,8,Transportation,clean,Sea/air/road/rail freight & passenger; postal & courier.
+SD,Travel,top,5,Hotels and Leisure,clean,Business + personal/tourism spend.
+SE,Construction,top,13,Real Estate and Construction,clean,
+SF,Insurance and pension services,top,4,Financial Services,clean,
+SG,Financial services,top,4,Financial Services,clean,
+SH,Charges for the use of intellectual property n.i.e.,top,15,Technology and Telecommunications,review,Cross-cutting: software/patents (Tech) vs franchise/trademark (Retail/Media) vs media rights (Media). Default Tech pending business review.
+SI,"Telecommunications, computer and information services",top,15,Technology and Telecommunications,clean,
+SJ,Other business services,top,11,Professional Firms,review,Default Professional Firms; use sub-splits SJ1-SJ3 where BaTIS exposes EBOPS detail. Key category for Moore audience.
+SJ1,Research and development services,sub,15,Technology and Telecommunications,review,R&D-intensive; alt Life Sciences and Healthcare for pharma R&D.
+SJ2,Professional and management consulting services,sub,11,Professional Firms,clean,"Legal, accounting, management consulting, advertising, PR, market research - core Moore services."
+SJ3,"Technical, trade-related and other business services",sub,11,Professional Firms,review,Contains engineering/architecture (Real Estate and Construction) and mining/agri technical services (Energy Mining and Renewables / Agriculture); operating leasing; trade-related. Split further if needed.
+SK,"Personal, cultural and recreational services",top,9,Media,review,Split into SK1/SK2a/SK2b/SK2c where detail exists.
+SK1,Audiovisual and artistic services,sub,9,Media,clean,
+SK2a,Health services,sub,6,Life Sciences and Healthcare,clean,
+SK2b,Education services,sub,12,Public Sector,clean,Business decision: Public Sector chosen over Professional Firms.
+SK2c,"Heritage, recreational and other personal services",sub,9,Media,review,Default Media; alt Other.
+SL,Government goods and services n.i.e.,top,12,Public Sector,clean,Embassies/consulates/military and other government transactions.
